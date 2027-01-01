@@ -306,23 +306,37 @@
          .hero .bg) so it glows a touch stronger in its own bright,
          rich colors. */
       .hero .bg { position: relative; display: block; width: 100%; height: auto; filter: brightness(1.14) saturate(1.06); }
+      /* Business name — the first line in the green band directly
+         under the header painting, big and centered, above the
+         Happy New Year line and the headline. It sits in normal
+         flow below the painting (never over the artwork, which
+         stays clear of words). */
+      .hero-brand {
+        position: relative; text-align: center;
+        font-family: "Baloo 2", "Nunito", system-ui, sans-serif; font-weight: 800;
+        color: #fff; font-size: clamp(2.3rem, 5.6vw, 3.7rem);
+        line-height: 1.05; letter-spacing: -.01em;
+        padding: 28px 20px 0; margin: 0;
+        text-shadow: 0 2px 28px rgba(6, 24, 12, .78), 0 1px 6px rgba(6, 24, 12, .85), 0 0 3px rgba(6, 24, 12, .65);
+      }
       /* Seasonal "Happy New Year!" line — its own festive gold line
-         in the green band directly under the header painting, above
-         the open-now status line, at every width. It sits in normal
-         flow below the painting (never over the artwork, which stays
-         clean) and comes back off when the New Year's artwork comes
-         down. */
+         in the green band directly under the header painting, below
+         the business name and above the open-now status line, at
+         every width. It sits in normal flow below the painting
+         (never over the artwork, which stays clean) and comes back
+         off when the New Year's artwork comes down. */
       .hero-newyear {
         position: relative; text-align: center;
         font-family: "Baloo 2", "Nunito", system-ui, sans-serif; font-weight: 800;
         color: #ffd98a; font-size: clamp(1.5rem, 3.4vw, 2.15rem);
         line-height: 1.15; letter-spacing: .01em;
-        padding: 26px 20px 0; margin: 0;
+        padding: 8px 20px 0; margin: 0;
         text-shadow: 0 2px 16px rgba(6, 24, 12, .65), 0 1px 4px rgba(6, 24, 12, .7);
       }
       .hero .hero-newyear ~ .wrap { padding-top: 20px; }
       @media (max-width: 760px) {
-        .hero-newyear { padding-top: 18px; font-size: 1.55rem; }
+        .hero-brand { padding-top: 20px; font-size: clamp(2rem, 9vw, 2.6rem); }
+        .hero-newyear { padding-top: 6px; font-size: 1.55rem; }
         .hero .hero-newyear ~ .wrap { padding-top: 8px; }
       }
       .hero .wrap { position: relative; padding: 40px 20px 64px; display: grid; grid-template-columns: minmax(0, 46rem); gap: 40px; align-items: center; }
@@ -857,10 +871,16 @@
            down beside the "Specials & events" heading instead. -->
       <section class="hero">
         <img class="bg" data-hatch-src="assets/newyear-party-crew.webp" alt="" aria-hidden="true" />
+        <!-- Business name: first line in the green band directly
+             under the painting, big and centered, above the Happy
+             New Year line and the headline. Nothing sits over the
+             painting itself. -->
+        <p class="hero-brand">Open Gates Pet Resort</p>
         <!-- Seasonal: festive gold line in the green band directly
-             under the painting, above the open-now status line.
-             Nothing sits over the painting itself. Remove this line
-             when the New Year's artwork comes down. -->
+             under the painting, below the business name and above
+             the open-now status line. Nothing sits over the painting
+             itself. Remove this line when the New Year's artwork
+             comes down. -->
         <p class="hero-newyear">Happy New Year!</p>
         <div class="refresh-corner">
           <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh this page" title="Refresh — load the newest copy of this page">
