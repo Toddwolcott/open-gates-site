@@ -188,18 +188,34 @@
       .preview-paws { display: flex; justify-content: center; gap: 10px; margin: 18px auto 2px; color: var(--gold); }
       .preview-paws svg { width: 22px; height: 22px; }
       .preview-paws svg:nth-child(2) { transform: translateY(-5px); width: 26px; height: 26px; }
-      /* The secret way in: a completely invisible hotspot in the very
-         bottom-left corner of the cover. No icon, no text, no outline,
-         no hover or press change — nothing on screen marks it. It's a
-         generous thumb-sized patch of the empty green in that corner
-         (nothing else on the cover sits there, so it blocks nothing),
-         and tapping it lifts the cover just like typing the preview
-         word, so there's no re-typing after every refresh. */
+      /* The secret way in: a completely invisible hotspot that is ONLY
+         a small patch in the very bottom-left corner of the cover —
+         150px wide, 120px tall, anchored flush to the corner. No icon,
+         no text, no outline, no hover or press change — nothing on
+         screen marks it. The size is a plain fixed number on purpose:
+         an earlier version added the safe-area / bottom-padding inset
+         on top of an already tall patch, which let the patch grow well
+         beyond the corner (and over the cover's own buttons), so taps
+         that merely started in the lower-left slab lifted the cover.
+         Do not enlarge this patch or add inset terms back — a thumb
+         fits in 150×120, and anything bigger stops being a corner
+         spot. It listens for the touch itself (pointerdown / touchend),
+         not just a click: on a phone, a tap that shifts even slightly
+         inside the cover's scrollable layer gets claimed by the scroll
+         and the click is cancelled, which is how the first, smaller
+         version missed Todd's tap. touch-action: none keeps the
+         browser from treating a touch that starts here as a scroll
+         gesture at all. Tapping it lifts the cover just like typing
+         the preview word, so there's no re-typing after every refresh.
+         It is the ONLY tap target that lifts the cover: no handler on
+         the cover layer, the card, or anything else calls the lift —
+         taps anywhere else on the cover do nothing. */
       .gate-secret {
-        position: fixed; left: 0; bottom: 0; z-index: 6;
-        width: 88px; height: calc(60px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); min-height: 60px; padding: 0;
+        position: fixed; left: 0; bottom: 0; z-index: 50;
+        width: 150px; height: 120px; min-height: 120px; padding: 0;
         background: transparent; border: 0; outline: none;
         color: transparent; cursor: default;
+        touch-action: none; pointer-events: auto;
         -webkit-tap-highlight-color: transparent;
       }
       /* The construction artwork stands alone on the green, outside
@@ -247,6 +263,24 @@
         .preview-form .btn { width: 100%; }
         .preview-actions .btn { width: 100%; }
       }
+
+      /* ---------- New Year's banner ---------- */
+      /* Todd's pick for New Year's: the whole crew in gold party hats
+         with confetti and balloons, run as a full-width strip across
+         the very top of the main page, ABOVE the hero — so it's the
+         first thing seen once the cover lifts, and it can never sit
+         on top of the business name, the hero's call / book buttons,
+         the Editor's Link, or the refresh button, which all stay
+         untouched inside the hero below it. No text sits over the
+         artwork at all, so nothing near it loses readability.
+         The strip's height grows with the screen (capped on wide
+         desktops) and the crop is anchored high, so the party hats
+         and every face stay in frame at any width; on phones the
+         strip is nearly the painting's own shape, so the whole crew
+         shows. A thin gold rule along the bottom ties it into the
+         hero's dark green. */
+      .newyear-banner { background: #0b1e3a; border-bottom: 3px solid var(--gold); line-height: 0; }
+      .newyear-banner img { width: 100%; height: clamp(180px, 42vw, 500px); object-fit: cover; object-position: 50% 18%; }
 
       /* ---------- hero ---------- */
       .hero { position: relative; color: #fff; overflow: hidden; background: var(--green-950); }
@@ -312,6 +346,17 @@
       @media (max-width: 900px) { .svc-grid { grid-template-columns: 1fr; } }
       .svc { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
       .svc img { width: 100%; height: 210px; object-fit: cover; }
+      /* Section-header artwork: Laurie's approved paintings head the
+         service cards — a dachshund tucked in for Boarding, playtime
+         on the grass for Daycare, the hair-dryer blowout for Grooming.
+         They're square paintings in a wide slot, so each carries its
+         own crop anchor to keep its subject in frame, and the slot
+         runs a touch taller than the old photos so more of each
+         painting shows. */
+      .svc img.art { height: 232px; }
+      .svc img.art-boarding { object-position: 50% 42%; }
+      .svc img.art-daycare { object-position: 50% 45%; }
+      .svc img.art-grooming { object-position: 50% 26%; }
       .svc .body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
       .svc h3 { font-size: 1.45rem; font-weight: 800; color: var(--green-800); }
       @media (prefers-color-scheme: dark) { .svc h3 { color: #a8d5a0; } }
@@ -349,6 +394,12 @@
       .groom-head h3 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 800; color: var(--green-900); }
       @media (prefers-color-scheme: dark) { .groom-head h3 { color: var(--ink); } }
       .groom-head p { margin: 8px 0 0; color: var(--ink-soft); font-weight: 600; }
+      /* The Bath & Spa painting rides in the price list's header, next
+         to its heading: a framed square in the site's dark green, sized
+         to read as a header piece rather than a thumbnail. */
+      .groom-head.has-art { display: flex; align-items: center; gap: 22px; max-width: 52rem; }
+      .groom-art { width: 138px; height: 138px; flex: none; object-fit: cover; border-radius: 16px; border: 3px solid var(--green-800); box-shadow: var(--shadow); background: var(--green-900); }
+      @media (max-width: 520px) { .groom-head.has-art { gap: 16px; } .groom-art { width: 106px; height: 106px; border-radius: 14px; } }
       .groom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; align-items: start; }
       .groom-grid > * { min-width: 0; }
       @media (max-width: 900px) { .groom-grid { grid-template-columns: 1fr; } }
@@ -751,6 +802,13 @@
     </div>
 
     <main id="top">
+      <!-- NEW YEAR'S BANNER — the whole crew in gold party hats,
+           across the top of the page above the hero. Pure artwork,
+           no words over it; the hero and all its buttons follow
+           right below, unchanged. -->
+      <div class="newyear-banner">
+        <img src="assets/newyear-party-crew.webp" alt="The Open Gates crew celebrating New Year's — a golden retriever, a gray tabby cat, a Yorkie, and an orange tabby cat, all wearing gold party hats under gold balloons, confetti, and streamers" width="2288" height="1088" decoding="async" />
+      </div>
       <!-- HERO -->
       <section class="hero">
         <img class="bg" src="assets/daycare.jpg" alt="" aria-hidden="true" />
@@ -925,7 +983,7 @@
           </div>
           <div class="svc-grid">
             <article class="svc">
-              <img src="assets/boarding.jpg" alt="A chocolate Labrador asleep on a raised bed under a blanket in a boarding suite" loading="lazy" decoding="async" />
+              <img class="art art-boarding" src="assets/art-boarding.webp" alt="Painting of a dachshund asleep in a cushioned dog bed, tucked in under a green paw-print blanket beside a lamp and a little suitcase" loading="lazy" decoding="async" />
               <div class="body">
                 <h3>Boarding</h3>
                 <p>No cages, no concrete runs. Boarding guests stay in roomy suites with raised beds and settle in like it's their own bedroom.</p>
@@ -939,7 +997,7 @@
               </div>
             </article>
             <article class="svc">
-              <img src="assets/daycare.jpg" alt="A pack of happy dogs running across the grass in the daycare yard" loading="lazy" decoding="async" />
+              <img class="art art-daycare" src="assets/art-daycare.webp" alt="Painting of dogs playing on the grass — a golden retriever chasing a red ball, a border collie leaping for a frisbee, and a small terrier running with a rope toy" loading="lazy" decoding="async" />
               <div class="body">
                 <h3>Doggie Daycare</h3>
                 <p>A full day of running, wrestling, and making friends in the yard — so your dog comes home happy and worn out, not wound up.</p>
@@ -952,7 +1010,7 @@
               </div>
             </article>
             <article class="svc">
-              <img src="assets/grooming.jpg" alt="A small dog being lathered up in the grooming tub" loading="lazy" decoding="async" />
+              <img class="art art-grooming" src="assets/art-grooming.webp" alt="Painting of a golden retriever sitting on a grooming table getting blow-dried, its long golden fur streaming in the warm air" loading="lazy" decoding="async" />
               <div class="body">
                 <h3>Grooming &amp; Spa</h3>
                 <p>From a quick bath to the full works — cuts, baths, nails, and teeth, plus seasonal spa packages when your pet deserves the deluxe treatment.</p>
@@ -1060,9 +1118,12 @@
             </div>
           </div>
 
-          <div class="groom-head">
-            <h3>Grooming &amp; spa price list</h3>
-            <p>Everyday grooming prices by size — no need to call for a quote. Prices can vary with coat condition and breed.</p>
+          <div class="groom-head has-art">
+            <img class="groom-art" src="assets/art-bath.webp" alt="Painting of a white bichon frisé sitting in a bubble bath with a yellow rubber duck, towels and a paw-print shampoo bottle beside the tub" loading="lazy" decoding="async" />
+            <div>
+              <h3>Grooming &amp; spa price list</h3>
+              <p>Everyday grooming prices by size — no need to call for a quote. Prices can vary with coat condition and breed.</p>
+            </div>
           </div>
           <div class="groom-grid">
             <div class="rates">
@@ -1363,7 +1424,7 @@
           <p>Boarding • Grooming • Doggie Daycare — 3465 Co Rd 30, Saint Florian, AL 35634</p>
           <p><a href="tel:+12564126364">(256) 412-6364</a> · <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Find us on Facebook</a></p>
           <!-- Build stamp: refresh this date and time on EVERY edit, so a screenshot or an old cached copy can always be told apart from the newest build. -->
-          <p class="build-stamp">Page updated Jan 1, 2027 · 8:40 AM</p>
+          <p class="build-stamp">Page updated Jan 1, 2027 · 9:13 AM</p>
         </div>
       </div>
     </footer>
@@ -2007,7 +2068,12 @@
            There's also a secret spot: an invisible hotspot in the very
            bottom-left corner of the cover. Tapping it lifts the cover
            the same way, no typing — handy after a refresh. Nothing on
-           screen marks it, so a casual visitor has no way to spot it. */
+           screen marks it, so a casual visitor has no way to spot it.
+           Those are the ONLY two ways in: liftCover is called from the
+           form check below and from the hotspot's own listeners, and
+           nowhere else — no click or touch handler on the cover, the
+           card, or the page behind them lifts the cover, so a tap
+           anywhere else on the cover does nothing. */
         var gate = document.getElementById("previewGate");
         var form = document.getElementById("previewForm");
         var input = document.getElementById("previewPin");
@@ -2025,7 +2091,30 @@
           window.scrollTo(0, 0);
         }
         var gateSecret = document.getElementById("gateSecret");
-        if (gateSecret) gateSecret.addEventListener("click", liftCover);
+        if (gateSecret) {
+          /* Lift on the touch itself, not only on click: a phone tap
+             that shifts a few pixels inside the cover's scrollable
+             layer can have its click cancelled by the scroll, so the
+             first version missed real taps. pointerdown fires the
+             moment a finger (or mouse) lands, touchend covers
+             browsers without pointer events, and click stays as a
+             final fallback — the guard makes whichever arrives first
+             the only one that runs. */
+          var secretLifted = false;
+          var secretLift = function (e) {
+            if (secretLifted) return;
+            /* Only a touch that actually lands on the corner patch
+               itself may lift the cover — never a tap that reaches
+               this handler from anywhere else on the cover. */
+            if (e && e.target && e.target !== gateSecret) return;
+            secretLifted = true;
+            if (e && e.preventDefault) e.preventDefault();
+            liftCover();
+          };
+          gateSecret.addEventListener("pointerdown", secretLift);
+          gateSecret.addEventListener("touchend", secretLift, { passive: false });
+          gateSecret.addEventListener("click", secretLift);
+        }
         /* Start focused on the box so Laurie/Todd can type right away */
         setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 80);
         form.addEventListener("submit", function (e) {
