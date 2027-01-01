@@ -274,29 +274,25 @@
 
       /* ---------- hero ---------- */
       .hero { position: relative; color: #fff; overflow: hidden; background: var(--green-950); }
-      /* For the New Year's season the hero's backdrop IS the party-crew
+      /* For the New Year's season the hero leads with the party-crew
          painting (assets/newyear-party-crew.webp) — the whole crew in
-         gold party hats — shown at full strength in place of the usual
-         faded dogs-playing photo (assets/daycare.jpg, which stays in
-         the assets untouched and goes back behind the hero after the
-         season; the preview cover still uses it too). The painting
-         shows at nearly full strength in its own bright, rich colors,
-         with a gentle brightness lift on the painting itself (see the
-         filter on .hero .bg) so it glows a touch stronger: there is
-         NO veil spread across the whole hero. The only shade
-         left is a soft, localised pool of dark green tucked directly
-         behind the words on the left — it fades to nothing well
-         before the middle of the hero, so the right side of the
-         painting, including the animals' faces and party hats, shows
-         completely clean and undarkened. Readability comes from that
-         local pool plus the stronger shadow halo behind the letters
-         themselves (see h1 / lede / status below). The Call and Book
-         buttons are solid and unchanged. The crop is anchored a
-         little high so the party hats and faces stay in frame at any
-         width. */
-      .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 1; filter: brightness(1.14) saturate(1.06); }
-      .hero .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 58% 82% at 27% 50%, rgba(9, 30, 16, .58) 0%, rgba(9, 30, 16, .38) 48%, rgba(9, 30, 16, 0) 74%), linear-gradient(to top, rgba(9, 30, 16, .16) 0%, rgba(9, 30, 16, 0) 28%); }
-      .hero .wrap { position: relative; padding: 64px 20px 72px; display: grid; grid-template-columns: minmax(0, 46rem); gap: 40px; align-items: center; }
+         gold party hats — in place of the usual faded dogs-playing
+         photo (assets/daycare.jpg, which stays in the assets
+         untouched and goes back to the hero after the season; the
+         preview cover still uses it too). At EVERY width the hero
+         stacks, exactly like the phone layout: the painting sits
+         across the top as a plain in-flow image at its own natural
+         wide shape, so nothing is cropped — all four animals, the
+         party hats, balloons and confetti show — with no text and no
+         buttons over it. The status line, headline, lede and the
+         Request / Call buttons flow below the painting on the hero's
+         deep green background (the section's own background color),
+         so there is no shade pool and no veil anywhere. The painting
+         keeps its gentle brightness lift (see the filter on
+         .hero .bg) so it glows a touch stronger in its own bright,
+         rich colors. */
+      .hero .bg { position: relative; display: block; width: 100%; height: auto; filter: brightness(1.14) saturate(1.06); }
+      .hero .wrap { position: relative; padding: 40px 20px 64px; display: grid; grid-template-columns: minmax(0, 46rem); gap: 40px; align-items: center; }
       /* The open-now pill sits at the top of the hero's text column. */
       .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
       .hero .status { display: inline-flex; align-items: center; gap: 8px; background: rgba(9,30,16,.58); border: 1px solid rgba(255,255,255,.35); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: .86rem; min-height: 36px; text-shadow: 0 1px 6px rgba(6,24,12,.6); }
@@ -338,17 +334,11 @@
       .stat b { display: block; font-family: "Baloo 2", sans-serif; font-size: 1.55rem; color: #ffd98a; line-height: 1.1; }
       .stat span { font-size: .86rem; font-weight: 700; color: #cfe3c8; }
       @media (max-width: 760px) {
-        /* PHONE ONLY: the hero stacks instead of layering. The
-           party-crew painting sits across the top at its own natural
-           wide shape — a plain in-flow image, so nothing is cropped:
-           all four animals, the party hats, balloons and confetti
-           show. The headline, lede and Call / Request buttons flow
-           below the painting on the hero's deep green background
-           (the section's own background color), so the shade pool is
-           gone entirely at this width. Desktop and larger screens
-           keep the full-bleed painting behind the words, unchanged. */
-        .hero .bg { position: relative; inset: auto; height: auto; }
-        .hero .shade { display: none; }
+        /* PHONE ONLY spacing for the stacked hero (the stacking
+           itself is the base layout at every width — see .hero .bg
+           above): the bare "?" row appears in the green band under
+           the painting, and the words below it sit a little tighter
+           than on desktop. */
         .hero-parked { display: flex; justify-content: flex-end; align-items: center; position: relative; z-index: 3; padding: 10px 14px 0 20px; }
         .hero .wrap { grid-template-columns: 1fr; padding: 14px 20px 52px; }
         .stats .wrap { grid-template-columns: repeat(2, 1fr); }
@@ -776,21 +766,18 @@
 
     <main id="top">
       <!-- HERO — for the New Year's season the party-crew painting
-           (the whole crew in gold party hats) is the hero's backdrop
-           itself, in place of the usual faded dogs-playing photo.
-           That photo (assets/daycare.jpg) stays in the assets
-           untouched and goes back behind the hero after the season.
-           The hero's words and buttons sit over the painting on a
-           deep green shade so they stay fully readable. On phone
-           widths only, the hero stacks instead: the whole painting
+           (the whole crew in gold party hats) leads the hero, in
+           place of the usual faded dogs-playing photo. That photo
+           (assets/daycare.jpg) stays in the assets untouched and
+           goes back to the hero after the season. At every width the
+           hero stacks like the phone layout: the whole painting
            shows across the top at its natural wide shape, uncropped,
-           and the words and buttons sit below it on the deep green
-           background, with nothing sitting over the painting. The
-           round New Year's fireworks medallion lives down beside
-           the "Specials & events" heading instead. -->
+           with nothing sitting over it, and the status line, headline,
+           words and buttons sit below it on the deep green
+           background. The round New Year's fireworks medallion lives
+           down beside the "Specials & events" heading instead. -->
       <section class="hero">
         <img class="bg" src="assets/newyear-party-crew.webp" alt="" aria-hidden="true" />
-        <div class="shade"></div>
         <div class="refresh-corner">
           <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh this page" title="Refresh — load the newest copy of this page">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
