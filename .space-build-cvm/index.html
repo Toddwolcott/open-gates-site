@@ -292,6 +292,25 @@
          .hero .bg) so it glows a touch stronger in its own bright,
          rich colors. */
       .hero .bg { position: relative; display: block; width: 100%; height: auto; filter: brightness(1.14) saturate(1.06); }
+      /* Seasonal "Happy New Year!" line — its own festive gold line
+         in the green band directly under the header painting, above
+         the open-now status line, at every width. It sits in normal
+         flow below the painting (never over the artwork, which stays
+         clean) and comes back off when the New Year's artwork comes
+         down. */
+      .hero-newyear {
+        position: relative; text-align: center;
+        font-family: "Baloo 2", "Nunito", system-ui, sans-serif; font-weight: 800;
+        color: #ffd98a; font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+        line-height: 1.15; letter-spacing: .01em;
+        padding: 26px 20px 0; margin: 0;
+        text-shadow: 0 2px 16px rgba(6, 24, 12, .65), 0 1px 4px rgba(6, 24, 12, .7);
+      }
+      .hero .hero-newyear ~ .wrap { padding-top: 20px; }
+      @media (max-width: 760px) {
+        .hero-newyear { padding-top: 18px; font-size: 1.55rem; }
+        .hero .hero-newyear ~ .wrap { padding-top: 8px; }
+      }
       .hero .wrap { position: relative; padding: 40px 20px 64px; display: grid; grid-template-columns: minmax(0, 46rem); gap: 40px; align-items: center; }
       /* The open-now pill sits at the top of the hero's text column. */
       .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
@@ -794,6 +813,11 @@
            down beside the "Specials & events" heading instead. -->
       <section class="hero">
         <img class="bg" data-hatch-src="assets/newyear-party-crew.webp" alt="" aria-hidden="true" />
+        <!-- Seasonal: festive gold line in the green band directly
+             under the painting, above the open-now status line.
+             Nothing sits over the painting itself. Remove this line
+             when the New Year's artwork comes down. -->
+        <p class="hero-newyear">Happy New Year!</p>
         <div class="refresh-corner">
           <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh this page" title="Refresh — load the newest copy of this page">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
