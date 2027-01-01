@@ -618,11 +618,13 @@
       .visit-card .addr-note { color: var(--ink-soft); font-weight: 600; margin: 0 0 16px; }
       .visit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
       /* PHONE ONLY: the Get Directions and Call buttons in the
-         Come see us card sit centered. The address and hours text
-         above them stays left-aligned as it is, and desktop keeps
-         the buttons left-aligned. */
+         Come see us card sit centered, and so do the address line
+         and the "Serving Florence, Muscle Shoals…" line under it.
+         The hours rows above stay as they are, and desktop keeps
+         everything left-aligned. */
       @media (max-width: 760px) {
         .visit-actions { justify-content: center; }
+        .visit-card .addr, .visit-card .addr-note { text-align: center; }
       }
       .fb-note { display: flex; gap: 12px; align-items: flex-start; background: var(--green-50); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 18px; font-weight: 600; color: var(--ink-soft); max-width: 100%; }
       .fb-note svg { flex: none; margin-top: 2px; }
