@@ -310,15 +310,10 @@
       .hero p.lede { font-size: clamp(1.05rem, 2vw, 1.25rem); margin: 18px 0 28px; max-width: 34rem; color: #eef4ea; font-weight: 600; text-shadow: 0 1px 18px rgba(6, 24, 12, .78), 0 1px 4px rgba(6, 24, 12, .8), 0 0 3px rgba(6, 24, 12, .6); }
       .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
       .hero .btn-call-hero { background: #fff; color: var(--green-900); }
-      /* Seasonal New Year's medallion: the round fireworks icon
-         (the golden retriever and gray tabby cat in gold party hats
-         looking up at the fireworks) sits SMALL in the hero's
-         bottom-right corner, out of the way of the party-crew
-         painting so the full header shows unobstructed. It replaces
-         the big round logo that used to occupy the hero's right
-         column; the regular logo still heads the preview cover and
-         the footer. */
-      .hero-corner-icon { position: absolute; right: 18px; bottom: 18px; z-index: 3; width: 88px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 10px 26px rgba(0,0,0,.4); }
+      /* The round New Year's fireworks medallion no longer sits in
+         the hero — it now lives large beside the "Specials & events"
+         heading (see .specials-icon below), so the party-crew
+         painting fills the whole header with nothing over it. */
       /* Parked questions mark — phone only, hidden on desktop where the
          floating Ask Us Anything pill stays as it is. On phones it sits
          embedded in the dark green band directly under the header
@@ -351,14 +346,11 @@
            below the painting on the hero's deep green background
            (the section's own background color), so the shade pool is
            gone entirely at this width. Desktop and larger screens
-           keep the full-bleed painting behind the words, unchanged.
-           The small round fireworks icon stays tucked in the hero's
-           bottom-right corner either way. */
+           keep the full-bleed painting behind the words, unchanged. */
         .hero .bg { position: relative; inset: auto; height: auto; }
         .hero .shade { display: none; }
         .hero-parked { display: flex; justify-content: flex-end; align-items: center; position: relative; z-index: 3; padding: 10px 14px 0 20px; }
         .hero .wrap { grid-template-columns: 1fr; padding: 14px 20px 52px; }
-        .hero-corner-icon { width: 64px; right: 14px; bottom: 14px; }
         .stats .wrap { grid-template-columns: repeat(2, 1fr); }
       }
 
@@ -467,6 +459,22 @@
       @media (max-width: 520px) { .book form { grid-template-columns: 1fr; } }
 
       /* ---------- specials & events ---------- */
+      /* The round New Year's fireworks medallion sits at the right
+         side of the "Specials & events" heading area, in the empty
+         space above the "What's on now" box — large on desktop so it
+         fills that area and reads clearly at a glance. On phones it
+         stays in the same spot beside the heading, sized down to fit
+         the narrower row without crowding the heading words. */
+      .specials-head { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-bottom: 36px; }
+      .specials-head .sec-head { margin-bottom: 0; flex: 1 1 auto; min-width: 0; }
+      .specials-icon { width: 176px; height: 176px; aspect-ratio: 1; flex: none; border-radius: 50%; object-fit: cover; border: 4px solid #fff; outline: 3px solid var(--green-700); box-shadow: 0 14px 34px rgba(13,43,24,.28); background: var(--green-900); }
+      @media (max-width: 760px) {
+        .specials-head { gap: 16px; margin-bottom: 28px; }
+        .specials-icon { width: 104px; height: 104px; border-width: 3px; outline-width: 2px; }
+      }
+      @media (max-width: 420px) {
+        .specials-icon { width: 88px; height: 88px; }
+      }
       .specials-frame { background: var(--card); border: 3px solid var(--green-700); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px; }
       .specials-frame h3 { font-size: 1.5rem; font-weight: 800; color: var(--green-800); margin-bottom: 8px; }
       @media (prefers-color-scheme: dark) { .specials-frame h3 { color: #a8d5a0; } }
@@ -777,9 +785,9 @@
            widths only, the hero stacks instead: the whole painting
            shows across the top at its natural wide shape, uncropped,
            and the words and buttons sit below it on the deep green
-           background. The round New Year's fireworks icon sits small
-           in the hero's bottom-right corner so the full painting
-           shows. -->
+           background, with nothing sitting over the painting. The
+           round New Year's fireworks medallion lives down beside
+           the "Specials & events" heading instead. -->
       <section class="hero">
         <img class="bg" src="assets/newyear-party-crew.webp" alt="" aria-hidden="true" />
         <div class="shade"></div>
@@ -808,7 +816,6 @@
             </div>
           </div>
         </div>
-        <img class="hero-corner-icon" src="assets/newyear-icon-fireworks-round.png" alt="Golden retriever and gray tabby cat in gold party hats looking up at New Year's fireworks" />
       </section>
       <div class="stats" aria-label="About Open Gates">
         <div class="wrap">
@@ -821,9 +828,12 @@
       <!-- SPECIALS & EVENTS -->
       <section class="block alt" id="specials">
         <div class="wrap">
-          <div class="sec-head">
-            <h2>Specials &amp; events</h2>
-            <p>Good deals and fun days at Open Gates — this is the box where they'll be posted.</p>
+          <div class="specials-head">
+            <div class="sec-head">
+              <h2>Specials &amp; events</h2>
+              <p>Good deals and fun days at Open Gates — this is the box where they'll be posted.</p>
+            </div>
+            <img class="specials-icon" src="assets/newyear-icon-fireworks-round.png" alt="Golden retriever and gray tabby cat in gold party hats looking up at New Year's fireworks" />
           </div>
           <div class="specials-frame">
             <div>
