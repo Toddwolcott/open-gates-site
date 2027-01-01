@@ -298,7 +298,8 @@
          across the top as a plain in-flow image at its own natural
          wide shape, so nothing is cropped — all four animals, the
          party hats, balloons and confetti show — with no text and no
-         buttons over it. The status line, headline, lede and the
+         buttons over it. The business name, the Happy New Year
+         line, the headline, the status line, lede and the
          Request / Call buttons flow below the painting on the hero's
          deep green background (the section's own background color),
          so there is no shade pool and no veil anywhere. The painting
@@ -333,11 +334,11 @@
         padding: 8px 20px 0; margin: 0;
         text-shadow: 0 2px 16px rgba(6, 24, 12, .65), 0 1px 4px rgba(6, 24, 12, .7);
       }
-      .hero .hero-newyear ~ .wrap { padding-top: 20px; }
+      .hero .hero-headline ~ .wrap { padding-top: 26px; }
       @media (max-width: 760px) {
         .hero-brand { padding-top: 20px; font-size: clamp(2rem, 9vw, 2.6rem); }
         .hero-newyear { padding-top: 6px; font-size: 1.55rem; }
-        .hero .hero-newyear ~ .wrap { padding-top: 8px; }
+        .hero .hero-headline ~ .wrap { padding-top: 16px; }
       }
       .hero .wrap { position: relative; padding: 40px 20px 64px; display: grid; grid-template-columns: minmax(0, 46rem); gap: 40px; align-items: center; }
       /* The open-now pill sits at the top of the hero's text column. */
@@ -350,11 +351,16 @@
       .hero .status.closed .dot { background: #f2b04a; }
       .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); font-weight: 800; letter-spacing: -.01em; text-shadow: 0 2px 28px rgba(6, 24, 12, .78), 0 1px 6px rgba(6, 24, 12, .85), 0 0 3px rgba(6, 24, 12, .65); }
       .hero h1 .accent { color: #ffd98a; }
+      /* The headline sits directly underneath the Happy New Year
+         line, outside the wrap, centered, with a comfortable line's
+         worth of room between them — closer than the old layout,
+         not squeezed. */
+      .hero-headline { position: relative; text-align: center; padding: 18px 20px 0; max-width: 46rem; margin-left: auto; margin-right: auto; }
       .hero p.lede { font-size: clamp(1.05rem, 2vw, 1.25rem); margin: 18px 0 28px; max-width: 34rem; color: #eef4ea; font-weight: 600; text-shadow: 0 1px 18px rgba(6, 24, 12, .78), 0 1px 4px rgba(6, 24, 12, .8), 0 0 3px rgba(6, 24, 12, .6); }
       .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
       .hero .btn-call-hero { background: #fff; color: var(--green-900); }
       /* Center everything in the green band under the painting at
-         every width — the open-now status line, the headline, the
+         every width — the headline, the open-now status line, the
          information text, and the Request / Call buttons all sit
          centered in the band, on phones just as on desktop. */
       .hero .wrap { justify-content: center; text-align: center; }
@@ -366,20 +372,19 @@
          the hero — it now lives large beside the "Specials & events"
          heading (see .specials-icon below), so the party-crew
          painting fills the whole header with nothing over it. */
-      /* Parked questions mark — phone only, hidden on desktop where the
+      /* Parked questions link — phone only, hidden on desktop where the
          floating Ask Us Anything pill stays as it is. On phones it sits
-         embedded in the dark green band directly under the header
-         painting, in normal flow as part of that green section: just
-         the bare "?" symbol itself — no round button, no backing shape,
-         no label or words beside or under it. It opens the same help
-         box as the desktop pill. */
+         at the very bottom of the green band under the header painting,
+         in normal flow as part of that green section: the plain words
+         "Have any questions?" in festive gold, centered — no round
+         button, no backing shape. Tapping the words opens the same
+         help box as the desktop pill. */
       .hero-parked { display: none; }
       .hero-q-btn {
         background: transparent; border: 0; box-shadow: none; border-radius: 0;
-        color: #ffd98a; cursor: pointer; padding: 4px 10px;
-        width: 52px; height: 52px; min-height: 52px;
-        display: grid; place-items: center;
-        font-family: "Nunito", system-ui, sans-serif; font-weight: 400; font-size: 1.55rem; line-height: 1;
+        color: #ffd98a; cursor: pointer; padding: 10px 16px;
+        min-height: 48px;
+        font-family: "Baloo 2", "Nunito", system-ui, sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.2;
         text-shadow: 0 1px 8px rgba(6,24,12,.55);
         -webkit-tap-highlight-color: transparent;
       }
@@ -392,10 +397,11 @@
       @media (max-width: 760px) {
         /* PHONE ONLY spacing for the stacked hero (the stacking
            itself is the base layout at every width — see .hero .bg
-           above): the bare "?" row appears in the green band under
-           the painting, and the words below it sit a little tighter
-           than on desktop. */
-        .hero-parked { display: flex; justify-content: flex-end; align-items: center; position: relative; z-index: 3; padding: 10px 14px 0 20px; }
+           above): the "Have any questions?" row appears at the very
+           bottom of the green band under the painting, centered
+           under the buttons, and the words above it sit a little
+           tighter than on desktop. */
+        .hero-parked { display: flex; justify-content: center; align-items: center; grid-column: 1 / -1; position: relative; z-index: 3; margin-top: 26px; }
         .hero .wrap { grid-template-columns: 1fr; padding: 14px 20px 52px; }
         .stats .wrap { grid-template-columns: repeat(2, 1fr); }
       }
@@ -666,10 +672,11 @@
       .ai-help-btn .pulse { width: 8px; height: 8px; border-radius: 50%; background: #7ee2a0; flex: none; }
       @media (max-width: 760px) {
         /* On phones the floating help button does not float at all: it is
-           gone from the corners, and in its place the bare "?" in the
-           green band under the header painting (.hero-parked /
-           .hero-q-btn) opens the same help box. Nothing floats over
-           the words or the artwork. Desktop keeps the floating pill. */
+           gone from the corners, and in its place the "Have any
+           questions?" words at the bottom of the green band under the
+           header painting (.hero-parked / .hero-q-btn) open the same
+           help box. Nothing floats over the words or the artwork.
+           Desktop keeps the floating pill. */
         .ai-help-btn { display: none; }
       }
       /* The panel is plain stacked blocks in normal flow — heading, answer
@@ -865,10 +872,11 @@
            goes back to the hero after the season. At every width the
            hero stacks like the phone layout: the whole painting
            shows across the top at its natural wide shape, uncropped,
-           with nothing sitting over it, and the status line, headline,
-           words and buttons sit below it on the deep green
-           background. The round New Year's fireworks medallion lives
-           down beside the "Specials & events" heading instead. -->
+           with nothing sitting over it, and the business name, the
+           Happy New Year line, the headline, the status line, words
+           and buttons sit below it on the deep green background. The
+           round New Year's fireworks medallion lives down beside the
+           "Specials & events" heading instead. -->
       <section class="hero">
         <img class="bg" data-hatch-src="assets/newyear-party-crew.webp" alt="" aria-hidden="true" />
         <!-- Business name: first line in the green band directly
@@ -878,33 +886,38 @@
         <p class="hero-brand">Open Gates Pet Resort</p>
         <!-- Seasonal: festive gold line in the green band directly
              under the painting, below the business name and above
-             the open-now status line. Nothing sits over the painting
-             itself. Remove this line when the New Year's artwork
-             comes down. -->
+             the headline. Nothing sits over the painting itself.
+             Remove this line when the New Year's artwork comes
+             down. -->
         <p class="hero-newyear">Happy New Year!</p>
+        <!-- Headline: sits directly underneath the Happy New Year
+             line, a comfortable line's worth of room between them,
+             above the open-now status line and everything else in
+             the band. -->
+        <h1 class="hero-headline">A vacation for your pet, <span class="accent">right here at home.</span></h1>
         <div class="refresh-corner">
           <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh this page" title="Refresh — load the newest copy of this page">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           </button>
-        </div>
-        <!-- Phone only: the bare "?" embedded in the green band right
-             under the painting. Just the symbol — no circle, no backing,
-             no words. Tapping it opens the same Ask Us Anything help
-             box as the desktop floating pill. Hidden on desktop. -->
-        <div class="hero-parked">
-          <button class="hero-q-btn" id="aiHelpBtnParked" type="button" aria-label="Ask us anything — open the help box" aria-haspopup="dialog" aria-expanded="false" aria-controls="aiPanel">?</button>
         </div>
         <div class="wrap">
           <div>
             <div class="hero-pills">
               <span class="status" id="openStatus"><span class="dot"></span><span id="openStatusText">Saint Florian, Alabama</span></span>
             </div>
-            <h1>A vacation for your pet, <span class="accent">right here at home.</span></h1>
             <p class="lede">Cage-free boarding, grooming, and doggie daycare for dogs and cats — family-run in Saint Florian for 10 years, with room to run and people who know your pet by name.</p>
             <div class="ctas">
               <a class="btn btn-red" href="#rates">Request a Reservation</a>
               <a class="btn btn-call-hero" href="tel:+12564126364">Call (256) 412-6364</a>
             </div>
+          </div>
+          <!-- Phone only: the "Have any questions?" words at the very
+               bottom of the green band, below the buttons — the last
+               thing in the band. Tapping them opens the same Ask Us
+               Anything help box as the desktop floating pill. Hidden
+               on desktop. -->
+          <div class="hero-parked">
+            <button class="hero-q-btn" id="aiHelpBtnParked" type="button" aria-label="Ask us anything — open the help box" aria-haspopup="dialog" aria-expanded="false" aria-controls="aiPanel">Have any questions?</button>
           </div>
         </div>
       </section>
