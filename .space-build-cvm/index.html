@@ -263,32 +263,26 @@
         .preview-actions .btn { width: 100%; }
       }
 
-      /* ---------- New Year's banner ---------- */
-      /* Todd's pick for New Year's: the whole crew in gold party hats
-         with confetti and balloons, run as a full-width strip across
-         the very top of the main page, ABOVE the hero — so it's the
-         first thing seen once the cover lifts, and it can never sit
-         on top of the business name, the hero's call / book buttons,
-         or the refresh button, which all stay untouched inside the
-         hero below it. No text sits over the
-         artwork at all, so nothing near it loses readability.
-         The strip's height grows with the screen (capped on wide
-         desktops) and the crop is anchored high, so the party hats
-         and every face stay in frame at any width; on phones the
-         strip is nearly the painting's own shape, so the whole crew
-         shows. A thin gold rule along the bottom ties it into the
-         hero's dark green. */
-      .newyear-banner { background: #0b1e3a; border-bottom: 3px solid var(--gold); line-height: 0; }
-      .newyear-banner img { width: 100%; height: clamp(180px, 42vw, 500px); object-fit: cover; object-position: 50% 18%; }
-
       /* ---------- hero ---------- */
       .hero { position: relative; color: #fff; overflow: hidden; background: var(--green-950); }
-      /* Halfway veil: photo at 70% (between the first build's 50% and the
-         bright version's 92%) with the shade gradient at about half its
-         original heavy strength. The words keep their readability from the
-         soft shadow halo behind the letters (see h1 / lede / status below). */
-      .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .70; }
-      .hero .shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(9, 30, 16, .50) 0%, rgba(9, 30, 16, .30) 55%, rgba(9, 30, 16, .14) 100%); }
+      /* For the New Year's season the hero's backdrop IS the party-crew
+         painting (assets/newyear-party-crew.webp) — the whole crew in
+         gold party hats — shown at full strength in place of the usual
+         faded dogs-playing photo (assets/daycare.jpg, which stays in
+         the assets untouched and goes back behind the hero after the
+         season; the preview cover still uses it too). The painting is
+         bright and busy — golden fur sits right where the headline
+         goes — so the shade works harder than it did over the photo:
+         a deep green veil, strongest behind the words on the left and
+         easing off toward the right so the crew still shines through,
+         plus a soft rise from the bottom edge. Together with the
+         shadow halo behind the letters (see h1 / lede / status below)
+         the business name, the Call button, and the Book a Stay /
+         Request a Reservation button all stay fully readable over the
+         artwork. The crop is anchored a little high so the party hats
+         and faces stay in frame at any width. */
+      .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 1; }
+      .hero .shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(9, 30, 16, .80) 0%, rgba(9, 30, 16, .62) 52%, rgba(9, 30, 16, .44) 100%), linear-gradient(to top, rgba(9, 30, 16, .42) 0%, rgba(9, 30, 16, 0) 55%); }
       .hero .wrap { position: relative; padding: 64px 20px 72px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
       /* The open-now pill sits at the top of the hero's text column. */
       .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
@@ -724,16 +718,15 @@
     </div>
 
     <main id="top">
-      <!-- NEW YEAR'S BANNER — the whole crew in gold party hats,
-           across the top of the page above the hero. Pure artwork,
-           no words over it; the hero and all its buttons follow
-           right below, unchanged. -->
-      <div class="newyear-banner">
-        <img data-hatch-src="assets/newyear-party-crew.webp" alt="The Open Gates crew celebrating New Year's — a golden retriever, a gray tabby cat, a Yorkie, and an orange tabby cat, all wearing gold party hats under gold balloons, confetti, and streamers" width="2288" height="1088" decoding="async" />
-      </div>
-      <!-- HERO -->
+      <!-- HERO — for the New Year's season the party-crew painting
+           (the whole crew in gold party hats) is the hero's backdrop
+           itself, in place of the usual faded dogs-playing photo.
+           That photo (assets/daycare.jpg) stays in the assets
+           untouched and goes back behind the hero after the season.
+           The hero's words and buttons sit over the painting on a
+           deep green shade so they stay fully readable. -->
       <section class="hero">
-        <img class="bg" data-hatch-src="assets/daycare.jpg" alt="" aria-hidden="true" />
+        <img class="bg" data-hatch-src="assets/newyear-party-crew.webp" alt="" aria-hidden="true" />
         <div class="shade"></div>
         <div class="refresh-corner">
           <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh this page" title="Refresh — load the newest copy of this page">
@@ -1233,7 +1226,7 @@
           <p>Boarding • Grooming • Doggie Daycare — 3465 Co Rd 30, Saint Florian, AL 35634</p>
           <p><a href="tel:+12564126364">(256) 412-6364</a> · <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Find us on Facebook</a></p>
           <!-- Build stamp: refresh this date and time on EVERY edit, so a screenshot or an old cached copy can always be told apart from the newest build. -->
-          <p class="build-stamp">Page updated Jan 1, 2027 · 9:18 AM</p>
+          <p class="build-stamp">Page updated Jan 1, 2027 · 9:22 AM</p>
         </div>
       </div>
     </footer>
