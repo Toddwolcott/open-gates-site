@@ -442,16 +442,17 @@
       .rates .fine { font-size: .86rem; color: var(--ink-soft); font-weight: 600; margin: 14px 0 0; }
 
       /* ---------- grooming price list ---------- */
-      .groom-head { margin: 46px auto 0; max-width: 44rem; text-align: center; }
+      /* The wide bath banner runs the full width of the section, edge
+         to edge like the footer banner: the bichon in the bubble bath
+         with the poodles waiting their turn, towels over their
+         shoulders. It sits outside the section's wrap (a direct child
+         of the section) so nothing trims its sides, and the heading
+         with its line sits centered below it. */
+      .groom-banner { width: 100%; height: auto; display: block; margin-top: 52px; }
+      .groom-head { margin: 30px auto 0; max-width: 44rem; text-align: center; }
       .groom-head h3 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 800; color: var(--green-900); }
       @media (prefers-color-scheme: dark) { .groom-head h3 { color: var(--ink); } }
       .groom-head p { margin: 8px 0 0; color: var(--ink-soft); font-weight: 600; }
-      /* The Bath & Spa painting rides in the price list's header, next
-         to its heading: a framed square in the site's dark green, sized
-         to read as a header piece rather than a thumbnail. */
-      .groom-head.has-art { display: flex; align-items: center; justify-content: center; gap: 22px; max-width: 52rem; text-align: center; }
-      .groom-art { width: 138px; height: 138px; flex: none; object-fit: cover; border-radius: 16px; border: 3px solid var(--green-800); box-shadow: var(--shadow); background: var(--green-900); }
-      @media (max-width: 520px) { .groom-head.has-art { gap: 16px; } .groom-art { width: 106px; height: 106px; border-radius: 14px; } }
       .groom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; align-items: start; }
       .groom-grid > * { min-width: 0; }
       @media (max-width: 900px) { .groom-grid { grid-template-columns: 1fr; } }
@@ -1052,12 +1053,12 @@
             </div>
           </div>
 
-          <div class="groom-head has-art">
-            <img class="groom-art" data-hatch-src="assets/art-bath.webp" alt="Painting of a white bichon frisé sitting in a bubble bath with a yellow rubber duck, towels and a paw-print shampoo bottle beside the tub" loading="lazy" decoding="async" />
-            <div>
-              <h3>Grooming &amp; spa price list</h3>
-              <p>Everyday grooming prices by size — no need to call for a quote. Prices can vary with coat condition and breed.</p>
-            </div>
+        </div>
+        <img class="groom-banner" data-hatch-src="assets/bath-banner-poodles.webp" alt="Painting of a white bichon frisé soaking in a bubble bath with a yellow rubber duck, while poodles with towels over their shoulders wait their turn for a bath" loading="lazy" decoding="async" />
+        <div class="wrap">
+          <div class="groom-head">
+            <h3>Grooming &amp; spa price list</h3>
+            <p>Everyday grooming prices by size — no need to call for a quote. Prices can vary with coat condition and breed.</p>
           </div>
           <div class="groom-grid">
             <div class="rates">
@@ -1358,7 +1359,7 @@
           <p>Boarding • Grooming • Doggie Daycare — 3465 Co Rd 30, Saint Florian, AL 35634</p>
           <p><a href="tel:+12564126364">(256) 412-6364</a> · <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Find us on Facebook</a></p>
           <!-- Build stamp: refresh this date and time on EVERY edit, so a screenshot or an old cached copy can always be told apart from the newest build. -->
-          <p class="build-stamp">Page updated Jan 1, 2027 · 2:41 PM</p>
+          <p class="build-stamp">Page updated Jan 1, 2027 · 2:47 PM</p>
         </div>
       </div>
     </footer>
