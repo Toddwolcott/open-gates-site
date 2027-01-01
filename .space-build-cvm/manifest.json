@@ -1,8 +1,8 @@
 {
-  "built_at": "2027-01-01T15:32:57.484632873+00:00",
+  "built_at": "2027-01-01T15:34:30.780633687+00:00",
   "cvm_runtime_version": 5,
   "entrypoint": "index.html",
   "format": "hatch-space-cvm-v1",
   "source_manifest_format": "static-html-v1",
-  "source_standard_sha256": "791aaa6943a05304cffb47fe48aaeb4bb782d81ceb05154b1f1f908dc2e13312"
+  "source_standard_sha256": "e660ba6100f2482001ffbf94b58b39891ab92317a64ad260bc2371a43d0927c1"
 }

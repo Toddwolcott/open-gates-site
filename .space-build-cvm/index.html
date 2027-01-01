@@ -280,8 +280,10 @@
          faded dogs-playing photo (assets/daycare.jpg, which stays in
          the assets untouched and goes back behind the hero after the
          season; the preview cover still uses it too). The painting
-         shows at nearly full strength in its own bright, rich colors:
-         there is NO veil spread across the whole hero. The only shade
+         shows at nearly full strength in its own bright, rich colors,
+         with a gentle brightness lift on the painting itself (see the
+         filter on .hero .bg) so it glows a touch stronger: there is
+         NO veil spread across the whole hero. The only shade
          left is a soft, localised pool of dark green tucked directly
          behind the words on the left — it fades to nothing well
          before the middle of the hero, so the right side of the
@@ -292,7 +294,7 @@
          buttons are solid and unchanged. The crop is anchored a
          little high so the party hats and faces stay in frame at any
          width. */
-      .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 1; }
+      .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 1; filter: brightness(1.14) saturate(1.06); }
       .hero .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 58% 82% at 27% 50%, rgba(9, 30, 16, .58) 0%, rgba(9, 30, 16, .38) 48%, rgba(9, 30, 16, 0) 74%), linear-gradient(to top, rgba(9, 30, 16, .16) 0%, rgba(9, 30, 16, 0) 28%); }
       .hero .wrap { position: relative; padding: 64px 20px 72px; display: grid; grid-template-columns: minmax(0, 46rem); gap: 40px; align-items: center; }
       /* The open-now pill sits at the top of the hero's text column. */
