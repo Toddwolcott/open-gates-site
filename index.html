@@ -624,8 +624,18 @@
       @media (max-width: 760px) {
         .visit-actions { justify-content: center; }
       }
-      .fb-note { display: flex; gap: 12px; align-items: flex-start; background: var(--green-50); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 18px; font-weight: 600; color: var(--ink-soft); }
+      .fb-note { display: flex; gap: 12px; align-items: flex-start; background: var(--green-50); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 18px; font-weight: 600; color: var(--ink-soft); max-width: 100%; }
       .fb-note svg { flex: none; margin-top: 2px; }
+      /* The note's text sits in a flex item, and a flex item refuses
+         to shrink below its longest unbreakable word — here the
+         facebook.com/opengatespetresort link — so on phone widths
+         the whole note ran past the right edge of its pale box and
+         off the page, clipping words like "bath-and-nails" at the
+         box edge. Letting the text item shrink (min-width: 0) and
+         letting the link itself break anywhere keeps every word
+         wrapped inside the box at any width. */
+      .fb-note span { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+      .fb-note a { overflow-wrap: anywhere; }
       /* ---------- location map ---------- */
       /* The static map image is the base layer of the stage and is
          visible from the first paint — no script has to run for a real
