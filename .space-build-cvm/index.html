@@ -294,7 +294,7 @@
          width. */
       .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 1; }
       .hero .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 58% 82% at 27% 50%, rgba(9, 30, 16, .58) 0%, rgba(9, 30, 16, .38) 48%, rgba(9, 30, 16, 0) 74%), linear-gradient(to top, rgba(9, 30, 16, .16) 0%, rgba(9, 30, 16, 0) 28%); }
-      .hero .wrap { position: relative; padding: 64px 20px 72px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
+      .hero .wrap { position: relative; padding: 64px 20px 72px; display: grid; grid-template-columns: minmax(0, 46rem); gap: 40px; align-items: center; }
       /* The open-now pill sits at the top of the hero's text column. */
       .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
       .hero .status { display: inline-flex; align-items: center; gap: 8px; background: rgba(9,30,16,.58); border: 1px solid rgba(255,255,255,.35); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: .86rem; min-height: 36px; text-shadow: 0 1px 6px rgba(6,24,12,.6); }
@@ -308,7 +308,15 @@
       .hero p.lede { font-size: clamp(1.05rem, 2vw, 1.25rem); margin: 18px 0 28px; max-width: 34rem; color: #eef4ea; font-weight: 600; text-shadow: 0 1px 18px rgba(6, 24, 12, .78), 0 1px 4px rgba(6, 24, 12, .8), 0 0 3px rgba(6, 24, 12, .6); }
       .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
       .hero .btn-call-hero { background: #fff; color: var(--green-900); }
-      .hero-logo { justify-self: center; width: min(320px, 70vw); aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 6px solid rgba(255,255,255,.85); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      /* Seasonal New Year's medallion: the round fireworks icon
+         (the golden retriever and gray tabby cat in gold party hats
+         looking up at the fireworks) sits SMALL in the hero's
+         bottom-right corner, out of the way of the party-crew
+         painting so the full header shows unobstructed. It replaces
+         the big round logo that used to occupy the hero's right
+         column; the regular logo still heads the preview cover and
+         the footer. */
+      .hero-corner-icon { position: absolute; right: 18px; bottom: 18px; z-index: 3; width: 88px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 10px 26px rgba(0,0,0,.4); }
       .stats { position: relative; background: var(--green-900); color: #eef4ea; }
       .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 22px; padding-bottom: 22px; }
       .stat { text-align: center; padding: 6px 4px; }
@@ -320,7 +328,7 @@
            local shade pool re-centres behind them there — still
            nothing spread over the painting as a whole. */
         .hero .shade { background: radial-gradient(ellipse 108% 56% at 50% 76%, rgba(9, 30, 16, .58) 0%, rgba(9, 30, 16, .38) 50%, rgba(9, 30, 16, 0) 76%), linear-gradient(to top, rgba(9, 30, 16, .16) 0%, rgba(9, 30, 16, 0) 28%); }
-        .hero-logo { order: -1; width: 168px; }
+        .hero-corner-icon { width: 64px; right: 14px; bottom: 14px; }
         .stats .wrap { grid-template-columns: repeat(2, 1fr); }
       }
 
@@ -739,7 +747,9 @@
            That photo (assets/daycare.jpg) stays in the assets
            untouched and goes back behind the hero after the season.
            The hero's words and buttons sit over the painting on a
-           deep green shade so they stay fully readable. -->
+           deep green shade so they stay fully readable. The round
+           New Year's fireworks icon sits small in the hero's
+           bottom-right corner so the full painting shows. -->
       <section class="hero">
         <img class="bg" data-hatch-src="assets/newyear-party-crew.webp" alt="" aria-hidden="true" />
         <div class="shade"></div>
@@ -760,8 +770,8 @@
               <a class="btn btn-call-hero" href="tel:+12564126364">Call (256) 412-6364</a>
             </div>
           </div>
-          <img class="hero-logo" data-hatch-src="assets/logo.jpg" alt="Open Gates Pet Resort logo — a golden retriever, a Yorkie, and two cats over the gate" />
         </div>
+        <img class="hero-corner-icon" data-hatch-src="assets/newyear-icon-fireworks-round.png" alt="Golden retriever and gray tabby cat in gold party hats looking up at New Year's fireworks" />
       </section>
       <div class="stats" aria-label="About Open Gates">
         <div class="wrap">
