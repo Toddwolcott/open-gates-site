@@ -131,7 +131,7 @@
          the hidden site behind it — keep them out of the way entirely so
          they never peek around the cover. They return the moment the
          cover lifts (gate-locked comes off). */
-      body.gate-locked .ai-help-btn, body.gate-locked .share-btn, body.gate-locked .action-bar { display: none !important; }
+      body.gate-locked .ai-help-btn, body.gate-locked .share-btn, body.gate-locked .action-bar, body.gate-locked .hero-parked { display: none !important; }
       .preview-card {
         width: 100%; max-width: 720px; margin: auto;
         padding: 0; text-align: center; position: relative;
@@ -319,6 +319,24 @@
          column; the regular logo still heads the preview cover and
          the footer. */
       .hero-corner-icon { position: absolute; right: 18px; bottom: 18px; z-index: 3; width: 88px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 10px 26px rgba(0,0,0,.4); }
+      /* Parked questions mark — phone only, hidden on desktop where the
+         floating Ask Us Anything pill stays as it is. On phones it sits
+         embedded in the dark green band directly under the header
+         painting, in normal flow as part of that green section: just
+         the bare "?" symbol itself — no round button, no backing shape,
+         no label or words beside or under it. It opens the same help
+         box as the desktop pill. */
+      .hero-parked { display: none; }
+      .hero-q-btn {
+        background: transparent; border: 0; box-shadow: none; border-radius: 0;
+        color: #ffd98a; cursor: pointer; padding: 4px 10px;
+        width: 52px; height: 52px; min-height: 52px;
+        display: grid; place-items: center;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 2.5rem; line-height: 1;
+        text-shadow: 0 1px 8px rgba(6,24,12,.55);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .hero-q-btn:hover, .hero-q-btn:active { background: transparent; color: #fff; }
       .stats { position: relative; background: var(--green-900); color: #eef4ea; }
       .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 22px; padding-bottom: 22px; }
       .stat { text-align: center; padding: 6px 4px; }
@@ -338,7 +356,8 @@
            bottom-right corner either way. */
         .hero .bg { position: relative; inset: auto; height: auto; }
         .hero .shade { display: none; }
-        .hero .wrap { grid-template-columns: 1fr; padding: 34px 20px 52px; }
+        .hero-parked { display: flex; justify-content: flex-end; align-items: center; position: relative; z-index: 3; padding: 10px 14px 0 20px; }
+        .hero .wrap { grid-template-columns: 1fr; padding: 14px 20px 52px; }
         .hero-corner-icon { width: 64px; right: 14px; bottom: 14px; }
         .stats .wrap { grid-template-columns: repeat(2, 1fr); }
       }
@@ -566,13 +585,12 @@
       .ai-help-btn svg { flex: none; }
       .ai-help-btn .pulse { width: 8px; height: 8px; border-radius: 50%; background: #7ee2a0; flex: none; }
       @media (max-width: 760px) {
-        /* On phones the help button shrinks to a small round button tucked in
-           the corner: the full labeled pill was wide enough to land on top of
-           the hero's Call button in the first screenful and cover it. Icon
-           only at phone width — the words come back on wider screens. */
-        .ai-help-btn { bottom: calc(86px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); right: 14px; width: 56px; height: 56px; min-height: 56px; padding: 0; justify-content: center; border-radius: 50%; }
-        .ai-help-btn .ai-help-label, .ai-help-btn .pulse { display: none; }
-        .ai-help-btn svg { width: 26px; height: 26px; }
+        /* On phones the floating help button does not float at all: it is
+           gone from the corners, and in its place the bare "?" in the
+           green band under the header painting (.hero-parked /
+           .hero-q-btn) opens the same help box. Nothing floats over
+           the words or the artwork. Desktop keeps the floating pill. */
+        .ai-help-btn { display: none; }
       }
       /* The panel is plain stacked blocks in normal flow — heading, answer
          area, Ask box, fine print — with NO scrollable region anywhere.
@@ -649,8 +667,9 @@
       /* ---------- share button ---------- */
       /* Small round button fixed in the bottom-left corner — the mirror of
          the help button in the bottom-right — so it stays easy to spot
-         without sitting on top of page content. On phones both floating
-         buttons lift above the Call/Book bar. */
+         without sitting on top of page content. Desktop only: on phones
+         there is no site share button at all, since phone browsers have
+         their own share in the browser menu. */
       .share-btn {
         position: fixed; left: 18px; bottom: 22px; z-index: 70;
         width: 52px; height: 52px; min-height: 52px; border-radius: 50%;
@@ -664,8 +683,8 @@
       .share-btn:active { transform: scale(.96); }
       @media (prefers-color-scheme: dark) { .share-btn { color: #a8d5a0; } }
       @media (max-width: 760px) {
-        .share-btn { left: 14px; bottom: calc(86px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); width: 56px; height: 56px; min-height: 56px; }
-        .share-btn svg { width: 25px; height: 25px; }
+        .share-btn { display: none; }
+        .share-toast { display: none; }
       }
       .share-toast {
         position: fixed; left: 18px; bottom: 86px; z-index: 71;
@@ -772,6 +791,13 @@
           <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh this page" title="Refresh — load the newest copy of this page">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           </button>
+        </div>
+        <!-- Phone only: the bare "?" embedded in the green band right
+             under the painting. Just the symbol — no circle, no backing,
+             no words. Tapping it opens the same Ask Us Anything help
+             box as the desktop floating pill. Hidden on desktop. -->
+        <div class="hero-parked">
+          <button class="hero-q-btn" id="aiHelpBtnParked" type="button" aria-label="Ask us anything — open the help box" aria-haspopup="dialog" aria-expanded="false" aria-controls="aiPanel">?</button>
         </div>
         <div class="wrap">
           <div>
@@ -1266,7 +1292,7 @@
           <p>Boarding • Grooming • Doggie Daycare — 3465 Co Rd 30, Saint Florian, AL 35634</p>
           <p><a href="tel:+12564126364">(256) 412-6364</a> · <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Find us on Facebook</a></p>
           <!-- Build stamp: refresh this date and time on EVERY edit, so a screenshot or an old cached copy can always be told apart from the newest build. -->
-          <p class="build-stamp">Page updated Jan 1, 2027 · 9:29 AM</p>
+          <p class="build-stamp">Page updated Jan 1, 2027 · 9:40 AM</p>
         </div>
       </div>
     </footer>
@@ -3018,6 +3044,7 @@ ${v}`;
 (function () {
   var panel = document.getElementById("aiPanel");
   var openBtn = document.getElementById("aiHelpBtn");
+  var parkedBtn = document.getElementById("aiHelpBtnParked");
   var closeBtn = document.getElementById("aiClose");
   var questionEl = document.getElementById("aiQuestion");
   var answerEl = document.getElementById("aiAnswerText");
@@ -3182,6 +3209,7 @@ ${v}`;
     panel.classList.add("open");
     document.body.classList.add("ai-open");
     __tunnel.setAttr(openBtn, "aria-expanded", "true");
+    if (parkedBtn) __tunnel.setAttr(parkedBtn, "aria-expanded", "true");
     setTimeout(function () {
       input.focus();
     }, 60);
@@ -3192,11 +3220,18 @@ ${v}`;
     document.body.classList.remove("typing");
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     __tunnel.setAttr(openBtn, "aria-expanded", "false");
-    openBtn.focus();
+    if (parkedBtn) __tunnel.setAttr(parkedBtn, "aria-expanded", "false");
+    var returnBtn = parkedBtn && parkedBtn.offsetParent !== null ? parkedBtn : openBtn;
+    returnBtn.focus();
   }
   openBtn.addEventListener("click", function () {
     if (panel.classList.contains("open")) closePanel();else openPanel();
   });
+  if (parkedBtn) {
+    parkedBtn.addEventListener("click", function () {
+      if (panel.classList.contains("open")) closePanel();else openPanel();
+    });
+  }
   closeBtn.addEventListener("click", closePanel);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && panel.classList.contains("open")) closePanel();
