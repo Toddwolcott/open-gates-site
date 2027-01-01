@@ -656,6 +656,14 @@
       footer p { margin: 2px 0; font-weight: 600; font-size: .95rem; }
       footer a { color: #ffd98a; font-weight: 800; }
       footer .build-stamp { font-size: .78rem; font-weight: 600; color: #9db894; margin-top: 10px; }
+      /* PHONE ONLY: the whole footer text block under the wide banner —
+         the business name, the Boarding • Grooming • Doggie Daycare
+         line with the address, the phone / Facebook line, and the
+         Page updated line — sits centered. Desktop keeps the
+         left-aligned row above. */
+      @media (max-width: 760px) {
+        footer .wrap { justify-content: center; text-align: center; }
+      }
 
       /* ---------- AI help ---------- */
       .ai-help-btn {
