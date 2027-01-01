@@ -196,36 +196,50 @@
       .preview-paws { display: flex; justify-content: center; gap: 10px; margin: 18px auto 2px; color: var(--gold); }
       .preview-paws svg { width: 22px; height: 22px; }
       .preview-paws svg:nth-child(2) { transform: translateY(-5px); width: 26px; height: 26px; }
-      /* The secret way in: a completely invisible hotspot that is ONLY
-         a small patch in the very bottom-left corner of the cover —
-         150px wide, 120px tall, anchored flush to the corner. No icon,
-         no text, no outline, no hover or press change — nothing on
-         screen marks it. The size is a plain fixed number on purpose:
-         an earlier version added the safe-area / bottom-padding inset
-         on top of an already tall patch, which let the patch grow well
-         beyond the corner (and over the cover's own buttons), so taps
-         that merely started in the lower-left slab lifted the cover.
-         Do not enlarge this patch or add inset terms back — a thumb
-         fits in 150×120, and anything bigger stops being a corner
-         spot. It listens for the touch itself (pointerdown / touchend),
-         not just a click: on a phone, a tap that shifts even slightly
-         inside the cover's scrollable layer gets claimed by the scroll
-         and the click is cancelled, which is how the first, smaller
-         version missed Todd's tap. touch-action: none keeps the
-         browser from treating a touch that starts here as a scroll
-         gesture at all. Tapping it lifts the cover just like typing
-         the preview word, so there's no re-typing after every refresh.
-         It is the ONLY tap target that lifts the cover: no handler on
-         the cover layer, the card, or anything else calls the lift —
-         taps anywhere else on the cover do nothing. */
+      /* The secret way in: a completely invisible hotspot in the
+         bottom-left corner of the cover — 150px wide, 120px tall.
+         No icon, no text, no outline, no hover or press change —
+         nothing on screen marks it. Tapping it lifts the cover just
+         like typing the preview word, so there's no re-typing after
+         every refresh.
+         PHONE FIX (Jan 1, 2027): the patch used to sit INSIDE the
+         cover's scrollable layer, flush with the screen's bottom
+         edge, and on a phone the tap never landed — it worked with
+         a mouse on the PC but not with a finger. Three things were
+         stacked against it on a phone: a fixed patch nested inside
+         a scrolling layer is exactly the element mobile browsers
+         hit-test worst; the very bottom edge of the screen is where
+         the phone's own bars and swipe-up zone sit; and the cover's
+         script puts the cursor in the code box on load, which on a
+         phone can shift the page so the corner the finger aims at
+         is not where the patch sits. So the patch now lives OUTSIDE
+         the cover, as a direct child of the page, layered above the
+         cover (z-index 1002 against the cover's 1000), and its
+         bottom edge rests on the same bottom inset the page's other
+         bottom controls use — the patch is NOT bigger, it is the
+         same 150×120, just shifted up by that inset so the phone's
+         own bar can't cover it; on a PC the inset is 0 and the
+         patch sits flush in the corner exactly as before. The
+         script also keeps a second ear on the cover itself: a touch
+         that BEGINS inside the patch's on-screen rectangle lifts
+         the cover even if some browser quirk keeps the touch from
+         reaching the patch — but a touch that begins on any link,
+         button or field never counts, so the cover's own Call,
+         Facebook and Enter controls keep their taps. The patch
+         shows only while the cover is up: the moment the cover
+         lifts, gate-locked comes off the body and the rule under
+         this one hides it, so it can never sit invisibly over the
+         real site. */
       .gate-secret {
-        position: fixed; left: 0; bottom: 0; z-index: 50;
+        position: fixed; left: 0; z-index: 1002;
+        bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
         width: 150px; height: 120px; min-height: 120px; padding: 0;
         background: transparent; border: 0; outline: none;
         color: transparent; cursor: default;
         touch-action: none; pointer-events: auto;
         -webkit-tap-highlight-color: transparent;
       }
+      body:not(.gate-locked) .gate-secret { display: none !important; }
       /* The construction artwork stands alone on the green, outside
          the cream boxes: it runs the full width of the cover column
          with its own light border around it, so it reads against the
@@ -767,10 +781,6 @@
       <button class="gate-refresh" id="gateRefreshBtn" type="button" aria-label="Refresh this page" title="Refresh — load the newest copy of this page">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
       </button>
-      <!-- Invisible secret hotspot: bottom-left corner of the cover.
-           Deliberately carries no label, icon, or styling of any kind.
-           One tap here opens the full site, same as typing "preview". -->
-      <button class="gate-secret" id="gateSecret" type="button" tabindex="-1" aria-hidden="true"></button>
       <div class="preview-card">
         <div class="preview-top">
         <img class="logo" src="assets/logo.jpg" alt="Open Gates Pet Resort logo — a golden retriever, a Yorkie, and two cats over the gate" />
@@ -801,6 +811,17 @@
         </div>
       </div>
     </div>
+
+    <!-- Invisible secret hotspot: bottom-left corner of the cover.
+         Deliberately carries no label, icon, or styling of any kind.
+         One tap here opens the full site, same as typing "preview".
+         It lives OUTSIDE the cover, at the page level above it: on a
+         phone a fixed patch nested inside the cover's scrolling layer
+         never received the tap (it worked with a mouse on the PC, not
+         with a finger), so it sits on its own layer where a touch
+         always reaches it. It hides itself the moment the cover lifts
+         (see the body:not(.gate-locked) rule with .gate-secret). -->
+    <button class="gate-secret" id="gateSecret" type="button" tabindex="-1" aria-hidden="true"></button>
 
     <main id="top">
       <!-- HERO — for the New Year's season the party-crew painting
@@ -1329,7 +1350,7 @@
           <p>Boarding • Grooming • Doggie Daycare — 3465 Co Rd 30, Saint Florian, AL 35634</p>
           <p><a href="tel:+12564126364">(256) 412-6364</a> · <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Find us on Facebook</a></p>
           <!-- Build stamp: refresh this date and time on EVERY edit, so a screenshot or an old cached copy can always be told apart from the newest build. -->
-          <p class="build-stamp">Page updated Jan 1, 2027 · 10:03 AM</p>
+          <p class="build-stamp">Page updated Jan 1, 2027 · 10:14 AM</p>
         </div>
       </div>
     </footer>
@@ -1889,15 +1910,17 @@
            error. Nothing is saved or sent anywhere; refreshing the page
            brings the cover back. The Preview button and the Enter key
            both submit the same check.
-           There's also a secret spot: an invisible hotspot in the very
+           There's also a secret spot: an invisible hotspot in the
            bottom-left corner of the cover. Tapping it lifts the cover
            the same way, no typing — handy after a refresh. Nothing on
            screen marks it, so a casual visitor has no way to spot it.
            Those are the ONLY two ways in: liftCover is called from the
-           form check below and from the hotspot's own listeners, and
-           nowhere else — no click or touch handler on the cover, the
-           card, or the page behind them lifts the cover, so a tap
-           anywhere else on the cover does nothing. */
+           form check below and from the secret-spot logic below, and
+           nowhere else. That logic listens on the patch itself and,
+           as a fallback, on the cover for a touch that begins inside
+           the patch's corner rectangle — a tap anywhere else on the
+           cover, and any tap that begins on the cover's own links,
+           buttons or fields, does nothing. */
         var gate = document.getElementById("previewGate");
         var form = document.getElementById("previewForm");
         var input = document.getElementById("previewPin");
@@ -1920,8 +1943,8 @@
              that shifts a few pixels inside the cover's scrollable
              layer can have its click cancelled by the scroll, so the
              first version missed real taps. pointerdown fires the
-             moment a finger (or mouse) lands, touchend covers
-             browsers without pointer events, and click stays as a
+             moment a finger (or mouse) lands, touchstart / touchend
+             cover browsers without pointer events, and click stays as a
              final fallback — the guard makes whichever arrives first
              the only one that runs. */
           var secretLifted = false;
@@ -1936,8 +1959,35 @@
             liftCover();
           };
           gateSecret.addEventListener("pointerdown", secretLift);
+          gateSecret.addEventListener("touchstart", secretLift, { passive: false });
           gateSecret.addEventListener("touchend", secretLift, { passive: false });
           gateSecret.addEventListener("click", secretLift);
+          /* Fallback ear on the cover itself, in the capture phase,
+             before the cover's scroll layer can claim the touch: if
+             a touch BEGINS inside the patch's on-screen rectangle
+             (read from the patch itself, so the test follows it
+             wherever the bottom inset puts it, with a few pixels of
+             forgiveness at the top and right edges), lift the cover
+             even when some phone-browser quirk kept the touch from
+             ever reaching the patch. A touch that begins on any of
+             the cover's own links, buttons or fields is never
+             counted, so those controls keep their taps, and a touch
+             anywhere else on the cover still does nothing. */
+          var cornerTap = function (e) {
+            if (secretLifted || gate.hidden) return;
+            var t = (e.touches && e.touches[0]) || e;
+            if (!t || typeof t.clientX !== "number" || typeof t.clientY !== "number") return;
+            if (e.target && e.target.closest && e.target.closest("a, button, input, select, textarea, label, summary")) return;
+            var r = gateSecret.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            if (t.clientX < r.left - 8 || t.clientX > r.right + 24) return;
+            if (t.clientY < r.top - 24 || t.clientY > r.bottom + 8) return;
+            secretLifted = true;
+            if (e.preventDefault) e.preventDefault();
+            liftCover();
+          };
+          gate.addEventListener("touchstart", cornerTap, { capture: true, passive: false });
+          gate.addEventListener("pointerdown", cornerTap, true);
         }
         /* Start focused on the box so Laurie/Todd can type right away */
         setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 80);
