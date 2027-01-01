@@ -87,9 +87,8 @@
          to sit in the top header bar, which is gone): anyone can tap it
          to reload the page and pull the newest copy. Reloading only
          re-fetches the page itself — it sends nothing and changes
-         nothing on the site. It wears the same glassy pill styling as
-         the Editor's Link in the opposite corner so it reads clearly
-         over the hero photo. */
+         nothing on the site. It wears a glassy pill styling so it
+         reads clearly over the hero photo. */
       .hero .refresh-corner { position: absolute; top: 14px; right: 16px; z-index: 3; }
       .refresh-btn {
         flex: none; width: 36px; height: 36px; min-height: 36px; border-radius: 50%;
@@ -270,8 +269,8 @@
          the very top of the main page, ABOVE the hero — so it's the
          first thing seen once the cover lifts, and it can never sit
          on top of the business name, the hero's call / book buttons,
-         the Editor's Link, or the refresh button, which all stay
-         untouched inside the hero below it. No text sits over the
+         or the refresh button, which all stay untouched inside the
+         hero below it. No text sits over the
          artwork at all, so nothing near it loses readability.
          The strip's height grows with the screen (capped on wide
          desktops) and the crop is anchored high, so the party hats
@@ -291,26 +290,8 @@
       .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .70; }
       .hero .shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(9, 30, 16, .50) 0%, rgba(9, 30, 16, .30) 55%, rgba(9, 30, 16, .14) 100%); }
       .hero .wrap { position: relative; padding: 64px 20px 72px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
-      /* The open-now pill sits at the top of the hero's text column.
-         The Editor's Link is a button wearing the exact same pill
-         styling — same glassy dark background, border, dot, and
-         lettering — just wide enough for its own words. It sits by
-         itself in the upper left corner of the hero and opens the
-         Editor's Box panel. */
+      /* The open-now pill sits at the top of the hero's text column. */
       .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-      /* Upper-left corner cluster: the Editor's Link pill with a red
-         arrow right beside it pointing back at the pill. A straight
-         horizontal arrow in the site's red-arrow style — same red,
-         size, stroke, and sliding motion as the help box's arrow,
-         brightened a step so it reads on the hero photo — sliding
-         left to right toward the pill. The wrapper itself never
-         takes clicks; only the pill does, and the arrow is purely
-         decorative, so nothing tappable is covered. */
-      .hero .editor-corner { position: absolute; top: 14px; left: 16px; z-index: 3; display: flex; align-items: center; gap: 8px; pointer-events: none; }
-      .hero .editor-corner .status { pointer-events: auto; }
-      .editor-arrow { width: 30px; height: 30px; flex: none; color: #ff5a4d; filter: drop-shadow(0 1px 5px rgba(6, 24, 12, .55)); animation: editor-arrow-point 1.6s ease-in-out infinite; pointer-events: none; }
-      @keyframes editor-arrow-point { 0%, 100% { transform: translateX(6px); } 50% { transform: translateX(-6px); } }
-      @media (prefers-reduced-motion: reduce) { .editor-arrow { animation: none; } }
       .hero .status { display: inline-flex; align-items: center; gap: 8px; background: rgba(9,30,16,.42); border: 1px solid rgba(255,255,255,.35); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: .86rem; min-height: 36px; text-shadow: 0 1px 6px rgba(6,24,12,.45); }
       .hero button.status { font-family: inherit; color: inherit; cursor: pointer; }
       .hero button.status:hover { background: rgba(9,30,16,.62); }
@@ -439,7 +420,7 @@
       @media (max-width: 520px) { .book form { grid-template-columns: 1fr; } }
 
       /* ---------- specials & events ---------- */
-      .specials-frame { background: var(--card); border: 3px solid var(--green-700); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center; }
+      .specials-frame { background: var(--card); border: 3px solid var(--green-700); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px; }
       .specials-frame h3 { font-size: 1.5rem; font-weight: 800; color: var(--green-800); margin-bottom: 8px; }
       @media (prefers-color-scheme: dark) { .specials-frame h3 { color: #a8d5a0; } }
       .specials-frame p { margin: 0 0 10px; color: var(--ink-soft); font-weight: 600; }
@@ -449,29 +430,8 @@
       .specials-list li:last-child { border-bottom: 0; }
       .specials-list li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
       .specials-list li b { color: var(--ink); }
-      .laurie-cta { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
-      .laurie-arrow { width: 46px; height: 58px; animation: laurie-bob 1.6s ease-in-out infinite; }
-      @keyframes laurie-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
-      @media (prefers-reduced-motion: reduce) { .laurie-arrow { animation: none; } }
-      .laurie-btn { font-size: 1.28rem; padding: 16px 32px; min-height: 58px; }
-      .laurie-note { font-size: .88rem; color: var(--ink-soft); font-weight: 600; margin: 8px 0 0; max-width: 18rem; }
       @media (max-width: 760px) { .specials-frame { grid-template-columns: 1fr; padding: 24px 20px; } }
 
-      /* ---------- Laurie panel ---------- */
-      .laurie-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(9, 26, 14, .55); display: none; align-items: center; justify-content: center; padding: 18px; }
-      .laurie-overlay.open { display: flex; }
-      body.modal-open { overflow: hidden; }
-      .laurie-panel { position: relative; background: var(--card); color: var(--ink); border-radius: 20px; width: 100%; max-width: 560px; max-height: calc(100dvh - 36px); overflow-y: auto; overscroll-behavior: contain; padding: 32px 32px 28px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
-      .laurie-panel h3 { font-size: 1.55rem; font-weight: 800; color: var(--green-800); margin-bottom: 12px; padding-right: 40px; }
-      @media (prefers-color-scheme: dark) { .laurie-panel h3 { color: #a8d5a0; } }
-      .laurie-panel p { margin: 0 0 12px; font-weight: 600; color: var(--ink-soft); }
-      .laurie-panel ul { margin: 0 0 14px; padding: 0; list-style: none; }
-      .laurie-panel ul li { padding: 6px 0 6px 26px; position: relative; font-weight: 600; color: var(--ink-soft); }
-      .laurie-panel ul li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
-      .laurie-panel ul li b, .laurie-panel p b { color: var(--ink); }
-      .laurie-close { position: absolute; top: 14px; right: 14px; background: var(--green-50); border: 1px solid var(--line); color: var(--ink); width: 38px; height: 38px; min-height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; line-height: 1; }
-      .laurie-done { width: 100%; margin-top: 4px; }
-      @media (max-width: 520px) { .laurie-panel { padding: 26px 22px 22px; } }
 
       /* ---------- good to know ---------- */
       .know-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -549,48 +509,6 @@
         .map-actions { padding: 14px 20px 20px; }
       }
 
-      /* ---------- editor's box ---------- */
-      /* Laurie's answer sheet, behind the Editor's Link pill in the hero: the full list of
-         what Todd needs from her, one answer field under each item, and
-         a Send button that sends every question and answer straight
-         from this page to Todd. It lives in an overlay panel so the page itself
-         stays clean — the panel is the same pattern as Laurie's
-         specials panel, just wider for the long list. Nothing is stored
-         on the page — the answers only leave when she taps Send, and
-         they go directly from the page with no email app involved. */
-      .editor-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(9, 26, 14, .55); display: none; align-items: center; justify-content: center; padding: 18px; }
-      .editor-overlay.open { display: flex; }
-      .editor-panel { position: relative; background: var(--card); color: var(--ink); border-radius: 20px; width: 100%; max-width: 720px; max-height: calc(100dvh - 36px); overflow-y: auto; overscroll-behavior: contain; padding: 32px 32px 28px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
-      .editor-panel h3.panel-title { font-size: 1.55rem; font-weight: 800; color: var(--green-800); margin-bottom: 10px; padding-right: 40px; }
-      @media (prefers-color-scheme: dark) { .editor-panel h3.panel-title { color: #a8d5a0; } }
-      .editor-panel .editor-intro { margin: 0 0 8px; font-weight: 600; color: var(--ink-soft); }
-      @media (max-width: 520px) { .editor-panel { padding: 26px 20px 22px; } }
-      .editor-item { padding: 18px 0; border-bottom: 1px dashed var(--line); }
-      .editor-item:first-of-type { padding-top: 6px; }
-      .editor-item h3 { font-size: 1.12rem; font-weight: 800; color: var(--green-800); margin-bottom: 4px; }
-      @media (prefers-color-scheme: dark) { .editor-item h3 { color: #a8d5a0; } }
-      .editor-item p { margin: 0 0 10px; color: var(--ink-soft); font-weight: 600; font-size: .95rem; }
-      .editor-item label { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--ink-soft); margin-bottom: 4px; }
-      /* 1rem minimum, same guard as the other forms: smaller text makes
-         phone browsers zoom the page in when a field is tapped */
-      .editor-item textarea, .editor-name input {
-        width: 100%; font: inherit; font-size: 1rem; font-weight: 600;
-        padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px;
-        background: var(--paper); color: var(--ink);
-      }
-      .editor-item textarea { min-height: 76px; resize: vertical; }
-      .editor-item textarea.big { min-height: 130px; }
-      .editor-item textarea:focus, .editor-name input:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 3px rgba(39,115,63,.16); }
-      .editor-name { margin-bottom: 6px; max-width: 26rem; }
-      .editor-name label { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--ink-soft); margin-bottom: 4px; }
-      .editor-actions { padding-top: 22px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-      .editor-actions .btn { min-height: 54px; padding: 14px 28px; font-size: 1.08rem; }
-      .editor-actions .btn[disabled] { opacity: .75; cursor: default; }
-      .editor-help { font-size: .92rem; font-weight: 600; color: var(--ink-soft); margin: 4px 0 0; }
-      .editor-sent { font-size: .92rem; font-weight: 700; color: var(--green-700); margin: 4px 0 0; display: none; }
-      .editor-error { font-size: .92rem; font-weight: 700; color: var(--red); margin: 4px 0 0; display: none; }
-      @media (prefers-color-scheme: dark) { .editor-sent { color: #8fd07f; } }
-      @media (max-width: 760px) { .editor-actions .btn { width: 100%; } }
 
       /* ---------- employees ---------- */
       .staff-blank {
@@ -813,10 +731,6 @@
       <section class="hero">
         <img class="bg" src="assets/daycare.jpg" alt="" aria-hidden="true" />
         <div class="shade"></div>
-        <div class="editor-corner">
-          <button class="status" id="editorLinkBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="editorOverlay"><span class="dot" aria-hidden="true"></span>Editor's Link</button>
-          <svg class="editor-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12H4"/><path d="m10 6-6 6 6 6"/></svg>
-        </div>
         <div class="refresh-corner">
           <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh this page" title="Refresh — load the newest copy of this page">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
@@ -845,110 +759,6 @@
           <div class="stat"><b>4,600+</b><span>Facebook followers</span></div>
         </div>
       </div>
-
-      <!-- EDITOR'S BOX — Laurie's answer sheet, in an overlay panel
-           behind the Editor's Link pill in the hero. Each item is one thing Todd needs
-           from her, with a field right under it for her answer. Send
-           sends every question and answer straight from this page to
-           Todd — no email app needed, and nothing is saved on this page. -->
-      <div class="editor-overlay" id="editorOverlay">
-        <div class="editor-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
-          <button class="laurie-close" id="editorClose" type="button" aria-label="Close">×</button>
-          <h3 class="panel-title" id="editorTitle">Editor's Box</h3>
-          <p class="editor-intro">Laurie — this box is for you (and anyone you ask to help). Type your answers right under each item, in your own words, a little at a time or all at once. When you're ready, tap the Send button at the bottom and your answers go straight to Todd from this page — no email app needed — so he can put them on the site for you. Nothing is final until you say so — this is just the easiest way to get it all to him.</p>
-          <form id="editorForm">
-              <div class="editor-name">
-                <label for="ebName">Your name (so Todd knows who's writing)</label>
-                <input id="ebName" type="text" autocomplete="name" placeholder="Laurie" value="Laurie" />
-              </div>
-
-              <div class="editor-item">
-                <h3>1. Your correct prices for everything</h3>
-                <p>Boarding per night, second pet, daycare per day, bath, nails, full groom — and whether groom prices change by size or coat. Plus the after-hours pickup fee and anything else you charge for.</p>
-                <label for="eb1">Your answer</label>
-                <textarea id="eb1" data-q="1. Correct prices — boarding per night, second pet, daycare per day, bath, nails, full groom (and whether groom prices change by size or coat), after-hours pickup fee, anything else charged for" placeholder="Boarding: $… per night. Second pet: $… Daycare: $… per day. Bath: $… Nails: $… Full groom: $… (changes by size/coat? …). After-hours pickup: $… Anything else: …"></textarea>
-              </div>
-
-              <div class="editor-item">
-                <h3>2. Your hours</h3>
-                <p>Regular hours for each day of the week, the evening pickup window, and any holiday hours or days you're closed.</p>
-                <label for="eb2">Your answer</label>
-                <textarea id="eb2" data-q="2. Hours — regular hours each day, the evening pickup window, holiday hours or closures" placeholder="Mon–Fri: … Sat: … Sun: … Evening pickup: … Holidays we're closed: …"></textarea>
-              </div>
-
-              <div class="editor-item">
-                <h3>3. How you take payment</h3>
-                <p>Cash, cards, Venmo, checks — whatever you accept. And whether you take a deposit or have a cancellation policy you want on the site.</p>
-                <label for="eb3">Your answer</label>
-                <textarea id="eb3" data-q="3. Payment — cash, cards, Venmo, checks; deposit or cancellation policy" placeholder="We take: … Deposit: … Cancellation policy: …"></textarea>
-              </div>
-
-              <div class="editor-item">
-                <h3>4. Your employees, for the staff area</h3>
-                <p>Each person's name, their title, and the phone number you want shown. Only send numbers you're fine with being public on the website — it's your call which numbers go up.</p>
-                <label for="eb4">Your answer</label>
-                <textarea id="eb4" data-q="4. Employees for the staff area — each person's name, title, and the phone number to show publicly" placeholder="Name — title — phone number, one person per line…"></textarea>
-              </div>
-
-              <div class="editor-item">
-                <h3>5. Which extras you want on the website</h3>
-                <p>A photo gallery is the big one. There's also online booking requests, a specials box you can post to, holiday looks for the site, gift certificates, customer reviews, and an email address at your own domain (like hello@opengatespetresort.com). Say yes or no to each — or just name the ones you like.</p>
-                <label for="eb5">Your answer</label>
-                <textarea id="eb5" data-q="5. Website extras wanted — photo gallery, online booking requests, specials box, holiday looks, gift certificates, customer reviews, email address at their own domain" placeholder="Photo gallery: … Booking requests: … Specials box: … Holiday looks: … Gift certificates: … Reviews: … Own-domain email: …"></textarea>
-              </div>
-
-              <div class="editor-item">
-                <h3>6. Photos you have</h3>
-                <p>Tell us what good photos you've got — the building, the yard, the suites, the staff, happy dogs. (Originals off your phone are best; Facebook shrinks them.) You can send the photos themselves separately — this box is just for telling us what you have.</p>
-                <label for="eb6">Your answer</label>
-                <textarea id="eb6" data-q="6. Photos — what photos they have (building, yard, suites, staff, dogs)" placeholder="I have photos of: …"></textarea>
-              </div>
-
-              <div class="editor-item">
-                <h3>7. Vaccination rules &amp; what to bring</h3>
-                <p>The site already lists shots required and a what-to-bring list (under "Good to Know"). Tell us anything there that's wrong or missing — shots required, spay/neuter rules, age or size limits, what cats need.</p>
-                <label for="eb7">Your answer</label>
-                <textarea id="eb7" data-q="7. Vaccination rules and what-to-bring — anything wrong or missing in what's on the site now" placeholder="Everything on the site is right, except: … Also add: …"></textarea>
-              </div>
-
-              <div class="editor-item">
-                <h3>8. About the business</h3>
-                <p>Anything you want people to know — how you got started, what makes Open Gates different, anything at all.</p>
-                <label for="eb8">Your answer</label>
-                <textarea id="eb8" data-q="8. About the business — anything they want people to know, how they got started, what makes Open Gates different" placeholder="How we got started: … What makes us different: …"></textarea>
-              </div>
-
-              <div class="editor-item">
-                <h3>9. Specials to post right now</h3>
-                <p>Any special you want in the specials box today — and the dates it runs, so it comes down on time.</p>
-                <label for="eb9">Your answer</label>
-                <textarea id="eb9" data-q="9. Specials to post now, with the dates they run" placeholder="Special: … Runs from … to …"></textarea>
-              </div>
-
-              <div class="editor-item">
-                <h3>10. Your own ideas list</h3>
-                <p>That list of ideas you've been jotting down — drop it right here, just like you wrote it.</p>
-                <label for="eb10">Your answer</label>
-                <textarea id="eb10" data-q="10. Their own ideas list" placeholder="My ideas: …"></textarea>
-              </div>
-
-              <div class="editor-item">
-                <h3>Anything else?</h3>
-                <p>Is there anything else you'd like this site to do? Dream it up and tell us here — we'll take it from there.</p>
-                <label for="ebExtra">Anything else</label>
-                <textarea class="big" id="ebExtra" data-q="Is there anything else you'd like this site to do? Dream it up and tell us here — we'll take it from there." placeholder="Anything else at all…"></textarea>
-              </div>
-
-              <div class="editor-actions">
-                <button class="btn btn-red" id="editorSend" type="button">Send These Answers to Todd</button>
-                <p class="editor-help">Your answers send straight from this page to Todd — no email app needed. Just tap Send and you're done.</p>
-                <p class="editor-sent" id="editorSent" role="status">Your answers went straight to Todd — thank you! He'll review them and put them on the site for you.</p>
-                <p class="editor-error" id="editorError" role="alert">Sorry — that didn't go through. Please check your connection and tap Send again. If it still won't send, call Todd and let him know.</p>
-              </div>
-          </form>
-        </div>
-      </div>
-
       <!-- SPECIALS & EVENTS -->
       <section class="block alt" id="specials">
         <div class="wrap">
@@ -964,11 +774,6 @@
                 <li><b>Full-groom days</b> — special grooming days, announced as they're scheduled</li>
               </ul>
               <p>Our special days are announced on our <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Facebook page</a> first. Follow along so you don't miss the next one, and keep an eye on this box — new specials will be posted right here as they're announced.</p>
-            </div>
-            <div class="laurie-cta">
-              <svg class="laurie-arrow" viewBox="0 0 64 76" fill="#b3352c" aria-hidden="true"><path d="M27 2h10v36l13-11 4.5 5.5L32 60 9.5 32.5 14 27l13 11z"/></svg>
-              <button class="btn btn-red laurie-btn" id="laurieBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="laurieOverlay">Laurie, click here</button>
-              <p class="laurie-note">That button is for Laurie, who runs Open Gates — it explains how she'll post her own specials in this box.</p>
             </div>
           </div>
         </div>
@@ -1424,28 +1229,10 @@
           <p>Boarding • Grooming • Doggie Daycare — 3465 Co Rd 30, Saint Florian, AL 35634</p>
           <p><a href="tel:+12564126364">(256) 412-6364</a> · <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Find us on Facebook</a></p>
           <!-- Build stamp: refresh this date and time on EVERY edit, so a screenshot or an old cached copy can always be told apart from the newest build. -->
-          <p class="build-stamp">Page updated Jan 1, 2027 · 9:13 AM</p>
+          <p class="build-stamp">Page updated Jan 1, 2027 · 9:18 AM</p>
         </div>
       </div>
     </footer>
-
-    <!-- LAURIE PANEL -->
-    <div class="laurie-overlay" id="laurieOverlay">
-      <div class="laurie-panel" role="dialog" aria-modal="true" aria-labelledby="laurieTitle">
-        <button class="laurie-close" id="laurieClose" type="button" aria-label="Close">×</button>
-        <h3 id="laurieTitle">Hi Laurie — this box is yours</h3>
-        <p>The Specials &amp; Events box is where your specials will live — things like a bath &amp; nails day, a full-groom day, or a note about holiday boarding.</p>
-        <p>When it's ready, you'll be able to post them there yourself. Here's how it will work:</p>
-        <ul>
-          <li><b>You only write the words.</b> The colors, lettering, and frame around the box stay locked, so anything you post always matches the rest of your site.</li>
-          <li><b>Every special has a start date and an end date, picked by you.</b> When the end date passes, the special comes down on its own — no old specials left hanging around.</li>
-          <li><b>Anything else on the site you'd like changed</b> — prices, hours, pictures, or wording — just tell Todd, and he'll take care of it for you.</li>
-        </ul>
-        <p>One honest note: this posting part is <b>still being set up for you, so it isn't turned on yet</b>. This page is a preview of how it will work. When it's ready, Todd will walk you through it — posting a special will only take a minute.</p>
-        <button class="btn btn-green laurie-done" id="laurieDone" type="button">Got it — thanks!</button>
-      </div>
-    </div>
-
     <!-- SHARE -->
     <button class="share-btn" id="shareBtn" type="button" aria-label="Share this website" title="Share this website">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -1896,85 +1683,11 @@
           window.visualViewport.addEventListener("resize", function () {
             if (window.visualViewport.height < window.innerHeight * 0.95) return;
             if (!document.body.classList.contains("typing")) return;
-            if (document.querySelector(".ai-panel.open, .laurie-overlay.open, .editor-overlay.open")) return;
+            if (document.querySelector(".ai-panel.open")) return;
             if (isField(document.activeElement) && document.activeElement.blur) document.activeElement.blur();
             document.body.classList.remove("typing");
           });
         }
-      })();
-    </script>
-    <script>
-      (function () {
-        /* Laurie's panel: opens from the "Laurie, click here" button in the
-           Specials & Events box. Closes with the × button, the "Got it"
-           button, the Escape key, or a tap on the shaded area around it. */
-        var overlay = document.getElementById("laurieOverlay");
-        var openBtn = document.getElementById("laurieBtn");
-        var closeBtn = document.getElementById("laurieClose");
-        var doneBtn = document.getElementById("laurieDone");
-
-        function openPanel() {
-          overlay.classList.add("open");
-          document.body.classList.add("modal-open");
-          openBtn.setAttribute("aria-expanded", "true");
-          /* Focus the close button at the top so the panel starts at its
-             heading instead of auto-scrolling to the bottom button */
-          closeBtn.focus();
-        }
-        function closePanel() {
-          overlay.classList.remove("open");
-          document.body.classList.remove("modal-open");
-          /* Same guarantee as the help panel: closing this panel restores
-             the floating buttons, never leaves them tucked away. */
-          document.body.classList.remove("typing");
-          openBtn.setAttribute("aria-expanded", "false");
-          openBtn.focus();
-        }
-        openBtn.addEventListener("click", openPanel);
-        closeBtn.addEventListener("click", closePanel);
-        doneBtn.addEventListener("click", closePanel);
-        overlay.addEventListener("click", function (e) { if (e.target === overlay) closePanel(); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && overlay.classList.contains("open")) closePanel(); });
-      })();
-    </script>
-    <script>
-      (function () {
-        /* Editor's Box panel: opens from the Editor's Link pill in the
-           hero, underneath the site title in the top bar. Closes with the
-           × button, the Escape key, or a tap on the shaded area around
-           it. Opening and closing never touch the form inside — answers
-           typed stay put until Laurie sends them. */
-        var overlay = document.getElementById("editorOverlay");
-        var heroBtn = document.getElementById("editorLinkBtn");
-        var closeBtn = document.getElementById("editorClose");
-        var lastOpener = null;
-        if (!overlay || !closeBtn) return;
-
-        function setExpanded(open) {
-          if (heroBtn) heroBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        }
-        function openPanel(fromBtn) {
-          lastOpener = fromBtn || heroBtn;
-          overlay.classList.add("open");
-          document.body.classList.add("modal-open");
-          setExpanded(true);
-          /* Focus the close button at the top so the panel starts at its
-             heading instead of auto-scrolling to the first field */
-          closeBtn.focus();
-        }
-        function closePanel() {
-          overlay.classList.remove("open");
-          document.body.classList.remove("modal-open");
-          /* Same guarantee as the other panels: closing restores the
-             floating buttons, never leaves them tucked away. */
-          document.body.classList.remove("typing");
-          setExpanded(false);
-          if (lastOpener) lastOpener.focus();
-        }
-        if (heroBtn) heroBtn.addEventListener("click", function () { openPanel(heroBtn); });
-        closeBtn.addEventListener("click", closePanel);
-        overlay.addEventListener("click", function (e) { if (e.target === overlay) closePanel(); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && overlay.classList.contains("open")) closePanel(); });
       })();
     </script>
     <script>
@@ -2128,87 +1841,6 @@
           }
         });
         input.addEventListener("input", function () { error.classList.remove("show"); });
-      })();
-    </script>
-    <script>
-      (function () {
-        /* Editor's Box: the Send button sends Laurie's answers straight
-           from this page. On tap it POSTs JSON via fetch to FormSubmit
-           (the same direct-send setup as Jennifer's Editor's Box),
-           addressed to Todd's Muse mailbox with subject "Open Gates
-           Editor's Box" — no mailto, no email app. The message holds
-           every question with the answer typed under it, blank ones
-           marked "(left blank)". Nothing is stored on the page.
-           While sending, the button reads "Sending…"; on success it
-           reads "Sent ✓ — thank you!" with a note that her answers
-           went straight to Todd; on failure the button is restored
-           and a plain error note shows. Enter inside the form must
-           not reload the page and lose her answers. */
-        var form = document.getElementById("editorForm");
-        var send = document.getElementById("editorSend");
-        var sent = document.getElementById("editorSent");
-        var errorEl = document.getElementById("editorError");
-        var nameEl = document.getElementById("ebName");
-        if (!form || !send) return;
-        var fields = Array.prototype.slice.call(form.querySelectorAll("textarea[data-q]"));
-        var sending = false;
-        var SEND_LABEL = "Send These Answers to Todd";
-
-        form.addEventListener("submit", function (e) { e.preventDefault(); });
-
-        function buildMessage() {
-          var lines = ["Open Gates Editor's Box — answers typed into the website preview."];
-          var name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : "Laurie";
-          lines.push("From: " + name);
-          fields.forEach(function (f) {
-            lines.push("");
-            lines.push(f.getAttribute("data-q"));
-            lines.push("Answer: " + (f.value.trim() ? f.value.trim() : "(left blank)"));
-          });
-          return lines.join("\n");
-        }
-
-        function showError() {
-          sending = false;
-          send.disabled = false;
-          send.textContent = SEND_LABEL;
-          if (sent) sent.style.display = "none";
-          if (errorEl) errorEl.style.display = "block";
-        }
-
-        function sendAnswers() {
-          if (sending) return;
-          sending = true;
-          if (sent) sent.style.display = "none";
-          if (errorEl) errorEl.style.display = "none";
-          send.disabled = true;
-          send.textContent = "Sending…";
-          var name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : "Laurie";
-          fetch("https://formsubmit.co/ajax/johnwolcott@muse.ai", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              name: name,
-              _subject: "Open Gates Editor's Box",
-              _template: "basic",
-              _captcha: "false",
-              message: buildMessage()
-            })
-          }).then(function (res) {
-            if (!res.ok) throw new Error("send failed");
-            return res.json().catch(function () { return null; });
-          }).then(function (data) {
-            if (data && (data.success === false || data.success === "false")) throw new Error("send failed");
-            sending = false;
-            send.disabled = true;
-            send.textContent = "Sent ✓ — thank you!";
-            if (errorEl) errorEl.style.display = "none";
-            if (sent) sent.style.display = "block";
-          }).catch(function () {
-            showError();
-          });
-        }
-        send.addEventListener("click", sendAnswers);
       })();
     </script>
     <script src="assets/hatch-maps.js"></script>
