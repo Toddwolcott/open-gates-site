@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <!-- For the New Year's season the site icon is the fireworks
          artwork — the golden retriever and gray tabby cat in gold
          party hats looking up at the gold fireworks. The favicons use
@@ -47,19 +47,15 @@
         --shadow: 0 10px 30px rgba(13, 43, 24, .14);
         --radius: 18px;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --paper: #0e1a11;
-          --cream: #152419;
-          --card: #16281a;
-          --ink: #eef4ea;
-          --ink-soft: #b9c8b2;
-          --line: #2c4632;
-          --green-50: #152a1a;
-          --green-100: #1d3824;
-          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
-        }
-      }
+      /* The page is light-scheme on purpose, at every width and on
+         every device: there is no dark-mode palette. A phone set to
+         dark mode used to flip the content areas (rates, services,
+         cards) to dark green while the same page on a computer
+         stayed light — Todd asked for the phone to match the
+         computer, so the light palette above is the only palette.
+         The hero band and the footer are deep green by their own
+         fixed colors in both views, unchanged. */
+      :root { color-scheme: light; }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; overflow-x: clip; }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .ai-help-btn, .action-bar { transition: none; } }
@@ -172,7 +168,6 @@
         content: ""; position: absolute; inset: 0 0 auto 0; height: 6px;
         background: linear-gradient(90deg, var(--gold), #ffd98a, var(--gold));
       }
-      @media (prefers-color-scheme: dark) { .preview-top, .preview-bottom { background: var(--card); border-color: var(--line); } }
       .preview-card img.logo {
         width: clamp(216px, 58vw, 308px); height: clamp(216px, 58vw, 308px);
         border-radius: 50%; object-fit: cover;
@@ -190,7 +185,6 @@
         margin: 0 0 6px; font-family: "Baloo 2", sans-serif; font-weight: 800;
         font-size: .92rem; letter-spacing: .16em; text-transform: uppercase; color: var(--green-700);
       }
-      @media (prefers-color-scheme: dark) { .preview-brand { color: #a8d5a0; } .preview-card h1 { color: var(--ink); } }
       .preview-card h1 { font-size: clamp(2.35rem, 6.2vw, 3.55rem); font-weight: 800; color: var(--green-900); line-height: 1.02; letter-spacing: -.01em; max-width: 12ch; margin: 0 auto; }
       .preview-card h1 .accent { color: var(--red); }
       .preview-paws { display: flex; justify-content: center; gap: 10px; margin: 18px auto 2px; color: var(--gold); }
@@ -260,9 +254,7 @@
       .preview-divider { display: flex; align-items: center; gap: 12px; margin: 32px 0 16px; color: var(--ink-soft); font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
       .preview-divider::before, .preview-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
       .preview-access { background: var(--card); border: 1.5px dashed color-mix(in srgb, var(--green-700) 55%, var(--line)); border-radius: 20px; padding: 20px; text-align: left; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
-      @media (prefers-color-scheme: dark) { .preview-access { background: var(--green-50); } }
       .preview-access .passport-label { display: inline-flex; align-items: center; gap: 7px; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--green-700); background: var(--green-100); padding: 5px 10px; border-radius: 999px; margin-bottom: 10px; }
-      @media (prefers-color-scheme: dark) { .preview-access .passport-label { color: #a8d5a0; } }
       .preview-access label { display: block; font-weight: 800; font-size: 1rem; color: var(--ink); margin-bottom: 4px; font-family: "Baloo 2", sans-serif; }
       .preview-access p.hint { margin: 0 0 14px; font-size: .9rem; font-weight: 600; color: var(--ink-soft); line-height: 1.5; }
       .preview-form { display: flex; gap: 8px; }
@@ -411,7 +403,6 @@
       section.block.alt { background: var(--green-50); }
       .sec-head { max-width: 44rem; margin-left: auto; margin-right: auto; margin-bottom: 36px; text-align: center; }
       .sec-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; color: var(--green-900); }
-      @media (prefers-color-scheme: dark) { .sec-head h2 { color: var(--ink); } }
       .sec-head p { margin: 10px 0 0; color: var(--ink-soft); font-size: 1.06rem; font-weight: 600; }
 
       .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -431,7 +422,6 @@
       .svc img.art-grooming { object-position: 50% 26%; }
       .svc .body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
       .svc h3 { font-size: 1.45rem; font-weight: 800; color: var(--green-800); }
-      @media (prefers-color-scheme: dark) { .svc h3 { color: #a8d5a0; } }
       .svc p { margin: 0; color: var(--ink-soft); font-weight: 600; }
       .svc ul { margin: 2px 0 0; padding: 0; list-style: none; }
       .svc ul li { padding: 5px 0 5px 26px; position: relative; font-weight: 600; }
@@ -451,13 +441,11 @@
       @media (max-width: 900px) { .book-grid { grid-template-columns: 1fr; } }
       .rates { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; }
       .rates h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; color: var(--green-800); }
-      @media (prefers-color-scheme: dark) { .rates h3 { color: #a8d5a0; } }
       .rate-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 13px 0; border-bottom: 1px dashed var(--line); }
       .rate-row:last-of-type { border-bottom: 0; }
       .rate-row .what b { display: block; font-size: 1.02rem; }
       .rate-row .what span { font-size: .88rem; color: var(--ink-soft); font-weight: 600; }
       .rate-row .amt { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--green-700); white-space: nowrap; }
-      @media (prefers-color-scheme: dark) { .rate-row .amt { color: #8fd07f; } }
       .rate-row .amt small { font-size: .8rem; font-weight: 700; color: var(--ink-soft); }
       .rates .fine { font-size: .86rem; color: var(--ink-soft); font-weight: 600; margin: 14px 0 0; }
       /* Left column of the rates + booking grid: the rates card on
@@ -482,7 +470,6 @@
       .groom-banner { width: 100%; height: auto; display: block; margin-top: 52px; }
       .groom-head { margin: 30px auto 0; max-width: 44rem; text-align: center; }
       .groom-head h3 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 800; color: var(--green-900); }
-      @media (prefers-color-scheme: dark) { .groom-head h3 { color: var(--ink); } }
       .groom-head p { margin: 8px 0 0; color: var(--ink-soft); font-weight: 600; }
       .groom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; align-items: start; }
       .groom-grid > * { min-width: 0; }
@@ -566,7 +553,6 @@
       }
       .specials-frame { background: var(--card); border: 3px solid var(--green-700); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px; }
       .specials-frame h3 { font-size: 1.5rem; font-weight: 800; color: var(--green-800); margin-bottom: 8px; }
-      @media (prefers-color-scheme: dark) { .specials-frame h3 { color: #a8d5a0; } }
       .specials-frame p { margin: 0 0 10px; color: var(--ink-soft); font-weight: 600; }
       .specials-frame p:last-child { margin-bottom: 0; }
       .specials-list { margin: 0 0 12px; padding: 0; list-style: none; }
@@ -583,9 +569,7 @@
       .know { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
       .know .ic { width: 46px; height: 46px; border-radius: 12px; background: var(--green-100); display: grid; place-items: center; margin-bottom: 14px; }
       .know .ic svg { width: 26px; height: 26px; stroke: var(--green-800); }
-      @media (prefers-color-scheme: dark) { .know .ic svg { stroke: #a8d5a0; } }
       .know h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; color: var(--green-800); }
-      @media (prefers-color-scheme: dark) { .know h3 { color: #a8d5a0; } }
       .know p, .know li { color: var(--ink-soft); font-weight: 600; }
       .know p { margin: 0; }
       .know ul { margin: 0; padding-left: 20px; }
@@ -601,11 +585,9 @@
       .visit-photo img { width: 100%; height: 100%; object-fit: cover; }
       .visit-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
       .visit-card h3 { font-size: 1.35rem; font-weight: 800; color: var(--green-800); margin-bottom: 4px; }
-      @media (prefers-color-scheme: dark) { .visit-card h3 { color: #a8d5a0; } }
       .hours { width: 100%; border-collapse: collapse; margin: 8px 0 4px; }
       .hours td { padding: 8px 0; border-bottom: 1px dashed var(--line); font-weight: 700; }
       .hours td:last-child { text-align: right; font-weight: 800; color: var(--green-700); }
-      @media (prefers-color-scheme: dark) { .hours td:last-child { color: #8fd07f; } }
       .hours tr:last-child td { border-bottom: 0; }
       .visit-card .addr { font-size: 1.08rem; font-weight: 800; margin: 14px 0 2px; }
       .visit-card .addr-note { color: var(--ink-soft); font-weight: 600; margin: 0 0 16px; }
@@ -625,7 +607,6 @@
       .map-card { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
       .map-card-head { padding: 22px 26px 6px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: space-between; }
       .map-card-head h3 { font-size: 1.35rem; font-weight: 800; color: var(--green-800); margin: 0; }
-      @media (prefers-color-scheme: dark) { .map-card-head h3 { color: #a8d5a0; } }
       .map-card-head p { margin: 0; font-weight: 700; color: var(--ink-soft); font-size: .98rem; }
       .map-frame { padding: 14px 18px 0; }
       .map-stage { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--green-50); }
@@ -740,7 +721,6 @@
          in place — it is never appended anywhere. */
       .ai-answer { padding: 16px 16px 8px; }
       .ai-q { margin: 0 0 8px; font-size: .92rem; font-weight: 800; color: var(--green-800); line-height: 1.4; }
-      @media (prefers-color-scheme: dark) { .ai-q { color: #a8d5a0; } }
       .ai-a { font-size: .96rem; font-weight: 600; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word; color: var(--ink); }
       .ai-a a { color: var(--teal); font-weight: 800; }
       .ai-again { margin: 10px 0 2px; padding: 6px 2px; min-height: 36px; background: none; border: 0; font: inherit; font-size: .95rem; font-weight: 800; color: var(--teal); text-decoration: underline; cursor: pointer; }
@@ -787,7 +767,6 @@
       }
       .share-btn:hover { background: var(--green-50); }
       .share-btn:active { transform: scale(.96); }
-      @media (prefers-color-scheme: dark) { .share-btn { color: #a8d5a0; } }
       @media (max-width: 760px) {
         .share-btn { display: none; }
         .share-toast { display: none; }
