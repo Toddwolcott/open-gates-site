@@ -1,0 +1,2196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <title>Open Gates Pet Resort — Boarding, Grooming &amp; Doggie Daycare in Saint Florian, AL</title>
+    <meta name="description" content="Cage-free boarding, grooming and doggie daycare for dogs and cats in Saint Florian, Alabama. Open Gates Pet Resort — 3465 Co Rd 30, (256) 412-6364." />
+    <link rel="canonical" href="https://opengatespetresort.com/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/hatch-maps.css" />
+    <style>
+      :root {
+        --green-950: #0d2b18;
+        --green-900: #123a20;
+        --green-800: #174a29;
+        --green-700: #1e5c33;
+        --green-600: #27733f;
+        --green-100: #dcead9;
+        --green-50:  #eef4ea;
+        --cream: #f8f3e7;
+        --paper: #fdfbf5;
+        --ink: #1d2a1e;
+        --ink-soft: #43523f;
+        --red: #b3352c;
+        --red-dark: #93291f;
+        --teal: #1f6f5c;
+        --gold: #d9a441;
+        --line: #d8dfcd;
+        --card: #ffffff;
+        --shadow: 0 10px 30px rgba(13, 43, 24, .14);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0e1a11;
+          --cream: #152419;
+          --card: #16281a;
+          --ink: #eef4ea;
+          --ink-soft: #b9c8b2;
+          --line: #2c4632;
+          --green-50: #152a1a;
+          --green-100: #1d3824;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .ai-help-btn, .action-bar { transition: none; } }
+      section[id] { scroll-margin-top: 10px; }
+      body {
+        margin: 0;
+        overflow-x: clip;
+        font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      h1, h2, h3, .display { font-family: "Baloo 2", "Nunito", system-ui, sans-serif; line-height: 1.12; margin: 0; }
+      img { max-width: 100%; display: block; }
+      a { color: var(--teal); }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.02rem;
+        text-decoration: none; border: 0; cursor: pointer; border-radius: 999px;
+        padding: 12px 22px; min-height: 48px; transition: transform .12s ease, background .12s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-red { background: var(--red); color: #fff; box-shadow: 0 6px 18px rgba(179, 53, 44, .35); }
+      .btn-red:hover { background: var(--red-dark); }
+      .btn-green { background: var(--green-700); color: #fff; }
+      .btn-green:hover { background: var(--green-800); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+      /* Small refresh button in the top-right corner of the hero (it used
+         to sit in the top header bar, which is gone): anyone can tap it
+         to reload the page and pull the newest copy. Reloading only
+         re-fetches the page itself — it sends nothing and changes
+         nothing on the site. It wears the same glassy pill styling as
+         the Editor's Link in the opposite corner so it reads clearly
+         over the hero photo. */
+      .hero .refresh-corner { position: absolute; top: 14px; right: 16px; z-index: 3; }
+      .refresh-btn {
+        flex: none; width: 36px; height: 36px; min-height: 36px; border-radius: 50%;
+        display: grid; place-items: center; cursor: pointer;
+        background: rgba(9,30,16,.42); color: #fff;
+        border: 1px solid rgba(255,255,255,.35);
+        text-shadow: 0 1px 6px rgba(6,24,12,.45);
+      }
+      .refresh-btn:hover { background: rgba(9,30,16,.62); }
+      .refresh-btn:active { transform: scale(.95); }
+
+      /* ---------- preview gate / under construction cover ---------- */
+      /* The whole site sits behind this cover until the preview word is
+         entered. Visitors see a friendly under-construction page with the
+         phone number; Todd and Laurie enter "preview" to see the real site.
+         The gate is in-memory only for this visit — a refresh brings the
+         cover back, which is exactly what a staging cover should do. */
+      body.gate-locked { overflow: hidden; }
+      .preview-gate {
+        position: fixed; inset: 0; z-index: 1000;
+        background:
+          linear-gradient(165deg, rgba(9, 30, 16, .94) 0%, rgba(18, 58, 32, .90) 52%, rgba(13, 43, 24, .96) 100%),
+          url("assets/daycare.jpg") center / cover no-repeat;
+        background-color: var(--green-950);
+        overflow-y: auto; overscroll-behavior: contain;
+        display: flex; justify-content: center; align-items: flex-start;
+        padding: 32px 18px calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .preview-gate[hidden] { display: none !important; }
+      /* While the cover is up, the real site's floating buttons are part of
+         the hidden site behind it — keep them out of the way entirely so
+         they never peek around the cover. They return the moment the
+         cover lifts (gate-locked comes off). */
+      body.gate-locked .ai-help-btn, body.gate-locked .share-btn, body.gate-locked .action-bar { display: none !important; }
+      .preview-card {
+        width: 100%; max-width: 720px; margin: auto;
+        padding: 0; text-align: center; position: relative;
+        display: flex; flex-direction: column; gap: 20px;
+        background: transparent; border: 0; box-shadow: none;
+      }
+      /* The cover is three separate pieces stacked on the green:
+         a bordered cream box at the top (logo, headline, paw prints,
+         call buttons, and the address line), the construction artwork
+         by itself underneath it — full width of the column, sitting
+         directly on the green with its own border around it and no
+         cream touching it — and a separate bordered cream box at the
+         bottom holding the entry box. */
+      .preview-top, .preview-bottom {
+        background: var(--cream);
+        border: 3px solid var(--green-800); border-radius: 32px;
+        box-shadow: 0 32px 80px rgba(0,0,0,.42), 0 4px 18px rgba(0,0,0,.22);
+        position: relative; overflow: hidden;
+      }
+      .preview-top { padding: 44px 44px 30px; }
+      .preview-bottom { padding: 26px 44px 36px; border-radius: 26px; }
+      /* Refresh button on the cover itself: the cover hides the site's
+         header, so the header's Refresh button can't be reached while
+         the cover is up. This one sits in the cover's top corner and
+         does the same plain reload. It lives inside the gate, so it
+         disappears the moment the cover lifts. */
+      .gate-refresh {
+        position: fixed; top: 14px; right: 14px; z-index: 5;
+        width: 42px; height: 42px; min-height: 42px; border-radius: 50%;
+        display: grid; place-items: center; cursor: pointer;
+        background: rgba(253, 251, 245, .94); color: var(--green-800);
+        border: 1.5px solid rgba(255,255,255,.7);
+        box-shadow: 0 8px 20px rgba(0,0,0,.3);
+      }
+      .gate-refresh:hover { background: #fff; }
+      .gate-refresh:active { transform: scale(.95); }
+      .preview-top::before {
+        content: ""; position: absolute; inset: 0 0 auto 0; height: 6px;
+        background: linear-gradient(90deg, var(--gold), #ffd98a, var(--gold));
+      }
+      @media (prefers-color-scheme: dark) { .preview-top, .preview-bottom { background: var(--card); border-color: var(--line); } }
+      .preview-card img.logo {
+        width: clamp(216px, 58vw, 308px); height: clamp(216px, 58vw, 308px);
+        border-radius: 50%; object-fit: cover;
+        border: 7px solid #fff; outline: 3px solid var(--green-700);
+        box-shadow: 0 22px 48px rgba(13,43,24,.32), 0 4px 14px rgba(13,43,24,.22);
+        margin: 6px auto 22px; background: #fff;
+      }
+      .preview-badge {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: var(--green-900); color: #ffd98a;
+        font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+        padding: 7px 14px; border-radius: 999px; margin-bottom: 16px;
+      }
+      .preview-brand {
+        margin: 0 0 6px; font-family: "Baloo 2", sans-serif; font-weight: 800;
+        font-size: .92rem; letter-spacing: .16em; text-transform: uppercase; color: var(--green-700);
+      }
+      @media (prefers-color-scheme: dark) { .preview-brand { color: #a8d5a0; } .preview-card h1 { color: var(--ink); } }
+      .preview-card h1 { font-size: clamp(2.35rem, 6.2vw, 3.55rem); font-weight: 800; color: var(--green-900); line-height: 1.02; letter-spacing: -.01em; max-width: 12ch; margin: 0 auto; }
+      .preview-card h1 .accent { color: var(--red); }
+      .preview-paws { display: flex; justify-content: center; gap: 10px; margin: 18px auto 2px; color: var(--gold); }
+      .preview-paws svg { width: 22px; height: 22px; }
+      .preview-paws svg:nth-child(2) { transform: translateY(-5px); width: 26px; height: 26px; }
+      /* The secret way in: a completely invisible hotspot in the very
+         bottom-left corner of the cover. No icon, no text, no outline,
+         no hover or press change — nothing on screen marks it. It's a
+         generous thumb-sized patch of the empty green in that corner
+         (nothing else on the cover sits there, so it blocks nothing),
+         and tapping it lifts the cover just like typing the preview
+         word, so there's no re-typing after every refresh. */
+      .gate-secret {
+        position: fixed; left: 0; bottom: 0; z-index: 6;
+        width: 88px; height: calc(60px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); min-height: 60px; padding: 0;
+        background: transparent; border: 0; outline: none;
+        color: transparent; cursor: default;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* The construction artwork stands alone on the green, outside
+         the cream boxes: it runs the full width of the cover column
+         with its own light border around it, so it reads against the
+         dark green behind it. Height follows the width from the
+         image's own 4:3 shape, so the WHOLE graphic always shows —
+         no cover-fit cropping and no fixed slot squeezing it down to
+         just the dog's face. */
+      .preview-art {
+        width: 100%; height: auto; display: block;
+        margin: 0; background: #dff3f7;
+        border: 3px solid #f8f3e7; border-radius: 20px;
+        box-shadow: 0 24px 54px rgba(0,0,0,.38), 0 4px 16px rgba(0,0,0,.25);
+      }
+      .preview-card .lede { margin: 16px auto 0; max-width: 32rem; color: var(--ink-soft); font-weight: 600; font-size: 1.06rem; line-height: 1.6; }
+      .preview-card .lede b { color: var(--ink); }
+      .preview-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
+      .preview-actions .btn { min-height: 52px; padding: 13px 24px; font-size: 1.04rem; }
+      .preview-divider { display: flex; align-items: center; gap: 12px; margin: 32px 0 16px; color: var(--ink-soft); font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      .preview-divider::before, .preview-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .preview-access { background: var(--card); border: 1.5px dashed color-mix(in srgb, var(--green-700) 55%, var(--line)); border-radius: 20px; padding: 20px; text-align: left; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+      @media (prefers-color-scheme: dark) { .preview-access { background: var(--green-50); } }
+      .preview-access .passport-label { display: inline-flex; align-items: center; gap: 7px; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--green-700); background: var(--green-100); padding: 5px 10px; border-radius: 999px; margin-bottom: 10px; }
+      @media (prefers-color-scheme: dark) { .preview-access .passport-label { color: #a8d5a0; } }
+      .preview-access label { display: block; font-weight: 800; font-size: 1rem; color: var(--ink); margin-bottom: 4px; font-family: "Baloo 2", sans-serif; }
+      .preview-access p.hint { margin: 0 0 14px; font-size: .9rem; font-weight: 600; color: var(--ink-soft); line-height: 1.5; }
+      .preview-form { display: flex; gap: 8px; }
+      .preview-form input {
+        flex: 1; min-width: 0; font: inherit; font-size: 1rem; font-weight: 700; color: var(--ink);
+        background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; padding: 12px 18px;
+      }
+      .preview-form input:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 3px rgba(39,115,63,.18); }
+      .preview-form .btn { flex: none; white-space: nowrap; }
+      .preview-error { display: none; margin: 10px 2px 0; font-size: .9rem; font-weight: 700; color: var(--red); line-height: 1.4; }
+      .preview-error.show { display: block; }
+      .preview-foot { margin: 18px 0 0; font-size: .86rem; font-weight: 600; color: var(--ink-soft); line-height: 1.5; }
+      @media (max-width: 520px) {
+        .preview-gate { padding: 18px 12px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .preview-card { gap: 16px; }
+        .preview-top { padding: 32px 20px 24px; border-radius: 26px; }
+        .preview-bottom { padding: 20px 20px 26px; border-radius: 22px; }
+        .preview-art { width: 100%; border-radius: 16px; }
+        .preview-form { flex-direction: column; }
+        .preview-form .btn { width: 100%; }
+        .preview-actions .btn { width: 100%; }
+      }
+
+      /* ---------- hero ---------- */
+      .hero { position: relative; color: #fff; overflow: hidden; background: var(--green-950); }
+      /* Halfway veil: photo at 70% (between the first build's 50% and the
+         bright version's 92%) with the shade gradient at about half its
+         original heavy strength. The words keep their readability from the
+         soft shadow halo behind the letters (see h1 / lede / status below). */
+      .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .70; }
+      .hero .shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(9, 30, 16, .50) 0%, rgba(9, 30, 16, .30) 55%, rgba(9, 30, 16, .14) 100%); }
+      .hero .wrap { position: relative; padding: 64px 20px 72px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
+      /* The open-now pill sits at the top of the hero's text column.
+         The Editor's Link is a button wearing the exact same pill
+         styling — same glassy dark background, border, dot, and
+         lettering — just wide enough for its own words. It sits by
+         itself in the upper left corner of the hero and opens the
+         Editor's Box panel. */
+      .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+      /* Upper-left corner cluster: the Editor's Link pill with a red
+         arrow right beside it pointing back at the pill. A straight
+         horizontal arrow in the site's red-arrow style — same red,
+         size, stroke, and sliding motion as the help box's arrow,
+         brightened a step so it reads on the hero photo — sliding
+         left to right toward the pill. The wrapper itself never
+         takes clicks; only the pill does, and the arrow is purely
+         decorative, so nothing tappable is covered. */
+      .hero .editor-corner { position: absolute; top: 14px; left: 16px; z-index: 3; display: flex; align-items: center; gap: 8px; pointer-events: none; }
+      .hero .editor-corner .status { pointer-events: auto; }
+      .editor-arrow { width: 30px; height: 30px; flex: none; color: #ff5a4d; filter: drop-shadow(0 1px 5px rgba(6, 24, 12, .55)); animation: editor-arrow-point 1.6s ease-in-out infinite; pointer-events: none; }
+      @keyframes editor-arrow-point { 0%, 100% { transform: translateX(6px); } 50% { transform: translateX(-6px); } }
+      @media (prefers-reduced-motion: reduce) { .editor-arrow { animation: none; } }
+      .hero .status { display: inline-flex; align-items: center; gap: 8px; background: rgba(9,30,16,.42); border: 1px solid rgba(255,255,255,.35); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: .86rem; min-height: 36px; text-shadow: 0 1px 6px rgba(6,24,12,.45); }
+      .hero button.status { font-family: inherit; color: inherit; cursor: pointer; }
+      .hero button.status:hover { background: rgba(9,30,16,.62); }
+      .hero button.status:active { transform: scale(.97); }
+      .hero .status .dot { width: 9px; height: 9px; border-radius: 50%; background: #7ee2a0; flex: none; }
+      .hero .status.closed .dot { background: #f2b04a; }
+      .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); font-weight: 800; letter-spacing: -.01em; text-shadow: 0 2px 24px rgba(6, 24, 12, .55), 0 1px 4px rgba(6, 24, 12, .6); }
+      .hero h1 .accent { color: #ffd98a; }
+      .hero p.lede { font-size: clamp(1.05rem, 2vw, 1.25rem); margin: 18px 0 28px; max-width: 34rem; color: #eef4ea; font-weight: 600; text-shadow: 0 1px 16px rgba(6, 24, 12, .55), 0 1px 3px rgba(6, 24, 12, .55); }
+      .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero .btn-call-hero { background: #fff; color: var(--green-900); }
+      .hero-logo { justify-self: center; width: min(320px, 70vw); aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 6px solid rgba(255,255,255,.85); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      .stats { position: relative; background: var(--green-900); color: #eef4ea; }
+      .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 22px; padding-bottom: 22px; }
+      .stat { text-align: center; padding: 6px 4px; }
+      .stat b { display: block; font-family: "Baloo 2", sans-serif; font-size: 1.55rem; color: #ffd98a; line-height: 1.1; }
+      .stat span { font-size: .86rem; font-weight: 700; color: #cfe3c8; }
+      @media (max-width: 760px) {
+        .hero .wrap { grid-template-columns: 1fr; padding: 44px 20px 52px; }
+        .hero-logo { order: -1; width: 168px; }
+        .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 72px 0; }
+      section.block.alt { background: var(--green-50); }
+      .sec-head { max-width: 44rem; margin-bottom: 36px; }
+      .sec-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; color: var(--green-900); }
+      @media (prefers-color-scheme: dark) { .sec-head h2 { color: var(--ink); } }
+      .sec-head p { margin: 10px 0 0; color: var(--ink-soft); font-size: 1.06rem; font-weight: 600; }
+
+      .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      @media (max-width: 900px) { .svc-grid { grid-template-columns: 1fr; } }
+      .svc { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+      .svc img { width: 100%; height: 210px; object-fit: cover; }
+      .svc .body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+      .svc h3 { font-size: 1.45rem; font-weight: 800; color: var(--green-800); }
+      @media (prefers-color-scheme: dark) { .svc h3 { color: #a8d5a0; } }
+      .svc p { margin: 0; color: var(--ink-soft); font-weight: 600; }
+      .svc ul { margin: 2px 0 0; padding: 0; list-style: none; }
+      .svc ul li { padding: 5px 0 5px 26px; position: relative; font-weight: 600; }
+      .svc ul li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+      .svc .price { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.12rem; color: var(--ink); }
+      .svc .price small { display: block; font-family: "Nunito", sans-serif; font-weight: 700; font-size: .82rem; color: var(--ink-soft); }
+
+      .cat-strip { margin-top: 22px; display: grid; grid-template-columns: 1fr 1.2fr; background: var(--green-900); color: #eef4ea; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+      .cat-strip img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+      .cat-strip .body { padding: 30px 32px; align-self: center; }
+      .cat-strip h3 { font-size: 1.6rem; font-weight: 800; color: #ffd98a; margin-bottom: 8px; }
+      .cat-strip p { margin: 0 0 10px; font-weight: 600; color: #d8e8d2; }
+      @media (max-width: 760px) { .cat-strip { grid-template-columns: 1fr; } .cat-strip img { height: 210px; min-height: 0; } }
+
+      /* ---------- rates + booking ---------- */
+      .book-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 26px; align-items: start; }
+      @media (max-width: 900px) { .book-grid { grid-template-columns: 1fr; } }
+      .rates { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; }
+      .rates h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; color: var(--green-800); }
+      @media (prefers-color-scheme: dark) { .rates h3 { color: #a8d5a0; } }
+      .rate-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 13px 0; border-bottom: 1px dashed var(--line); }
+      .rate-row:last-of-type { border-bottom: 0; }
+      .rate-row .what b { display: block; font-size: 1.02rem; }
+      .rate-row .what span { font-size: .88rem; color: var(--ink-soft); font-weight: 600; }
+      .rate-row .amt { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--green-700); white-space: nowrap; }
+      @media (prefers-color-scheme: dark) { .rate-row .amt { color: #8fd07f; } }
+      .rate-row .amt small { font-size: .8rem; font-weight: 700; color: var(--ink-soft); }
+      .rates .fine { font-size: .86rem; color: var(--ink-soft); font-weight: 600; margin: 14px 0 0; }
+
+      /* ---------- grooming price list ---------- */
+      .groom-head { margin: 46px 0 0; max-width: 44rem; }
+      .groom-head h3 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 800; color: var(--green-900); }
+      @media (prefers-color-scheme: dark) { .groom-head h3 { color: var(--ink); } }
+      .groom-head p { margin: 8px 0 0; color: var(--ink-soft); font-weight: 600; }
+      .groom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; align-items: start; }
+      .groom-grid > * { min-width: 0; }
+      @media (max-width: 900px) { .groom-grid { grid-template-columns: 1fr; } }
+      .rates .card-note { margin: 0 0 4px; font-size: .92rem; font-weight: 600; color: var(--ink-soft); }
+      .rate-row .amt.note { font-size: 1rem; white-space: normal; text-align: right; }
+      .groom-note { margin: 22px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-weight: 600; color: var(--ink-soft); box-shadow: var(--shadow); }
+      .groom-note b { color: var(--ink); }
+
+      .book { background: var(--green-900); color: #eef4ea; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
+      .book h3 { font-size: 1.5rem; font-weight: 800; color: #fff; }
+      .book p.sub { margin: 6px 0 20px; color: #cfe3c8; font-weight: 600; font-size: .97rem; }
+      .book form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .book label { display: block; font-weight: 800; font-size: .85rem; letter-spacing: .02em; color: #ffd98a; margin-bottom: 5px; }
+      .book .field.full { grid-column: 1 / -1; }
+      /* 1rem (16px) minimum, same guard as the help-box fields: anything smaller
+         makes phone browsers zoom the whole page in when a field is tapped,
+         which shoves the page sideways and drops the fixed buttons on top of
+         the box being typed in */
+      /* These fields always sit on a white background, so their text color is
+         pinned to a dark ink in BOTH color schemes. Using var(--ink) here was
+         the bug: in dark mode --ink flips to near-white, which made typed
+         text, select choices, and dates render pale-on-white and unreadable. */
+      .book input, .book select, .book textarea {
+        color-scheme: light;
+        width: 100%; font: inherit; font-size: 1rem; font-weight: 700; color: #1d2a1e;
+        -webkit-text-fill-color: #1d2a1e;
+        background: #fff; border: 2px solid transparent; border-radius: 10px; padding: 10px 12px;
+      }
+      .book input::placeholder, .book textarea::placeholder { color: #5c6b58; -webkit-text-fill-color: #5c6b58; opacity: 1; }
+      .book textarea { min-height: 64px; resize: vertical; }
+      .book input:focus, .book select:focus, .book textarea:focus { outline: none; border-color: var(--gold); }
+      .estimate { grid-column: 1 / -1; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 14px 16px; font-weight: 700; }
+      .estimate b { font-family: "Baloo 2", sans-serif; font-size: 1.3rem; color: #ffd98a; }
+      .estimate .est-note { display: block; font-size: .82rem; color: #cfe3c8; font-weight: 600; margin-top: 2px; }
+      .book .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+      .book .actions .btn { flex: 1 1 200px; }
+      @media (max-width: 520px) { .book form { grid-template-columns: 1fr; } }
+
+      /* ---------- specials & events ---------- */
+      .specials-frame { background: var(--card); border: 3px solid var(--green-700); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center; }
+      .specials-frame h3 { font-size: 1.5rem; font-weight: 800; color: var(--green-800); margin-bottom: 8px; }
+      @media (prefers-color-scheme: dark) { .specials-frame h3 { color: #a8d5a0; } }
+      .specials-frame p { margin: 0 0 10px; color: var(--ink-soft); font-weight: 600; }
+      .specials-frame p:last-child { margin-bottom: 0; }
+      .specials-list { margin: 0 0 12px; padding: 0; list-style: none; }
+      .specials-list li { padding: 7px 0 7px 26px; position: relative; font-weight: 600; color: var(--ink-soft); border-bottom: 1px dashed var(--line); }
+      .specials-list li:last-child { border-bottom: 0; }
+      .specials-list li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+      .specials-list li b { color: var(--ink); }
+      .laurie-cta { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+      .laurie-arrow { width: 46px; height: 58px; animation: laurie-bob 1.6s ease-in-out infinite; }
+      @keyframes laurie-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+      @media (prefers-reduced-motion: reduce) { .laurie-arrow { animation: none; } }
+      .laurie-btn { font-size: 1.28rem; padding: 16px 32px; min-height: 58px; }
+      .laurie-note { font-size: .88rem; color: var(--ink-soft); font-weight: 600; margin: 8px 0 0; max-width: 18rem; }
+      @media (max-width: 760px) { .specials-frame { grid-template-columns: 1fr; padding: 24px 20px; } }
+
+      /* ---------- Laurie panel ---------- */
+      .laurie-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(9, 26, 14, .55); display: none; align-items: center; justify-content: center; padding: 18px; }
+      .laurie-overlay.open { display: flex; }
+      body.modal-open { overflow: hidden; }
+      .laurie-panel { position: relative; background: var(--card); color: var(--ink); border-radius: 20px; width: 100%; max-width: 560px; max-height: calc(100dvh - 36px); overflow-y: auto; overscroll-behavior: contain; padding: 32px 32px 28px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+      .laurie-panel h3 { font-size: 1.55rem; font-weight: 800; color: var(--green-800); margin-bottom: 12px; padding-right: 40px; }
+      @media (prefers-color-scheme: dark) { .laurie-panel h3 { color: #a8d5a0; } }
+      .laurie-panel p { margin: 0 0 12px; font-weight: 600; color: var(--ink-soft); }
+      .laurie-panel ul { margin: 0 0 14px; padding: 0; list-style: none; }
+      .laurie-panel ul li { padding: 6px 0 6px 26px; position: relative; font-weight: 600; color: var(--ink-soft); }
+      .laurie-panel ul li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+      .laurie-panel ul li b, .laurie-panel p b { color: var(--ink); }
+      .laurie-close { position: absolute; top: 14px; right: 14px; background: var(--green-50); border: 1px solid var(--line); color: var(--ink); width: 38px; height: 38px; min-height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; line-height: 1; }
+      .laurie-done { width: 100%; margin-top: 4px; }
+      @media (max-width: 520px) { .laurie-panel { padding: 26px 22px 22px; } }
+
+      /* ---------- good to know ---------- */
+      .know-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      @media (max-width: 900px) { .know-grid { grid-template-columns: 1fr; } }
+      .know { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+      .know .ic { width: 46px; height: 46px; border-radius: 12px; background: var(--green-100); display: grid; place-items: center; margin-bottom: 14px; }
+      .know .ic svg { width: 26px; height: 26px; stroke: var(--green-800); }
+      @media (prefers-color-scheme: dark) { .know .ic svg { stroke: #a8d5a0; } }
+      .know h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; color: var(--green-800); }
+      @media (prefers-color-scheme: dark) { .know h3 { color: #a8d5a0; } }
+      .know p, .know li { color: var(--ink-soft); font-weight: 600; }
+      .know p { margin: 0; }
+      .know ul { margin: 0; padding-left: 20px; }
+      .know li { padding: 2px 0; }
+      .know .sub-h { font-weight: 800; color: var(--ink); margin: 12px 0 4px; font-size: .95rem; }
+      .know .sub-h:first-of-type { margin-top: 0; }
+
+      /* ---------- visit ---------- */
+      .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+      .visit-grid > *, .book-grid > *, .svc-grid > *, .know-grid > *, .cat-strip > *, .hero .wrap > * { min-width: 0; }
+      @media (max-width: 900px) { .visit-grid { grid-template-columns: 1fr; } }
+      .visit-photo { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); min-height: 320px; }
+      .visit-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .visit-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
+      .visit-card h3 { font-size: 1.35rem; font-weight: 800; color: var(--green-800); margin-bottom: 4px; }
+      @media (prefers-color-scheme: dark) { .visit-card h3 { color: #a8d5a0; } }
+      .hours { width: 100%; border-collapse: collapse; margin: 8px 0 4px; }
+      .hours td { padding: 8px 0; border-bottom: 1px dashed var(--line); font-weight: 700; }
+      .hours td:last-child { text-align: right; font-weight: 800; color: var(--green-700); }
+      @media (prefers-color-scheme: dark) { .hours td:last-child { color: #8fd07f; } }
+      .hours tr:last-child td { border-bottom: 0; }
+      .visit-card .addr { font-size: 1.08rem; font-weight: 800; margin: 14px 0 2px; }
+      .visit-card .addr-note { color: var(--ink-soft); font-weight: 600; margin: 0 0 16px; }
+      .visit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .fb-note { display: flex; gap: 12px; align-items: flex-start; background: var(--green-50); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 18px; font-weight: 600; color: var(--ink-soft); }
+      .fb-note svg { flex: none; margin-top: 2px; }
+      /* ---------- location map ---------- */
+      /* The static map image is the base layer of the stage and is
+         visible from the first paint — no script has to run for a real
+         map to show. The interactive map mounts in a layer on top of
+         it that starts out invisible and click-through; only after it
+         has actually painted (a real, sized canvas, a few seconds in,
+         no fatal error) does it fade in and take clicks. If it never
+         paints — blocked worker, blocked tiles — its layer is removed
+         and the static map simply stays. This card can never render
+         as a blank rectangle. */
+      .map-card { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+      .map-card-head { padding: 22px 26px 6px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: space-between; }
+      .map-card-head h3 { font-size: 1.35rem; font-weight: 800; color: var(--green-800); margin: 0; }
+      @media (prefers-color-scheme: dark) { .map-card-head h3 { color: #a8d5a0; } }
+      .map-card-head p { margin: 0; font-weight: 700; color: var(--ink-soft); font-size: .98rem; }
+      .map-frame { padding: 14px 18px 0; }
+      .map-stage { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--green-50); }
+      .map-base { display: block; }
+      .map-base img { width: 100%; height: auto; display: block; }
+      .map-live { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+      .map-live.is-live { opacity: 1; pointer-events: auto; }
+      @media (prefers-reduced-motion: reduce) { .map-live { transition: none; } }
+      .map-attrib { font-size: .78rem; font-weight: 600; color: var(--ink-soft); margin: 8px 2px 0; }
+      .map-attrib a { color: var(--ink-soft); }
+      .google-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 16px 26px 0; }
+      .google-row .stars { color: var(--gold); font-size: 1.05rem; letter-spacing: 2px; line-height: 1; }
+      .google-row .g-text { font-weight: 700; color: var(--ink-soft); font-size: .97rem; }
+      .google-row .g-text b { color: var(--ink); }
+      .google-row a.g-link { font-weight: 800; }
+      .map-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 26px 24px; }
+      .map-actions .btn { flex: 1 1 180px; }
+      @media (max-width: 760px) {
+        .map-card-head { padding: 20px 20px 4px; }
+        .map-frame { padding: 12px 14px 0; }
+        /* On phones the wide map gets a taller window, anchored to the
+           left so the pin and the map credit stay in view. */
+        .map-base img { height: 240px; object-fit: cover; object-position: left center; }
+        .google-row { padding: 14px 20px 0; }
+        .map-actions { padding: 14px 20px 20px; }
+      }
+
+      /* ---------- editor's box ---------- */
+      /* Laurie's answer sheet, behind the Editor's Link pill in the hero: the full list of
+         what Todd needs from her, one answer field under each item, and
+         a Send button that sends every question and answer straight
+         from this page to Todd. It lives in an overlay panel so the page itself
+         stays clean — the panel is the same pattern as Laurie's
+         specials panel, just wider for the long list. Nothing is stored
+         on the page — the answers only leave when she taps Send, and
+         they go directly from the page with no email app involved. */
+      .editor-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(9, 26, 14, .55); display: none; align-items: center; justify-content: center; padding: 18px; }
+      .editor-overlay.open { display: flex; }
+      .editor-panel { position: relative; background: var(--card); color: var(--ink); border-radius: 20px; width: 100%; max-width: 720px; max-height: calc(100dvh - 36px); overflow-y: auto; overscroll-behavior: contain; padding: 32px 32px 28px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+      .editor-panel h3.panel-title { font-size: 1.55rem; font-weight: 800; color: var(--green-800); margin-bottom: 10px; padding-right: 40px; }
+      @media (prefers-color-scheme: dark) { .editor-panel h3.panel-title { color: #a8d5a0; } }
+      .editor-panel .editor-intro { margin: 0 0 8px; font-weight: 600; color: var(--ink-soft); }
+      @media (max-width: 520px) { .editor-panel { padding: 26px 20px 22px; } }
+      .editor-item { padding: 18px 0; border-bottom: 1px dashed var(--line); }
+      .editor-item:first-of-type { padding-top: 6px; }
+      .editor-item h3 { font-size: 1.12rem; font-weight: 800; color: var(--green-800); margin-bottom: 4px; }
+      @media (prefers-color-scheme: dark) { .editor-item h3 { color: #a8d5a0; } }
+      .editor-item p { margin: 0 0 10px; color: var(--ink-soft); font-weight: 600; font-size: .95rem; }
+      .editor-item label { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--ink-soft); margin-bottom: 4px; }
+      /* 1rem minimum, same guard as the other forms: smaller text makes
+         phone browsers zoom the page in when a field is tapped */
+      .editor-item textarea, .editor-name input {
+        width: 100%; font: inherit; font-size: 1rem; font-weight: 600;
+        padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px;
+        background: var(--paper); color: var(--ink);
+      }
+      .editor-item textarea { min-height: 76px; resize: vertical; }
+      .editor-item textarea.big { min-height: 130px; }
+      .editor-item textarea:focus, .editor-name input:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 3px rgba(39,115,63,.16); }
+      .editor-name { margin-bottom: 6px; max-width: 26rem; }
+      .editor-name label { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--ink-soft); margin-bottom: 4px; }
+      .editor-actions { padding-top: 22px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+      .editor-actions .btn { min-height: 54px; padding: 14px 28px; font-size: 1.08rem; }
+      .editor-actions .btn[disabled] { opacity: .75; cursor: default; }
+      .editor-help { font-size: .92rem; font-weight: 600; color: var(--ink-soft); margin: 4px 0 0; }
+      .editor-sent { font-size: .92rem; font-weight: 700; color: var(--green-700); margin: 4px 0 0; display: none; }
+      .editor-error { font-size: .92rem; font-weight: 700; color: var(--red); margin: 4px 0 0; display: none; }
+      @media (prefers-color-scheme: dark) { .editor-sent { color: #8fd07f; } }
+      @media (max-width: 760px) { .editor-actions .btn { width: 100%; } }
+
+      /* ---------- employees ---------- */
+      .staff-blank {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); min-height: 200px;
+      }
+
+      footer { background: var(--green-950); color: #cfe3c8; padding: 44px 0 110px; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+      footer img { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.5); }
+      footer .fbrand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.3rem; color: #fff; }
+      footer p { margin: 2px 0; font-weight: 600; font-size: .95rem; }
+      footer a { color: #ffd98a; font-weight: 800; }
+      footer .build-stamp { font-size: .78rem; font-weight: 600; color: #9db894; margin-top: 10px; }
+
+      /* ---------- AI help ---------- */
+      .ai-help-btn {
+        position: fixed; right: 18px; bottom: 22px; z-index: 70;
+        display: inline-flex; align-items: center; gap: 9px;
+        background: var(--green-700); color: #fff; border: 0; cursor: pointer;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1rem;
+        padding: 13px 20px 13px 16px; border-radius: 999px; box-shadow: 0 12px 28px rgba(13,43,24,.32);
+        min-height: 52px;
+        transition: opacity .18s ease, transform .18s ease, visibility .18s;
+      }
+      .ai-help-btn:hover { background: var(--green-800); }
+      .ai-help-btn svg { flex: none; }
+      .ai-help-btn .pulse { width: 8px; height: 8px; border-radius: 50%; background: #7ee2a0; flex: none; }
+      @media (max-width: 760px) {
+        /* On phones the help button shrinks to a small round button tucked in
+           the corner: the full labeled pill was wide enough to land on top of
+           the hero's Call button in the first screenful and cover it. Icon
+           only at phone width — the words come back on wider screens. */
+        .ai-help-btn { bottom: calc(86px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); right: 14px; width: 56px; height: 56px; min-height: 56px; padding: 0; justify-content: center; border-radius: 50%; }
+        .ai-help-btn .ai-help-label, .ai-help-btn .pulse { display: none; }
+        .ai-help-btn svg { width: 26px; height: 26px; }
+      }
+      /* The panel is plain stacked blocks in normal flow — heading, answer
+         area, Ask box, fine print — with NO scrollable region anywhere.
+         Earlier builds kept the conversation in a scroll area inside the
+         panel, and on the owner's phone (Samsung in-app browser) the
+         answer kept ending up out of sight no matter how the scrolling
+         was patched. Now an answer simply replaces the greeting text in
+         the answer area, in place, so there is nowhere for it to hide:
+         nothing below a fold, nothing to scroll to. The panel sizes to
+         its contents (capped so its top can never leave the screen), and
+         the question and answer live in the panel's own markup, so they
+         survive the keyboard opening and closing and the panel closing
+         and reopening with no refitting or scroll tricks at all. */
+      .ai-panel {
+        position: fixed; right: 18px; bottom: 86px; z-index: 71;
+        width: min(400px, calc(100vw - 28px)); max-height: calc(100dvh - 110px);
+        background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: 0 24px 60px rgba(0,0,0,.28); display: none; flex-direction: column; overflow: hidden;
+      }
+      .ai-panel.open { display: flex; }
+      /* While the help panel is open, the page behind it stays put */
+      body.ai-open { overflow: hidden; }
+      /* The main area between the heading and the Ask box: a plain block,
+         never scrollable. It holds the answer area, the quick-question
+         buttons (greeting state only), and the name/number form. */
+      .ai-main { background: var(--paper); }
+      @media (max-width: 760px) {
+        /* Bottom-anchored with a capped height, so the heading at the top
+           of the panel always stays fully on screen, clear of the phone
+           app's own header — and the panel still clears the Call/Book bar
+           at the bottom of the page. */
+        .ai-panel { right: 14px; bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); max-height: calc(100dvh - 120px); }
+      }
+      .ai-head { background: var(--green-900); color: #fff; padding: 16px 18px 14px; display: flex; gap: 12px; align-items: flex-start; flex: none; }
+      .ai-head .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; font-size: 1.25rem; flex: none; }
+      .ai-head h3 { font-size: 1.15rem; font-weight: 800; color: #fff; line-height: 1.15; }
+      .ai-head p { margin: 3px 0 0; font-size: .84rem; font-weight: 600; color: #cfe3c8; line-height: 1.4; }
+      .ai-close { margin-left: auto; background: rgba(255,255,255,.14); border: 0; color: #fff; width: 36px; height: 36px; min-height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.15rem; line-height: 1; flex: none; }
+      /* The answer area: one block that shows either the greeting or the
+         latest question and its answer. The answer REPLACES the greeting
+         in place — it is never appended anywhere. */
+      .ai-answer { padding: 16px 16px 8px; }
+      .ai-q { margin: 0 0 8px; font-size: .92rem; font-weight: 800; color: var(--green-800); line-height: 1.4; }
+      @media (prefers-color-scheme: dark) { .ai-q { color: #a8d5a0; } }
+      .ai-a { font-size: .96rem; font-weight: 600; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word; color: var(--ink); }
+      .ai-a a { color: var(--teal); font-weight: 800; }
+      .ai-again { margin: 10px 0 2px; padding: 6px 2px; min-height: 36px; background: none; border: 0; font: inherit; font-size: .95rem; font-weight: 800; color: var(--teal); text-decoration: underline; cursor: pointer; }
+      .ai-again:not([hidden]) { display: inline-flex; align-items: center; gap: 9px; }
+      /* Big red arrow right after the words "Ask another question", curving
+         back toward the link so a visitor's eye lands on it — it nudges
+         gently toward the words to point at them. */
+      .ai-again-arrow { width: 30px; height: 30px; flex: none; color: var(--red); animation: ai-arrow-point 1.6s ease-in-out infinite; }
+      @keyframes ai-arrow-point { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-6px); } }
+      @media (prefers-reduced-motion: reduce) { .ai-again-arrow { animation: none; } }
+      .ai-chips { padding: 0 16px 10px; display: flex; flex-wrap: wrap; gap: 7px; background: var(--paper); flex: none; }
+      .ai-chip { background: var(--card); border: 1.5px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font-family: inherit; font-weight: 700; font-size: .83rem; cursor: pointer; min-height: 36px; }
+      .ai-chip:hover { border-color: var(--green-600); background: var(--green-50); }
+      .ai-lead { margin: 0 16px 12px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: none; flex: none; }
+      .ai-lead.show { display: block; }
+      .ai-lead p { margin: 0 0 10px; font-size: .88rem; font-weight: 700; color: var(--ink); line-height: 1.45; }
+      .ai-lead label { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .02em; margin-bottom: 4px; color: var(--ink-soft); }
+      /* 1rem (16px) minimum: smaller text makes phone browsers zoom the whole
+         page in when a field is tapped, which strands the fixed panel off-screen */
+      .ai-lead input { width: 100%; font: inherit; font-size: 1rem; font-weight: 600; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); margin-bottom: 9px; }
+      .ai-lead .btn { width: 100%; font-size: .95rem; padding: 10px 14px; min-height: 44px; }
+      .ai-lead .sent { font-size: .88rem; font-weight: 700; color: var(--green-700); margin: 8px 0 0; display: none; }
+      .ai-input-row { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--card); flex: none; }
+      .ai-input-row input { flex: 1; min-width: 0; font: inherit; font-weight: 600; font-size: 1rem; padding: 10px 13px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); }
+      .ai-input-row input:focus { outline: none; border-color: var(--green-600); }
+      .ai-send { background: var(--red); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: .95rem; cursor: pointer; min-height: 44px; flex: none; }
+      .ai-send:hover { background: var(--red-dark); }
+      .ai-foot { padding: 0 16px 12px; font-size: .76rem; font-weight: 600; color: var(--ink-soft); background: var(--card); line-height: 1.4; flex: none; }
+
+      /* ---------- share button ---------- */
+      /* Small round button fixed in the bottom-left corner — the mirror of
+         the help button in the bottom-right — so it stays easy to spot
+         without sitting on top of page content. On phones both floating
+         buttons lift above the Call/Book bar. */
+      .share-btn {
+        position: fixed; left: 18px; bottom: 22px; z-index: 70;
+        width: 52px; height: 52px; min-height: 52px; border-radius: 50%;
+        display: grid; place-items: center; cursor: pointer;
+        background: var(--card); color: var(--green-800);
+        border: 1.5px solid var(--line);
+        box-shadow: 0 12px 28px rgba(13,43,24,.28);
+        transition: opacity .18s ease, transform .18s ease, visibility .18s, background .12s ease;
+      }
+      .share-btn:hover { background: var(--green-50); }
+      .share-btn:active { transform: scale(.96); }
+      @media (prefers-color-scheme: dark) { .share-btn { color: #a8d5a0; } }
+      @media (max-width: 760px) {
+        .share-btn { left: 14px; bottom: calc(86px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); width: 56px; height: 56px; min-height: 56px; }
+        .share-btn svg { width: 25px; height: 25px; }
+      }
+      .share-toast {
+        position: fixed; left: 18px; bottom: 86px; z-index: 71;
+        max-width: min(320px, calc(100vw - 36px));
+        background: var(--green-900); color: #fff;
+        font-weight: 700; font-size: .92rem; line-height: 1.4;
+        padding: 12px 16px; border-radius: 12px;
+        box-shadow: 0 16px 36px rgba(0,0,0,.3);
+        opacity: 0; visibility: hidden; transform: translateY(8px);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s;
+        pointer-events: none;
+      }
+      .share-toast.show { opacity: 1; visibility: visible; transform: translateY(0); }
+      @media (max-width: 760px) {
+        .share-toast { left: 14px; bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      }
+      @media (prefers-reduced-motion: reduce) { .share-btn, .share-toast { transition: none; } }
+
+      /* ---------- mobile action bar ---------- */
+      .action-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        display: none; gap: 10px; padding: 10px 14px;
+        transition: transform .18s ease;
+        padding-bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: color-mix(in srgb, var(--paper) 94%, transparent);
+        backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+      }
+      .action-bar .btn { flex: 1; }
+      @media (max-width: 760px) { .action-bar { display: flex; } footer { padding-bottom: 44px; } body { padding-bottom: 76px; } }
+      /* While someone is typing in a form field (on-screen keyboard up), the
+         floating help button and the bottom bar tuck away: both are anchored
+         to the bottom of the shrunken screen, so they'd otherwise ride up
+         with the keyboard and land on top of the box being typed in. They
+         come back as soon as the field loses focus. */
+      body.typing .ai-help-btn { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px); }
+      body.typing .share-btn { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px); }
+      body.typing .action-bar { transform: translateY(110%); }
+    </style>
+  </head>
+  <body class="gate-locked">
+    <!-- PREVIEW GATE — Under Construction cover. The real site is behind
+         this cover. Enter the preview word to reveal it for this visit. -->
+    <div class="preview-gate" id="previewGate" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+      <button class="gate-refresh" id="gateRefreshBtn" type="button" aria-label="Refresh this page" title="Refresh — load the newest copy of this page">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+      <!-- Invisible secret hotspot: bottom-left corner of the cover.
+           Deliberately carries no label, icon, or styling of any kind.
+           One tap here opens the full site, same as typing "preview". -->
+      <button class="gate-secret" id="gateSecret" type="button" tabindex="-1" aria-hidden="true"></button>
+      <div class="preview-card">
+        <div class="preview-top">
+        <img class="logo" src="assets/logo.jpg" alt="Open Gates Pet Resort logo — a golden retriever, a Yorkie, and two cats over the gate" />
+        <span class="preview-badge">Under Construction</span>
+        <p class="preview-brand">Open Gates Pet Resort</p>
+        <h1 id="previewTitle">Soon our gates will be <span class="accent">open for you.</span></h1>
+        <div class="preview-paws" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="15.5" rx="4.2" ry="3.4"/><ellipse cx="5.2" cy="10.5" rx="1.9" ry="2.4" transform="rotate(-18 5.2 10.5)"/><ellipse cx="9" cy="7.2" rx="2" ry="2.6" transform="rotate(-6 9 7.2)"/><ellipse cx="15" cy="7.2" rx="2" ry="2.6" transform="rotate(6 15 7.2)"/><ellipse cx="18.8" cy="10.5" rx="1.9" ry="2.4" transform="rotate(18 18.8 10.5)"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="15.5" rx="4.2" ry="3.4"/><ellipse cx="5.2" cy="10.5" rx="1.9" ry="2.4" transform="rotate(-18 5.2 10.5)"/><ellipse cx="9" cy="7.2" rx="2" ry="2.6" transform="rotate(-6 9 7.2)"/><ellipse cx="15" cy="7.2" rx="2" ry="2.6" transform="rotate(6 15 7.2)"/><ellipse cx="18.8" cy="10.5" rx="1.9" ry="2.4" transform="rotate(18 18.8 10.5)"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="15.5" rx="4.2" ry="3.4"/><ellipse cx="5.2" cy="10.5" rx="1.9" ry="2.4" transform="rotate(-18 5.2 10.5)"/><ellipse cx="9" cy="7.2" rx="2" ry="2.6" transform="rotate(-6 9 7.2)"/><ellipse cx="15" cy="7.2" rx="2" ry="2.6" transform="rotate(6 15 7.2)"/><ellipse cx="18.8" cy="10.5" rx="1.9" ry="2.4" transform="rotate(18 18.8 10.5)"/></svg>
+        </div>
+        <p class="lede">We're putting the finishing touches on our brand-new website. Open Gates is <b>open as always</b> for boarding, grooming &amp; doggie daycare in Saint Florian — call us anytime, and check back soon to step through the gate.</p>
+        <div class="preview-actions">
+          <a class="btn btn-red" href="tel:+12564126364">Call (256) 412-6364</a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Find us on Facebook</a>
+        </div>
+        <p class="preview-foot">3465 Co Rd 30, Saint Florian, AL 35634 · Mon–Fri 8 AM–5 PM · Sat 8 AM–12 PM · Sun 2–4 PM</p>
+        </div>
+        <img class="preview-art" src="assets/construction-dogs.webp" alt="Cartoon dogs in yellow hard hats building a doghouse — a golden dog in front holding a hammer in his mouth, with other dogs painting, pushing a wheelbarrow, and reading blueprints behind him" width="1792" height="1344" decoding="async" />
+        <div class="preview-bottom">
+        <div class="preview-access">
+          <form class="preview-form" id="previewForm" autocomplete="off">
+            <input id="previewPin" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Code" />
+            <button class="btn btn-green" id="previewBtn" type="submit">Enter</button>
+          </form>
+          <p class="preview-error" id="previewError" role="alert">That didn't match — please try again.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <img class="bg" src="assets/daycare.jpg" alt="" aria-hidden="true" />
+        <div class="shade"></div>
+        <div class="editor-corner">
+          <button class="status" id="editorLinkBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="editorOverlay"><span class="dot" aria-hidden="true"></span>Editor's Link</button>
+          <svg class="editor-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12H4"/><path d="m10 6-6 6 6 6"/></svg>
+        </div>
+        <div class="refresh-corner">
+          <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh this page" title="Refresh — load the newest copy of this page">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+        </div>
+        <div class="wrap">
+          <div>
+            <div class="hero-pills">
+              <span class="status" id="openStatus"><span class="dot"></span><span id="openStatusText">Saint Florian, Alabama</span></span>
+            </div>
+            <h1>A vacation for your pet, <span class="accent">right here at home.</span></h1>
+            <p class="lede">Cage-free boarding, grooming, and doggie daycare for dogs and cats — family-run in Saint Florian for 10 years, with room to run and people who know your pet by name.</p>
+            <div class="ctas">
+              <a class="btn btn-red" href="#rates">Request a Reservation</a>
+              <a class="btn btn-call-hero" href="tel:+12564126364">Call (256) 412-6364</a>
+            </div>
+          </div>
+          <img class="hero-logo" src="assets/logo.jpg" alt="Open Gates Pet Resort logo — a golden retriever, a Yorkie, and two cats over the gate" />
+        </div>
+      </section>
+      <div class="stats" aria-label="About Open Gates">
+        <div class="wrap">
+          <div class="stat"><b>10 yrs</b><span>Serving the Shoals</span></div>
+          <div class="stat"><b>Cage-free</b><span>Suites, not kennels</span></div>
+          <div class="stat"><b>96%</b><span>Recommend us on Facebook</span></div>
+          <div class="stat"><b>4,600+</b><span>Facebook followers</span></div>
+        </div>
+      </div>
+
+      <!-- EDITOR'S BOX — Laurie's answer sheet, in an overlay panel
+           behind the Editor's Link pill in the hero. Each item is one thing Todd needs
+           from her, with a field right under it for her answer. Send
+           sends every question and answer straight from this page to
+           Todd — no email app needed, and nothing is saved on this page. -->
+      <div class="editor-overlay" id="editorOverlay">
+        <div class="editor-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+          <button class="laurie-close" id="editorClose" type="button" aria-label="Close">×</button>
+          <h3 class="panel-title" id="editorTitle">Editor's Box</h3>
+          <p class="editor-intro">Laurie — this box is for you (and anyone you ask to help). Type your answers right under each item, in your own words, a little at a time or all at once. When you're ready, tap the Send button at the bottom and your answers go straight to Todd from this page — no email app needed — so he can put them on the site for you. Nothing is final until you say so — this is just the easiest way to get it all to him.</p>
+          <form id="editorForm">
+              <div class="editor-name">
+                <label for="ebName">Your name (so Todd knows who's writing)</label>
+                <input id="ebName" type="text" autocomplete="name" placeholder="Laurie" value="Laurie" />
+              </div>
+
+              <div class="editor-item">
+                <h3>1. Your correct prices for everything</h3>
+                <p>Boarding per night, second pet, daycare per day, bath, nails, full groom — and whether groom prices change by size or coat. Plus the after-hours pickup fee and anything else you charge for.</p>
+                <label for="eb1">Your answer</label>
+                <textarea id="eb1" data-q="1. Correct prices — boarding per night, second pet, daycare per day, bath, nails, full groom (and whether groom prices change by size or coat), after-hours pickup fee, anything else charged for" placeholder="Boarding: $… per night. Second pet: $… Daycare: $… per day. Bath: $… Nails: $… Full groom: $… (changes by size/coat? …). After-hours pickup: $… Anything else: …"></textarea>
+              </div>
+
+              <div class="editor-item">
+                <h3>2. Your hours</h3>
+                <p>Regular hours for each day of the week, the evening pickup window, and any holiday hours or days you're closed.</p>
+                <label for="eb2">Your answer</label>
+                <textarea id="eb2" data-q="2. Hours — regular hours each day, the evening pickup window, holiday hours or closures" placeholder="Mon–Fri: … Sat: … Sun: … Evening pickup: … Holidays we're closed: …"></textarea>
+              </div>
+
+              <div class="editor-item">
+                <h3>3. How you take payment</h3>
+                <p>Cash, cards, Venmo, checks — whatever you accept. And whether you take a deposit or have a cancellation policy you want on the site.</p>
+                <label for="eb3">Your answer</label>
+                <textarea id="eb3" data-q="3. Payment — cash, cards, Venmo, checks; deposit or cancellation policy" placeholder="We take: … Deposit: … Cancellation policy: …"></textarea>
+              </div>
+
+              <div class="editor-item">
+                <h3>4. Your employees, for the staff area</h3>
+                <p>Each person's name, their title, and the phone number you want shown. Only send numbers you're fine with being public on the website — it's your call which numbers go up.</p>
+                <label for="eb4">Your answer</label>
+                <textarea id="eb4" data-q="4. Employees for the staff area — each person's name, title, and the phone number to show publicly" placeholder="Name — title — phone number, one person per line…"></textarea>
+              </div>
+
+              <div class="editor-item">
+                <h3>5. Which extras you want on the website</h3>
+                <p>A photo gallery is the big one. There's also online booking requests, a specials box you can post to, holiday looks for the site, gift certificates, customer reviews, and an email address at your own domain (like hello@opengatespetresort.com). Say yes or no to each — or just name the ones you like.</p>
+                <label for="eb5">Your answer</label>
+                <textarea id="eb5" data-q="5. Website extras wanted — photo gallery, online booking requests, specials box, holiday looks, gift certificates, customer reviews, email address at their own domain" placeholder="Photo gallery: … Booking requests: … Specials box: … Holiday looks: … Gift certificates: … Reviews: … Own-domain email: …"></textarea>
+              </div>
+
+              <div class="editor-item">
+                <h3>6. Photos you have</h3>
+                <p>Tell us what good photos you've got — the building, the yard, the suites, the staff, happy dogs. (Originals off your phone are best; Facebook shrinks them.) You can send the photos themselves separately — this box is just for telling us what you have.</p>
+                <label for="eb6">Your answer</label>
+                <textarea id="eb6" data-q="6. Photos — what photos they have (building, yard, suites, staff, dogs)" placeholder="I have photos of: …"></textarea>
+              </div>
+
+              <div class="editor-item">
+                <h3>7. Vaccination rules &amp; what to bring</h3>
+                <p>The site already lists shots required and a what-to-bring list (under "Good to Know"). Tell us anything there that's wrong or missing — shots required, spay/neuter rules, age or size limits, what cats need.</p>
+                <label for="eb7">Your answer</label>
+                <textarea id="eb7" data-q="7. Vaccination rules and what-to-bring — anything wrong or missing in what's on the site now" placeholder="Everything on the site is right, except: … Also add: …"></textarea>
+              </div>
+
+              <div class="editor-item">
+                <h3>8. About the business</h3>
+                <p>Anything you want people to know — how you got started, what makes Open Gates different, anything at all.</p>
+                <label for="eb8">Your answer</label>
+                <textarea id="eb8" data-q="8. About the business — anything they want people to know, how they got started, what makes Open Gates different" placeholder="How we got started: … What makes us different: …"></textarea>
+              </div>
+
+              <div class="editor-item">
+                <h3>9. Specials to post right now</h3>
+                <p>Any special you want in the specials box today — and the dates it runs, so it comes down on time.</p>
+                <label for="eb9">Your answer</label>
+                <textarea id="eb9" data-q="9. Specials to post now, with the dates they run" placeholder="Special: … Runs from … to …"></textarea>
+              </div>
+
+              <div class="editor-item">
+                <h3>10. Your own ideas list</h3>
+                <p>That list of ideas you've been jotting down — drop it right here, just like you wrote it.</p>
+                <label for="eb10">Your answer</label>
+                <textarea id="eb10" data-q="10. Their own ideas list" placeholder="My ideas: …"></textarea>
+              </div>
+
+              <div class="editor-item">
+                <h3>Anything else?</h3>
+                <p>Is there anything else you'd like this site to do? Dream it up and tell us here — we'll take it from there.</p>
+                <label for="ebExtra">Anything else</label>
+                <textarea class="big" id="ebExtra" data-q="Is there anything else you'd like this site to do? Dream it up and tell us here — we'll take it from there." placeholder="Anything else at all…"></textarea>
+              </div>
+
+              <div class="editor-actions">
+                <button class="btn btn-red" id="editorSend" type="button">Send These Answers to Todd</button>
+                <p class="editor-help">Your answers send straight from this page to Todd — no email app needed. Just tap Send and you're done.</p>
+                <p class="editor-sent" id="editorSent" role="status">Your answers went straight to Todd — thank you! He'll review them and put them on the site for you.</p>
+                <p class="editor-error" id="editorError" role="alert">Sorry — that didn't go through. Please check your connection and tap Send again. If it still won't send, call Todd and let him know.</p>
+              </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- SPECIALS & EVENTS -->
+      <section class="block alt" id="specials">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Specials &amp; events</h2>
+            <p>Good deals and fun days at Open Gates — this is the box where they'll be posted.</p>
+          </div>
+          <div class="specials-frame">
+            <div>
+              <h3>What's on now</h3>
+              <ul class="specials-list">
+                <li><b>Bath &amp; nails days</b> — special grooming days, announced as they're scheduled</li>
+                <li><b>Full-groom days</b> — special grooming days, announced as they're scheduled</li>
+              </ul>
+              <p>Our special days are announced on our <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Facebook page</a> first. Follow along so you don't miss the next one, and keep an eye on this box — new specials will be posted right here as they're announced.</p>
+            </div>
+            <div class="laurie-cta">
+              <svg class="laurie-arrow" viewBox="0 0 64 76" fill="#b3352c" aria-hidden="true"><path d="M27 2h10v36l13-11 4.5 5.5L32 60 9.5 32.5 14 27l13 11z"/></svg>
+              <button class="btn btn-red laurie-btn" id="laurieBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="laurieOverlay">Laurie, click here</button>
+              <p class="laurie-note">That button is for Laurie, who runs Open Gates — it explains how she'll post her own specials in this box.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="block" id="services">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Boarding, grooming &amp; daycare</h2>
+            <p>Three ways we take care of your crew — whether you're gone for two weeks, at work for the day, or just due for a bath and a haircut.</p>
+          </div>
+          <div class="svc-grid">
+            <article class="svc">
+              <img src="assets/boarding.jpg" alt="A chocolate Labrador asleep on a raised bed under a blanket in a boarding suite" loading="lazy" decoding="async" />
+              <div class="body">
+                <h3>Boarding</h3>
+                <p>No cages, no concrete runs. Boarding guests stay in roomy suites with raised beds and settle in like it's their own bedroom.</p>
+                <ul>
+                  <li>Cage-free suites with raised beds</li>
+                  <li>Meals included in the nightly rate</li>
+                  <li>Play time and potty breaks through the day</li>
+                  <li>Evening pickup window, 7–8 PM</li>
+                </ul>
+                <p class="price">$30.00 <small>per night, all-inclusive · each additional pet $25/night</small></p>
+              </div>
+            </article>
+            <article class="svc">
+              <img src="assets/daycare.jpg" alt="A pack of happy dogs running across the grass in the daycare yard" loading="lazy" decoding="async" />
+              <div class="body">
+                <h3>Doggie Daycare</h3>
+                <p>A full day of running, wrestling, and making friends in the yard — so your dog comes home happy and worn out, not wound up.</p>
+                <ul>
+                  <li>Supervised group play in a fenced yard</li>
+                  <li>Great for social, high-energy dogs</li>
+                  <li>Drop off in the morning, pick up by close — or use the 7–8 PM window</li>
+                </ul>
+                <p class="price">$15.00 <small>per day, per dog</small></p>
+              </div>
+            </article>
+            <article class="svc">
+              <img src="assets/grooming.jpg" alt="A small dog being lathered up in the grooming tub" loading="lazy" decoding="async" />
+              <div class="body">
+                <h3>Grooming &amp; Spa</h3>
+                <p>From a quick bath to the full works — cuts, baths, nails, and teeth, plus seasonal spa packages when your pet deserves the deluxe treatment.</p>
+                <ul>
+                  <li>Full grooms and breed cuts</li>
+                  <li>Baths, nail trims, teeth brushing</li>
+                  <li>Seasonal spa packages</li>
+                  <li>Add a bath to any boarding stay</li>
+                </ul>
+                <p class="price">From $35 <small>full grooms by size · baths from $20 — full price list below</small></p>
+              </div>
+            </article>
+          </div>
+
+          <div class="cat-strip">
+            <img src="assets/cat.jpg" alt="A tabby cat sleeping soundly on a soft bed in a quiet boarding room" loading="lazy" decoding="async" />
+            <div class="body">
+              <h3>Cats are guests here, too</h3>
+              <p>Cat boarding gets its own quiet space away from the dogs — soft beds, a cat tree to climb, and a window to watch the world go by.</p>
+              <p>Same all-inclusive nightly rate, same rule: no cages, just a calm room and people checking in on them.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RATES + BOOKING -->
+      <section class="block alt" id="rates">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Rates &amp; reservations</h2>
+            <p>Simple pricing, all in one place — boarding, daycare, grooming, and extras. Fill out the request and we'll confirm your dates.</p>
+          </div>
+          <div class="book-grid">
+            <div class="rates">
+              <h3>Our rates</h3>
+              <div class="rate-row">
+                <div class="what"><b>Boarding — first pet</b><span>Per night · meals included</span></div>
+                <div class="amt">$30.00<small> /night</small></div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Boarding — each additional pet</b><span>Per night, same family</span></div>
+                <div class="amt">$25.00<small> /night</small></div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Doggie daycare</b><span>Full day of supervised play</span></div>
+                <div class="amt">$15.00<small> /day</small></div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>After-hours pickup</b><span>7–8 PM each night · per pet</span></div>
+                <div class="amt">$15.00</div>
+              </div>
+              <p class="fine">Grooming, bath, and spa prices are in the price list below. Rates shown are our current published rates; we'll confirm everything when we confirm your booking.</p>
+            </div>
+
+            <div class="book">
+              <h3>Request a reservation</h3>
+              <p class="sub">Tell us who, when, and what you need. The button below opens a text message to us with everything filled in — or just call.</p>
+              <form id="bookForm">
+                <div class="field">
+                  <label for="fName">Your name</label>
+                  <input id="fName" name="name" type="text" autocomplete="name" placeholder="Jane Smith" />
+                </div>
+                <div class="field">
+                  <label for="fPet">Pet's name</label>
+                  <input id="fPet" name="pet" type="text" placeholder="Buddy" />
+                </div>
+                <div class="field">
+                  <label for="fService">Service</label>
+                  <select id="fService" name="service">
+                    <option value="Boarding">Boarding</option>
+                    <option value="Daycare">Doggie daycare</option>
+                    <option value="Grooming">Grooming / bath</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fPets">How many pets?</label>
+                  <select id="fPets" name="pets">
+                    <option value="1">1 pet</option>
+                    <option value="2">2 pets</option>
+                    <option value="3">3 pets</option>
+                    <option value="4">4 pets</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fIn" id="lIn">Drop-off date</label>
+                  <input id="fIn" name="in" type="date" />
+                </div>
+                <div class="field">
+                  <label for="fOut" id="lOut">Pick-up date</label>
+                  <input id="fOut" name="out" type="date" />
+                </div>
+                <div class="field full">
+                  <label for="fNotes">Anything we should know? <span style="font-weight:600; color:#cfe3c8;">(breed, meds, quirks…)</span></label>
+                  <textarea id="fNotes" name="notes" placeholder="Golden retriever, friendly, takes a pill at supper…"></textarea>
+                </div>
+                <div class="estimate" id="estimate" aria-live="polite">
+                  <span id="estText">Pick your dates to see an estimated total.</span>
+                  <span class="est-note">Estimate only — we confirm the final price with your booking.</span>
+                </div>
+                <div class="actions">
+                  <a class="btn btn-red" id="smsBtn" href="sms:+12564126364">Text This Request to Us — (256) 412-6364</a>
+                  <a class="btn" style="background:#fff; color:var(--green-900);" href="tel:+12564126364">Call (256) 412-6364</a>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="groom-head">
+            <h3>Grooming &amp; spa price list</h3>
+            <p>Everyday grooming prices by size — no need to call for a quote. Prices can vary with coat condition and breed.</p>
+          </div>
+          <div class="groom-grid">
+            <div class="rates">
+              <h3>Full groom</h3>
+              <p class="card-note">Includes bath, haircut, anal glands, nail trim, ear cleaning, and a spritz. Final price depends on coat condition and breed.</p>
+              <div class="rate-row">
+                <div class="what"><b>X-Small</b><span>0–15 lbs</span></div>
+                <div class="amt">$35</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Small</b><span>16–25 lbs</span></div>
+                <div class="amt">$45</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Medium</b><span>26–55 lbs</span></div>
+                <div class="amt">$60</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Large</b><span>56–70 lbs</span></div>
+                <div class="amt">$75</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Ex-Large</b><span>71–99 lbs</span></div>
+                <div class="amt">$90</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Over 100 lbs</b><span>Priced with the groomer</span></div>
+                <div class="amt note">With groomer</div>
+              </div>
+            </div>
+
+            <div class="rates">
+              <h3>Bath only</h3>
+              <div class="rate-row">
+                <div class="what"><b>Ex-Small to Small</b><span>0–25 lbs</span></div>
+                <div class="amt">$20</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Medium</b></div>
+                <div class="amt">$30</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Large</b></div>
+                <div class="amt">$40</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Ex-Large</b><span>71+ lbs</span></div>
+                <div class="amt">$50</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Flea and tick bath</b></div>
+                <div class="amt">$55</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>De-skunking</b></div>
+                <div class="amt">$55</div>
+              </div>
+            </div>
+
+            <div class="rates">
+              <h3>Spa day</h3>
+              <p class="card-note">Bath, ear cleaning, nail trim, paw pad treatment, teeth brushing, blueberry facial, and anal gland expression.</p>
+              <div class="rate-row">
+                <div class="what"><b>0–25 lbs</b></div>
+                <div class="amt">$35</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Medium</b></div>
+                <div class="amt">$45</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Large</b></div>
+                <div class="amt">$50</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Ex-Large</b></div>
+                <div class="amt">$60</div>
+              </div>
+            </div>
+
+            <div class="rates">
+              <h3>Weekly bath program</h3>
+              <div class="rate-row">
+                <div class="what"><b>0–25 lbs</b></div>
+                <div class="amt">$15</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Medium</b></div>
+                <div class="amt">$20</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Large</b></div>
+                <div class="amt">$25</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>XL</b><span>71+ lbs</span></div>
+                <div class="amt">$40</div>
+              </div>
+            </div>
+
+            <div class="rates">
+              <h3>Face, feet &amp; fanny — with bath</h3>
+              <div class="rate-row">
+                <div class="what"><b>Small</b></div>
+                <div class="amt">$30</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Medium</b></div>
+                <div class="amt">$35</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Large</b></div>
+                <div class="amt">$45</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Ex-Large</b></div>
+                <div class="amt">$50</div>
+              </div>
+            </div>
+
+            <div class="rates">
+              <h3>De-shedding / de-matting — with bath</h3>
+              <p class="card-note">Per dog, priced by coat condition.</p>
+              <div class="rate-row">
+                <div class="what"><b>Small</b></div>
+                <div class="amt">$45</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Medium</b></div>
+                <div class="amt">$50</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Large &amp; Ex-Large</b><span>56+ lbs</span></div>
+                <div class="amt">$70</div>
+              </div>
+            </div>
+
+            <div class="rates">
+              <h3>Add-ons</h3>
+              <div class="rate-row">
+                <div class="what"><b>Teeth brushing</b></div>
+                <div class="amt">$5</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Nail trim</b></div>
+                <div class="amt">$12</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Ear cleaning</b></div>
+                <div class="amt">$5</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Face trim</b></div>
+                <div class="amt">$8</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Paw pad shaving</b></div>
+                <div class="amt">$8</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Sanitary trim</b></div>
+                <div class="amt">$8</div>
+              </div>
+              <div class="rate-row">
+                <div class="what"><b>Anal gland expression</b></div>
+                <div class="amt">$10</div>
+              </div>
+            </div>
+          </div>
+          <p class="groom-note"><b>Please note:</b> a price increase is required if your dog has fleas, and matted dogs are priced higher — both depend on your dog's coat condition.</p>
+        </div>
+      </section>
+
+      <!-- GOOD TO KNOW -->
+      <section class="block" id="know">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Good to know before you come</h2>
+            <p>A little prep makes drop-off quick and your pet's stay easy.</p>
+          </div>
+          <div class="know-grid">
+            <div class="know">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <h3>Vaccinations required</h3>
+              <p class="sub-h">Dogs</p>
+              <ul><li>Rabies</li><li>DHLPP (distemper combo)</li><li>Bordetella (kennel cough)</li></ul>
+              <p class="sub-h">Cats</p>
+              <ul><li>Rabies</li><li>FVRCP</li></ul>
+              <p style="margin-top:12px;">Bring a copy of your pet's current shot records — your vet can send them over, too.</p>
+            </div>
+            <div class="know">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></div>
+              <h3>What to bring</h3>
+              <ul>
+                <li>Shot records (see the list)</li>
+                <li>Any medication, in its original bottle, with instructions</li>
+                <li>A leash for dogs; a carrier for cats</li>
+                <li>A favorite blanket or toy from home, if you'd like</li>
+              </ul>
+              <p style="margin-top:12px;">Food's on us — meals are included in the boarding rate. If your pet is on a special diet, bring theirs and we'll follow your routine.</p>
+            </div>
+            <div class="know">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+              <h3>Drop-off &amp; pickup</h3>
+              <ul>
+                <li>Mon–Fri: 8 AM – 5 PM</li>
+                <li>Saturday: 8 AM – 12 PM</li>
+                <li>Sunday: 2 PM – 4 PM</li>
+                <li>Evening pickup window: 7–8 PM (after-hours pickup, $15 per pet)</li>
+              </ul>
+              <p style="margin-top:12px;">Running late or working around a trip? Call us — we'll do our best to work with your schedule.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section class="block alt" id="visit">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Come see us</h2>
+            <p>We're on County Road 30 in Saint Florian — look for the sign with the whole crew on it.</p>
+          </div>
+          <div class="visit-grid">
+            <div class="visit-photo">
+              <img src="assets/sign.jpg" alt="The Open Gates Pet Resort roadside sign on County Road 30, with the resort logo" loading="lazy" decoding="async" />
+            </div>
+            <div class="visit-card">
+              <h3>Hours</h3>
+              <table class="hours">
+                <tr><td>Monday – Friday</td><td>8 AM – 5 PM</td></tr>
+                <tr><td>Saturday</td><td>8 AM – 12 PM</td></tr>
+                <tr><td>Sunday</td><td>2 PM – 4 PM</td></tr>
+                <tr><td>Evening pickup window</td><td>7 PM – 8 PM</td></tr>
+              </table>
+              <p class="addr">3465 Co Rd 30, Saint Florian, AL 35634</p>
+              <p class="addr-note">Serving Florence, Muscle Shoals, and all of Lauderdale County.</p>
+              <div class="visit-actions">
+                <a class="btn btn-green" href="https://www.google.com/maps/dir/?api=1&amp;destination=34.87529,-87.61752" target="_blank" rel="noopener">Get Directions</a>
+                <a class="btn btn-ghost" href="tel:+12564126364">Call (256) 412-6364</a>
+              </div>
+              <div class="fb-note">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.9 3.77-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
+                <span>Specials like bath-and-nails days and full-groom days are announced on our Facebook page first — follow along at <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">facebook.com/opengatespetresort</a>, where 96% of reviewers recommend us.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- OUR LOCATION — map. The static map image is the stage's
+               base layer, so a real map with streets and our pin shows
+               from the first paint, script or no script; tapping it
+               opens Open Gates in Google Maps. The interactive map
+               mounts over it and only fades in once it has truly
+               painted — if it can't load, the static map stays. -->
+          <div class="map-card" id="locationMapCard">
+            <div class="map-card-head">
+              <h3>Our Location</h3>
+              <p>3465 Co Rd 30, Saint Florian, AL 35634</p>
+            </div>
+            <div class="map-frame">
+              <div class="map-stage">
+                <a class="map-base" href="https://www.google.com/maps/search/?api=1&amp;query=Open%20Gates%20Pet%20Resort%2C%203465%20Co%20Rd%2030%2C%20Saint%20Florian%2C%20AL%2035634" target="_blank" rel="noopener" aria-label="Open Open Gates Pet Resort in Google Maps">
+                  <img src="assets/map-location.png" width="1000" height="460" alt="Map of Saint Florian, Alabama with a pin on Open Gates Pet Resort at 3465 Co Rd 30" decoding="async" />
+                </a>
+                <div class="map-live" id="locationMap" aria-hidden="true"></div>
+              </div>
+              <p class="map-attrib"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
+            </div>
+            <div class="google-row">
+              <span class="stars" role="img" aria-label="Rated 4.6 out of 5 stars on Google">★★★★★</span>
+              <span class="g-text"><b>4.6</b> · 78 reviews on Google</span>
+              <a class="g-link" href="https://www.google.com/maps/search/?api=1&amp;query=Open%20Gates%20Pet%20Resort%2C%203465%20Co%20Rd%2030%2C%20Saint%20Florian%2C%20AL%2035634" target="_blank" rel="noopener">Find us on Google</a>
+            </div>
+            <div class="map-actions">
+              <a class="btn btn-green" href="https://www.google.com/maps/search/?api=1&amp;query=Open%20Gates%20Pet%20Resort%2C%203465%20Co%20Rd%2030%2C%20Saint%20Florian%2C%20AL%2035634" target="_blank" rel="noopener">Open in Google Maps</a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Open%20Gates%20Pet%20Resort%2C%203465%20Co%20Rd%2030%2C%20Saint%20Florian%2C%20AL%2035634" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMPLOYEES -->
+      <section class="block" id="employees">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Our Employees</h2>
+          </div>
+          <div class="staff-blank" aria-label="Employees"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <img src="assets/logo.jpg" alt="" aria-hidden="true" />
+        <div>
+          <div class="fbrand">Open Gates Pet Resort</div>
+          <p>Boarding • Grooming • Doggie Daycare — 3465 Co Rd 30, Saint Florian, AL 35634</p>
+          <p><a href="tel:+12564126364">(256) 412-6364</a> · <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Find us on Facebook</a></p>
+          <!-- Build stamp: refresh this date and time on EVERY edit, so a screenshot or an old cached copy can always be told apart from the newest build. -->
+          <p class="build-stamp">Page updated Jan 1, 2027 · 8:40 AM</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- LAURIE PANEL -->
+    <div class="laurie-overlay" id="laurieOverlay">
+      <div class="laurie-panel" role="dialog" aria-modal="true" aria-labelledby="laurieTitle">
+        <button class="laurie-close" id="laurieClose" type="button" aria-label="Close">×</button>
+        <h3 id="laurieTitle">Hi Laurie — this box is yours</h3>
+        <p>The Specials &amp; Events box is where your specials will live — things like a bath &amp; nails day, a full-groom day, or a note about holiday boarding.</p>
+        <p>When it's ready, you'll be able to post them there yourself. Here's how it will work:</p>
+        <ul>
+          <li><b>You only write the words.</b> The colors, lettering, and frame around the box stay locked, so anything you post always matches the rest of your site.</li>
+          <li><b>Every special has a start date and an end date, picked by you.</b> When the end date passes, the special comes down on its own — no old specials left hanging around.</li>
+          <li><b>Anything else on the site you'd like changed</b> — prices, hours, pictures, or wording — just tell Todd, and he'll take care of it for you.</li>
+        </ul>
+        <p>One honest note: this posting part is <b>still being set up for you, so it isn't turned on yet</b>. This page is a preview of how it will work. When it's ready, Todd will walk you through it — posting a special will only take a minute.</p>
+        <button class="btn btn-green laurie-done" id="laurieDone" type="button">Got it — thanks!</button>
+      </div>
+    </div>
+
+    <!-- SHARE -->
+    <button class="share-btn" id="shareBtn" type="button" aria-label="Share this website" title="Share this website">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    </button>
+    <div class="share-toast" id="shareToast" role="status" aria-live="polite">Link copied — paste it anywhere to share.</div>
+
+    <!-- AI HELP -->
+    <button class="ai-help-btn" id="aiHelpBtn" type="button" aria-label="Ask us anything — open the help box" aria-haspopup="dialog" aria-expanded="false" aria-controls="aiPanel">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="ai-help-label">Ask Us Anything</span>
+    </button>
+
+    <section class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-label="Open Gates help — ask a question">
+      <div class="ai-head">
+        <div class="avatar" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="#123a20" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.2" ry="3.4"/><ellipse cx="5.2" cy="10.5" rx="1.9" ry="2.4" transform="rotate(-18 5.2 10.5)"/><ellipse cx="9" cy="7.2" rx="2" ry="2.6" transform="rotate(-6 9 7.2)"/><ellipse cx="15" cy="7.2" rx="2" ry="2.6" transform="rotate(6 15 7.2)"/><ellipse cx="18.8" cy="10.5" rx="1.9" ry="2.4" transform="rotate(18 18.8 10.5)"/></svg></div>
+        <div>
+          <h3>Hi! I'm the Open Gates helper</h3>
+          <p>Ask me about boarding, daycare, grooming, prices, hours, or what shots your pet needs. I answer from Open Gates' own information.</p>
+        </div>
+        <button class="ai-close" id="aiClose" type="button" aria-label="Close help">×</button>
+      </div>
+      <div class="ai-main">
+      <div class="ai-answer" aria-live="polite">
+        <p class="ai-q" id="aiQuestion" hidden></p>
+        <div class="ai-a" id="aiAnswerText">Hi! Ask me anything about Open Gates — boarding, daycare, grooming, prices, hours, or what shots your pet needs. Tap a question below or type your own.</div>
+        <button class="ai-again" id="aiAgain" type="button" hidden>Ask another question<svg class="ai-again-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button>
+      </div>
+      <div class="ai-chips" id="aiChips" aria-label="Common questions">
+        <button class="ai-chip" type="button" data-q="How much is boarding?">How much is boarding?</button>
+        <button class="ai-chip" type="button" data-q="What shots does my pet need?">What shots are required?</button>
+        <button class="ai-chip" type="button" data-q="What are your hours?">What are your hours?</button>
+        <button class="ai-chip" type="button" data-q="How much is daycare?">Daycare price?</button>
+        <button class="ai-chip" type="button" data-q="Do you board cats?">Do you board cats?</button>
+        <button class="ai-chip" type="button" data-q="How do I book a stay?">How do I book?</button>
+      </div>
+      <div class="ai-lead" id="aiLead">
+        <p id="aiLeadText">I don't want to guess on that one. Leave your name and number and we'll pass your question straight to Laurie and the Open Gates team — or tap below to text it to us now.</p>
+        <label for="aiLeadName">Your name</label>
+        <input id="aiLeadName" type="text" autocomplete="name" placeholder="Jane Smith" />
+        <label for="aiLeadPhone">Phone number</label>
+        <input id="aiLeadPhone" type="tel" autocomplete="tel" placeholder="(256) 555-0123" />
+        <a class="btn btn-red" id="aiLeadSend" href="sms:+12564126364">Text My Question to Open Gates</a>
+        <p class="sent" id="aiLeadSent">That opens a text to (256) 412-6364 with your question filled in — just hit send in your messages app.</p>
+      </div>
+      </div>
+      <form class="ai-input-row" id="aiForm">
+        <label class="sr-only" for="aiInput" style="position:absolute;left:-9999px;">Type your question</label>
+        <input id="aiInput" type="text" placeholder="Ask about prices, hours, shots…" autocomplete="off" />
+        <button class="ai-send" type="submit">Ask</button>
+      </form>
+      <p class="ai-foot">I only answer from Open Gates' published information and I never make up prices, dates, or availability. If I can't answer, I'll take your name and number so the team can help. For anything urgent, call <a href="tel:+12564126364">(256) 412-6364</a>.</p>
+    </section>
+
+    <div class="action-bar">
+      <a class="btn btn-green" href="tel:+12564126364">Call Us</a>
+      <a class="btn btn-red" href="#rates">Book a Stay</a>
+    </div>
+
+    <script>
+      (function () {
+        var PHONE_SMS = "sms:+12564126364";
+        var serviceEl = document.getElementById("fService");
+        var petsEl = document.getElementById("fPets");
+        var inEl = document.getElementById("fIn");
+        var outEl = document.getElementById("fOut");
+        var nameEl = document.getElementById("fName");
+        var petEl = document.getElementById("fPet");
+        var notesEl = document.getElementById("fNotes");
+        var estText = document.getElementById("estText");
+        var smsBtn = document.getElementById("smsBtn");
+        var inLabel = document.getElementById("lIn");
+        var outLabel = document.getElementById("lOut");
+
+        /* The form's actions are links; never let Enter reload the page and lose the request */
+        document.getElementById("bookForm").addEventListener("submit", function (e) { e.preventDefault(); });
+
+        function todayISO(offsetDays) {
+          var d = new Date();
+          d.setDate(d.getDate() + (offsetDays || 0));
+          var m = String(d.getMonth() + 1).padStart(2, "0");
+          var day = String(d.getDate()).padStart(2, "0");
+          return d.getFullYear() + "-" + m + "-" + day;
+        }
+        inEl.min = todayISO(0);
+        outEl.min = todayISO(0);
+        inEl.value = todayISO(1);
+        outEl.value = todayISO(3);
+
+        function fmtDate(iso) {
+          if (!iso) return "";
+          var parts = iso.split("-");
+          var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+        }
+        function units() {
+          if (!inEl.value || !outEl.value) return 0;
+          var a = new Date(inEl.value + "T12:00:00");
+          var b = new Date(outEl.value + "T12:00:00");
+          return Math.round((b - a) / 86400000);
+        }
+        function money(n) { return "$" + n.toFixed(0); }
+
+        function update() {
+          var service = serviceEl.value;
+          var pets = parseInt(petsEl.value, 10) || 1;
+          var haveDates = !!(inEl.value && outEl.value);
+          var n = units();
+          var total = null, label = "";
+
+          /* Date labels follow the service picked */
+          inLabel.textContent = service === "Grooming" ? "Appointment date" : "Drop-off date";
+          outLabel.textContent = service === "Daycare" ? "Last day" : "Pick-up date";
+
+          if (service === "Grooming") {
+            estText.textContent = "Grooming prices vary by size and coat — send the request and we'll quote it when we confirm.";
+          } else if (!haveDates) {
+            estText.textContent = "Pick your dates to see an estimated total.";
+          } else if (n < 0) {
+            estText.textContent = (service === "Daycare" ? "Last day is before drop-off" : "Pick-up date is before drop-off") + " — check those dates.";
+          } else if (service === "Boarding") {
+            if (n === 0) {
+              estText.textContent = "Same-day pickup? Boarding is charged per night — or ask us about daycare at $15/day.";
+            } else {
+              total = n * (30 + 25 * (pets - 1));
+              label = n + (n === 1 ? " night" : " nights") + " of boarding for " + pets + (pets === 1 ? " pet" : " pets");
+            }
+          } else { /* Daycare */
+            var days = Math.max(n, 1);
+            total = days * 15 * pets;
+            label = days + (days === 1 ? " day" : " days") + " of daycare for " + pets + (pets === 1 ? " pet" : " pets");
+          }
+          if (total !== null) {
+            estText.innerHTML = "Estimated total: <b>" + money(total) + "</b> — " + label + ".";
+          }
+
+          var lines = ["Hi Open Gates! I'd like to request a reservation."];
+          if (nameEl.value.trim()) lines.push("Name: " + nameEl.value.trim());
+          if (petEl.value.trim()) lines.push("Pet: " + petEl.value.trim());
+          lines.push("Service: " + service + (pets > 1 ? " (" + pets + " pets)" : ""));
+          if (inEl.value) lines.push((service === "Grooming" ? "Appointment: " : "Drop-off: ") + fmtDate(inEl.value));
+          if (outEl.value && service === "Boarding") lines.push("Pick-up: " + fmtDate(outEl.value));
+          if (outEl.value && service === "Daycare") lines.push("Last day: " + fmtDate(outEl.value));
+          if (total !== null) lines.push("Estimated total from the website: " + money(total));
+          if (notesEl.value.trim()) lines.push("Notes: " + notesEl.value.trim());
+          smsBtn.href = PHONE_SMS + "?&body=" + encodeURIComponent(lines.join("\n"));
+        }
+        ["change", "input"].forEach(function (ev) {
+          [serviceEl, petsEl, inEl, outEl, nameEl, petEl, notesEl].forEach(function (el) { el.addEventListener(ev, update); });
+        });
+        update();
+
+        /* Open-now status, computed from our posted hours in Central time */
+        try {
+          var now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }));
+          var day = now.getDay(); /* 0 Sun .. 6 Sat */
+          var mins = now.getHours() * 60 + now.getMinutes();
+          var windows = [];
+          if (day >= 1 && day <= 5) windows = [[480, 1020]];
+          else if (day === 6) windows = [[480, 720]];
+          else windows = [[840, 960]];
+          var open = windows.some(function (w) { return mins >= w[0] && mins < w[1]; });
+          var pickupOnly = !open && mins >= 1140 && mins < 1200; /* 7–8 PM pickup window */
+          var el = document.getElementById("openStatus");
+          var txt = document.getElementById("openStatusText");
+          if (open) { txt.textContent = "We're open now — come on by"; }
+          else if (pickupOnly) { txt.textContent = "Evening pickup window is open now — 7–8 PM"; }
+          else { el.classList.add("closed"); txt.textContent = "Saint Florian, Alabama — call or text anytime"; }
+        } catch (e) { /* leave the default label */ }
+      })();
+    </script>
+    <script>
+      (function () {
+        var panel = document.getElementById("aiPanel");
+        var openBtn = document.getElementById("aiHelpBtn");
+        var closeBtn = document.getElementById("aiClose");
+        var questionEl = document.getElementById("aiQuestion");
+        var answerEl = document.getElementById("aiAnswerText");
+        var againBtn = document.getElementById("aiAgain");
+        var form = document.getElementById("aiForm");
+        var input = document.getElementById("aiInput");
+        var chips = document.getElementById("aiChips");
+        var lead = document.getElementById("aiLead");
+        var leadName = document.getElementById("aiLeadName");
+        var leadPhone = document.getElementById("aiLeadPhone");
+        var leadSend = document.getElementById("aiLeadSend");
+        var leadSent = document.getElementById("aiLeadSent");
+        var lastQuestion = "";
+        var GREETING = "Hi! Ask me anything about Open Gates — boarding, daycare, grooming, prices, hours, or what shots your pet needs. Tap a question below or type your own.";
+
+        var PHONE_DISPLAY = "(256) 412-6364";
+        var PHONE_SMS = "sms:+12564126364";
+
+        /* The panel has exactly two states, and switching between them is
+           all that ever happens to the answer area — nothing is appended,
+           scrolled, or refitted:
+           • Greeting state: the greeting text, with the quick-question
+             buttons under it.
+           • Answered state: the question and its answer in place of the
+             greeting, the quick-question buttons tucked away, and a small
+             "Ask another question" link that returns to the greeting.
+           Both states live in the panel's own markup, so the question and
+           answer are still there after the keyboard opens and closes and
+           after the panel is closed and reopened — no script runs on any
+           of those events. */
+        function showGreeting() {
+          questionEl.hidden = true;
+          questionEl.textContent = "";
+          answerEl.textContent = GREETING;
+          againBtn.hidden = true;
+          chips.style.display = "";
+          hideLead();
+        }
+        function showAnswer(question, answer) {
+          questionEl.hidden = false;
+          questionEl.textContent = "You asked: " + question;
+          answerEl.textContent = answer;
+          againBtn.hidden = false;
+          chips.style.display = "none";
+        }
+
+        /* Knowledge base — ONLY Open Gates' published information from this page.
+           No invented prices, dates, availability, or policies. */
+        var KB = [
+          {
+            keys: ["board", "boarding", "stay overnight", "overnight", "per night", "nightly", "a night"],
+            answer: "Boarding is $30 per night for your first pet, and $25 per night for each additional pet from the same family. It's all-inclusive — meals are included, and guests stay in cage-free suites with raised beds (no cages or concrete runs), with play time and potty breaks through the day.\n\nWant to book? Use the reservation form on this page, text us, or call " + PHONE_DISPLAY + "."
+          },
+          {
+            keys: ["daycare", "day care", "doggie daycare"],
+            answer: "Doggie daycare is $15 per day, per dog. It's a full day of supervised group play in our fenced yard — great for social, high-energy dogs. Drop off in the morning and pick up by close, or use the evening pickup window, 7–8 PM — after-hours pickup is $15 per pet."
+          },
+          {
+            keys: ["groom", "bath", "nails", "haircut", "spa", "teeth"],
+            answer: "Grooming is priced by size, and the full price list is on this page. A full groom — bath, haircut, anal glands, nail trim, ear cleaning, and a spritz included — is $35 for X-small (0–15 lbs), $45 small (16–25 lbs), $60 medium (26–55 lbs), $75 large (56–70 lbs), and $90 ex-large (71–99 lbs); over 100 lbs is priced with the groomer. Bath only runs $20–$50 by size, a flea & tick bath or de-skunking is $55, and spa days run $35–$60. Add-ons include nail trim $12, teeth brushing $5, and ear cleaning $5. Two things to know: prices go up if a dog has fleas, and matted dogs are priced higher. You can also add a bath to any boarding stay."
+          },
+          {
+            keys: ["price", "cost", "how much", "rate", "rates", "charge", "fee", "fees", "pricing"],
+            answer: "Here's our published pricing:\n• Boarding: $30/night (first pet), $25/night (each additional pet) — meals included\n• Doggie daycare: $15/day per dog\n• After-hours pickup (7–8 PM): $15 per pet\n• Full groom: $35–$90 by size\n• Bath only: $20–$50 by size\n• Spa day: $35–$60 by size\n\nThe full grooming price list is on this page — ask me about grooming for the details."
+          },
+          {
+            keys: ["hours of operation", "hour", "open", "close", "when", "what time", "pickup", "pick up", "drop off", "dropoff", "drop-off"],
+            answer: "Our hours are:\n• Monday–Friday: 8 AM – 5 PM\n• Saturday: 8 AM – 12 PM\n• Sunday: 2 PM – 4 PM\n• Evening pickup window: 7–8 PM (after-hours pickup is $15 per pet)\n\nRunning late or working around a trip? Call " + PHONE_DISPLAY + " — we'll do our best to work with your schedule."
+          },
+          {
+            keys: ["shot", "vaccin", "rabies", "bordetella", "distemper", "dhlpp", "fvrcp", "kennel cough", "records"],
+            answer: "Vaccinations required:\nDogs — Rabies, DHLPP (distemper combo), and Bordetella (kennel cough).\nCats — Rabies and FVRCP.\n\nPlease bring a copy of your pet's current shot records — your vet can send them over, too."
+          },
+          {
+            keys: ["bring", "need to bring", "medication", "medicine", "meds", "food", "diet"],
+            answer: "What to bring:\n• A copy of your pet's current shot records\n• Any medication, in its original bottle, with instructions\n• A leash for dogs; a carrier for cats\n• A favorite blanket or toy from home, if you'd like\n\nFood's on us — meals are included in the boarding rate. If your pet is on a special diet, bring theirs and we'll follow your routine."
+          },
+          {
+            keys: ["cat", "cats", "kitten", "feline"],
+            answer: "Yes — cats are guests here, too! Cat boarding is the same $30/night all-inclusive rate, in its own quiet space away from the dogs, with soft beds, a cat tree, and a window. No cages. Cats need current Rabies and FVRCP vaccinations."
+          },
+          {
+            keys: ["cage", "kennel", "suite", "crate", "run"],
+            answer: "We're cage-free. Boarding guests stay in roomy suites with raised beds — no cages and no concrete runs — and cats get their own quiet room away from the dogs."
+          },
+          {
+            keys: ["book", "reserv", "schedule", "appointment", "availab"],
+            answer: "To book, fill out the Request a Reservation form on this page — it will estimate your total and open a text to us with everything filled in. You can also call or text " + PHONE_DISPLAY + ".\n\nI can't check live availability or confirm dates myself — the Open Gates team confirms every booking personally."
+          },
+          {
+            keys: ["where", "address", "located", "location", "directions", "florence"],
+            answer: "We're at 3465 Co Rd 30, Saint Florian, AL 35634 — serving Florence, Muscle Shoals, and all of Lauderdale County. Tap “Get Directions” in the Visit Us section of this page, or call " + PHONE_DISPLAY + "."
+          },
+          {
+            keys: ["phone", "call", "text", "contact", "number"],
+            answer: "You can call or text us at " + PHONE_DISPLAY + ". We're also on Facebook at facebook.com/opengatespetresort — specials are announced there first."
+          },
+          {
+            keys: ["facebook", "special", "deal", "discount", "offer"],
+            answer: "Our specials — like bath-and-nails days and full-groom days — are announced on our Facebook page first: facebook.com/opengatespetresort. 96% of reviewers there recommend us, and we have 4,600+ followers."
+          },
+          {
+            keys: ["how long", "years", "family", "about", "who are you", "experience"],
+            answer: "Open Gates Pet Resort is family-run in Saint Florian and has been serving the Shoals for 10 years. We offer cage-free boarding, grooming, and doggie daycare for dogs and cats."
+          },
+          {
+            keys: ["second pet", "two pets", "multiple", "another dog", "another pet"],
+            answer: "For boarding, each additional pet from the same family is $25 per night (the first pet is $30 per night). Daycare is $15 per day, per dog."
+          },
+          {
+            keys: ["hello", "hi", "hey", "howdy"],
+            answer: "Hi there! I can help with boarding ($30/night), daycare ($15/day), grooming, our hours, vaccination requirements, or how to book. What would you like to know?"
+          },
+          {
+            keys: ["thank"],
+            answer: "You're welcome! Anything else — prices, hours, shots, or booking? Or call us anytime at " + PHONE_DISPLAY + "."
+          }
+        ];
+
+        function findAnswer(q) {
+          var text = " " + q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ") + " ";
+          /* Hourly questions get a straight answer before any scoring: Open
+             Gates has no hourly rate — daycare is a flat day rate and
+             boarding a nightly one. Without this, "hourly" substring-matched
+             the hours entry and answered a price question with opening
+             times, and plain fee questions fell through to the hand-off. */
+          if (text.indexOf(" hourly ") !== -1 || text.indexOf(" per hour ") !== -1 || text.indexOf(" by the hour ") !== -1) {
+            return "We don't charge by the hour — everything is a flat day or night rate:\n• Doggie daycare: $15 per day, per dog\n• Boarding: $30 per night for your first pet, $25 per night for each additional pet — meals included\n\nNeed something shorter or unusual? Call " + PHONE_DISPLAY + " and we'll do our best to work with you.";
+          }
+          /* "How much is one day?" asks for the day rate, and it matched
+             nothing but the general price list — no daycare or boarding key
+             appears in it. Answer it straight: a day is daycare at $15.
+             Questions that mention boarding or nights skip this and go
+             through the normal scoring below. */
+          if ((text.indexOf(" one day ") !== -1 || text.indexOf(" a day ") !== -1 || text.indexOf(" per day ") !== -1 || text.indexOf(" day rate ") !== -1 || text.indexOf(" daily ") !== -1) &&
+              text.indexOf(" board") === -1 && text.indexOf(" night") === -1 && text.indexOf(" overnight ") === -1) {
+            return "One day of doggie daycare is $15 per dog — a full day of supervised group play in our fenced yard. Drop off in the morning and pick up by close, or use the evening pickup window, 7–8 PM.\n\nIf you meant keeping your pet overnight instead, boarding is $30 per night for your first pet ($25 per night for each additional pet), meals included.";
+          }
+          var best = null, bestScore = 0;
+          KB.forEach(function (entry) {
+            var score = 0;
+            var counted = [];
+            /* Longest keys first, and a shorter key that is part of an
+               already-counted longer one ("rate" inside "rates") does not
+               score a second time — that double-count used to outscore the
+               right answer. Very short keys must match as whole words, so
+               "hi" no longer fires inside words like "this". */
+            var keys = entry.keys.slice().sort(function (a, b) { return b.length - a.length; });
+            keys.forEach(function (k) {
+              var hit;
+              if (k.length <= 3 && k.indexOf(" ") === -1) {
+                hit = new RegExp("(^| )" + k + "s?( |$)").test(text);
+              } else {
+                hit = text.indexOf(k) !== -1;
+              }
+              if (!hit) return;
+              for (var i = 0; i < counted.length; i++) { if (counted[i].indexOf(k) !== -1) return; }
+              counted.push(k);
+              score += k.length;
+            });
+            if (score > bestScore) { bestScore = score; best = entry; }
+          });
+          return bestScore > 0 ? best.answer : null;
+        }
+
+        function showLead(question) {
+          lastQuestion = question || lastQuestion;
+          lead.classList.add("show");
+          updateLeadLink();
+        }
+        function hideLead() { lead.classList.remove("show"); leadSent.style.display = "none"; }
+
+        function updateLeadLink() {
+          var lines = ["Hi Open Gates! I have a question from your website helper."];
+          if (leadName.value.trim()) lines.push("Name: " + leadName.value.trim());
+          if (leadPhone.value.trim()) lines.push("Phone: " + leadPhone.value.trim());
+          if (lastQuestion) lines.push("Question: " + lastQuestion);
+          leadSend.href = PHONE_SMS + "?&body=" + encodeURIComponent(lines.join("\n"));
+        }
+        [leadName, leadPhone].forEach(function (el) { el.addEventListener("input", updateLeadLink); });
+        leadSend.addEventListener("click", function () { leadSent.style.display = "block"; });
+
+        function ask(q) {
+          var question = (q || "").trim();
+          if (!question) return;
+          lastQuestion = question;
+          var answer = findAnswer(question);
+          /* The answer is swapped into the answer area right away, in the
+             same tap — no delay, no appended message, no scrolling. */
+          if (answer) {
+            hideLead();
+            showAnswer(question, answer);
+          } else {
+            showAnswer(question, "I don't have that in Open Gates' published information, and I don't want to guess and give you a wrong answer.\n\nLeave your name and number below and tap the button to text your question straight to Laurie and the team — they'll get right back to you. You can also call " + PHONE_DISPLAY + ".");
+            showLead(question);
+          }
+        }
+        againBtn.addEventListener("click", function () {
+          showGreeting();
+          input.value = "";
+          input.focus();
+        });
+
+        function openPanel() {
+          panel.classList.add("open");
+          document.body.classList.add("ai-open");
+          openBtn.setAttribute("aria-expanded", "true");
+          /* Nothing is reset, refitted, or scrolled on open: the panel
+             shows whatever state it was left in — the greeting, or the
+             last question and its answer. */
+          setTimeout(function () { input.focus(); }, 60);
+        }
+        function closePanel() {
+          panel.classList.remove("open");
+          document.body.classList.remove("ai-open");
+          /* The question and answer are deliberately left untouched —
+             closing and reopening the panel never clears them. */
+          /* The help button must always come back when the panel closes.
+             Clear the while-typing tuck-away and drop focus from the
+             question box FIRST: while the button is still hidden it cannot
+             take focus, so focusing it first left focus sitting in the
+             question box, the "typing" state never cleared, and the button
+             stayed hidden for good. */
+          document.body.classList.remove("typing");
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          openBtn.setAttribute("aria-expanded", "false");
+          openBtn.focus();
+        }
+        openBtn.addEventListener("click", function () {
+          if (panel.classList.contains("open")) closePanel(); else openPanel();
+        });
+        closeBtn.addEventListener("click", closePanel);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("open")) closePanel(); });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          ask(input.value);
+          input.value = "";
+        });
+        chips.addEventListener("click", function (e) {
+          var btn = e.target.closest(".ai-chip");
+          if (btn) ask(btn.getAttribute("data-q"));
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* While any form field has focus — i.e. the on-screen keyboard is up —
+           mark the page as "typing" so the floating help button and the bottom
+           Call/Book bar tuck away instead of crowding the box being typed in.
+           The class comes off once focus leaves the fields for good (the small
+           delay lets moving from one field to the next keep it on). */
+        function isField(el) { return !!(el && el.id !== "previewPin" && el.closest && el.closest("input, textarea, select")); }
+        function syncTyping() {
+          if (!isField(document.activeElement)) document.body.classList.remove("typing");
+        }
+        document.addEventListener("focusin", function (e) {
+          if (isField(e.target)) document.body.classList.add("typing");
+        });
+        document.addEventListener("focusout", function () {
+          setTimeout(syncTyping, 80);
+        });
+        /* Self-heal, so the floating buttons can never stay tucked away:
+           however the field lost the spotlight — a tap on a link, an anchor
+           jump — re-check once a second and restore them. */
+        setInterval(syncTyping, 1000);
+        /* The other stuck path: on phones the on-screen keyboard can be
+           dismissed (Android back button) while the field keeps focus, so
+           no focus event ever fires. When the visual viewport grows back
+           to full height the keyboard is gone — unless a panel is open,
+           clear the typing state and drop the leftover focus. */
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", function () {
+            if (window.visualViewport.height < window.innerHeight * 0.95) return;
+            if (!document.body.classList.contains("typing")) return;
+            if (document.querySelector(".ai-panel.open, .laurie-overlay.open, .editor-overlay.open")) return;
+            if (isField(document.activeElement) && document.activeElement.blur) document.activeElement.blur();
+            document.body.classList.remove("typing");
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        /* Laurie's panel: opens from the "Laurie, click here" button in the
+           Specials & Events box. Closes with the × button, the "Got it"
+           button, the Escape key, or a tap on the shaded area around it. */
+        var overlay = document.getElementById("laurieOverlay");
+        var openBtn = document.getElementById("laurieBtn");
+        var closeBtn = document.getElementById("laurieClose");
+        var doneBtn = document.getElementById("laurieDone");
+
+        function openPanel() {
+          overlay.classList.add("open");
+          document.body.classList.add("modal-open");
+          openBtn.setAttribute("aria-expanded", "true");
+          /* Focus the close button at the top so the panel starts at its
+             heading instead of auto-scrolling to the bottom button */
+          closeBtn.focus();
+        }
+        function closePanel() {
+          overlay.classList.remove("open");
+          document.body.classList.remove("modal-open");
+          /* Same guarantee as the help panel: closing this panel restores
+             the floating buttons, never leaves them tucked away. */
+          document.body.classList.remove("typing");
+          openBtn.setAttribute("aria-expanded", "false");
+          openBtn.focus();
+        }
+        openBtn.addEventListener("click", openPanel);
+        closeBtn.addEventListener("click", closePanel);
+        doneBtn.addEventListener("click", closePanel);
+        overlay.addEventListener("click", function (e) { if (e.target === overlay) closePanel(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && overlay.classList.contains("open")) closePanel(); });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* Editor's Box panel: opens from the Editor's Link pill in the
+           hero, underneath the site title in the top bar. Closes with the
+           × button, the Escape key, or a tap on the shaded area around
+           it. Opening and closing never touch the form inside — answers
+           typed stay put until Laurie sends them. */
+        var overlay = document.getElementById("editorOverlay");
+        var heroBtn = document.getElementById("editorLinkBtn");
+        var closeBtn = document.getElementById("editorClose");
+        var lastOpener = null;
+        if (!overlay || !closeBtn) return;
+
+        function setExpanded(open) {
+          if (heroBtn) heroBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        function openPanel(fromBtn) {
+          lastOpener = fromBtn || heroBtn;
+          overlay.classList.add("open");
+          document.body.classList.add("modal-open");
+          setExpanded(true);
+          /* Focus the close button at the top so the panel starts at its
+             heading instead of auto-scrolling to the first field */
+          closeBtn.focus();
+        }
+        function closePanel() {
+          overlay.classList.remove("open");
+          document.body.classList.remove("modal-open");
+          /* Same guarantee as the other panels: closing restores the
+             floating buttons, never leaves them tucked away. */
+          document.body.classList.remove("typing");
+          setExpanded(false);
+          if (lastOpener) lastOpener.focus();
+        }
+        if (heroBtn) heroBtn.addEventListener("click", function () { openPanel(heroBtn); });
+        closeBtn.addEventListener("click", closePanel);
+        overlay.addEventListener("click", function (e) { if (e.target === overlay) closePanel(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && overlay.classList.contains("open")) closePanel(); });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* Share button: opens the device's built-in share sheet with the
+           site name and its canonical public address. The address is the
+           permanent domain (not wherever this page happens to be hosted
+           today), so a shared link keeps working once the site lives at
+           opengatespetresort.com. Where there's no share sheet, the
+           address is copied and a short confirmation is shown instead. */
+        var SHARE_URL = "https://opengatespetresort.com/";
+        var SHARE_TITLE = "Open Gates Pet Resort";
+        var btn = document.getElementById("shareBtn");
+        var toast = document.getElementById("shareToast");
+        var toastTimer = null;
+
+        function showCopied() {
+          toast.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
+        }
+        function copyFallback() {
+          function done() { showCopied(); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHARE_URL).then(done, function () { legacyCopy(done); });
+          } else {
+            legacyCopy(done);
+          }
+        }
+        function legacyCopy(done) {
+          var ok = false;
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = SHARE_URL;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (e) { ok = false; }
+          if (ok) done();
+        }
+        btn.addEventListener("click", function () {
+          if (navigator.share) {
+            navigator.share({ title: SHARE_TITLE, text: SHARE_TITLE, url: SHARE_URL }).catch(function (err) {
+              /* Closing the share sheet is not an error — only fall back
+                 to copying when sharing itself wasn't available/dismissed
+                 for another reason is avoided; AbortError means the
+                 visitor changed their mind, so do nothing. */
+              if (err && err.name !== "AbortError") copyFallback();
+            });
+          } else {
+            copyFallback();
+          }
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* Refresh buttons — one in the hero's top-right corner, one on
+           the cover itself (the cover hides the site, so it needs its
+           own): both reload the page so the visitor always gets the
+           newest copy. A plain reload — nothing is sent, saved, or
+           submitted. */
+        var refreshBtn = document.getElementById("refreshBtn");
+        if (refreshBtn) {
+          refreshBtn.addEventListener("click", function () {
+            window.location.reload();
+          });
+        }
+        var gateRefreshBtn = document.getElementById("gateRefreshBtn");
+        if (gateRefreshBtn) {
+          gateRefreshBtn.addEventListener("click", function () {
+            window.location.reload();
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        /* Preview gate: the Under Construction cover. Typing the preview
+           word — "preview" — lifts the cover for this visit only and
+           reveals the real site underneath. Case doesn't matter and
+           surrounding spaces are ignored, so "Preview" or " preview "
+           work too. A wrong word keeps the cover up and shows a gentle
+           error. Nothing is saved or sent anywhere; refreshing the page
+           brings the cover back. The Preview button and the Enter key
+           both submit the same check.
+           There's also a secret spot: an invisible hotspot in the very
+           bottom-left corner of the cover. Tapping it lifts the cover
+           the same way, no typing — handy after a refresh. Nothing on
+           screen marks it, so a casual visitor has no way to spot it. */
+        var gate = document.getElementById("previewGate");
+        var form = document.getElementById("previewForm");
+        var input = document.getElementById("previewPin");
+        var error = document.getElementById("previewError");
+        if (!gate || !form || !input) return;
+        function liftCover() {
+          gate.hidden = true;
+          document.body.classList.remove("gate-locked");
+          document.body.classList.remove("typing");
+          if (input.blur) input.blur();
+          error.classList.remove("show");
+          /* Move focus to the top of the real site */
+          var top = document.querySelector("#top");
+          if (top) top.scrollIntoView();
+          window.scrollTo(0, 0);
+        }
+        var gateSecret = document.getElementById("gateSecret");
+        if (gateSecret) gateSecret.addEventListener("click", liftCover);
+        /* Start focused on the box so Laurie/Todd can type right away */
+        setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 80);
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var word = (input.value || "").trim().toLowerCase();
+          if (word === "preview") {
+            liftCover();
+          } else {
+            error.classList.add("show");
+            input.select();
+          }
+        });
+        input.addEventListener("input", function () { error.classList.remove("show"); });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* Editor's Box: the Send button sends Laurie's answers straight
+           from this page. On tap it POSTs JSON via fetch to FormSubmit
+           (the same direct-send setup as Jennifer's Editor's Box),
+           addressed to Todd's Muse mailbox with subject "Open Gates
+           Editor's Box" — no mailto, no email app. The message holds
+           every question with the answer typed under it, blank ones
+           marked "(left blank)". Nothing is stored on the page.
+           While sending, the button reads "Sending…"; on success it
+           reads "Sent ✓ — thank you!" with a note that her answers
+           went straight to Todd; on failure the button is restored
+           and a plain error note shows. Enter inside the form must
+           not reload the page and lose her answers. */
+        var form = document.getElementById("editorForm");
+        var send = document.getElementById("editorSend");
+        var sent = document.getElementById("editorSent");
+        var errorEl = document.getElementById("editorError");
+        var nameEl = document.getElementById("ebName");
+        if (!form || !send) return;
+        var fields = Array.prototype.slice.call(form.querySelectorAll("textarea[data-q]"));
+        var sending = false;
+        var SEND_LABEL = "Send These Answers to Todd";
+
+        form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+        function buildMessage() {
+          var lines = ["Open Gates Editor's Box — answers typed into the website preview."];
+          var name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : "Laurie";
+          lines.push("From: " + name);
+          fields.forEach(function (f) {
+            lines.push("");
+            lines.push(f.getAttribute("data-q"));
+            lines.push("Answer: " + (f.value.trim() ? f.value.trim() : "(left blank)"));
+          });
+          return lines.join("\n");
+        }
+
+        function showError() {
+          sending = false;
+          send.disabled = false;
+          send.textContent = SEND_LABEL;
+          if (sent) sent.style.display = "none";
+          if (errorEl) errorEl.style.display = "block";
+        }
+
+        function sendAnswers() {
+          if (sending) return;
+          sending = true;
+          if (sent) sent.style.display = "none";
+          if (errorEl) errorEl.style.display = "none";
+          send.disabled = true;
+          send.textContent = "Sending…";
+          var name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : "Laurie";
+          fetch("https://formsubmit.co/ajax/johnwolcott@muse.ai", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              name: name,
+              _subject: "Open Gates Editor's Box",
+              _template: "basic",
+              _captcha: "false",
+              message: buildMessage()
+            })
+          }).then(function (res) {
+            if (!res.ok) throw new Error("send failed");
+            return res.json().catch(function () { return null; });
+          }).then(function (data) {
+            if (data && (data.success === false || data.success === "false")) throw new Error("send failed");
+            sending = false;
+            send.disabled = true;
+            send.textContent = "Sent ✓ — thank you!";
+            if (errorEl) errorEl.style.display = "none";
+            if (sent) sent.style.display = "block";
+          }).catch(function () {
+            showError();
+          });
+        }
+        send.addEventListener("click", sendAnswers);
+      })();
+    </script>
+    <script src="assets/hatch-maps.js"></script>
+    <script src="assets/map_helpers.js"></script>
+    <script>
+      (function () {
+        /* The static map image under this layer is the guarantee: it is
+           visible from the first paint no matter what happens here.
+           This layer only takes over once the interactive map has
+           actually painted, and it is torn down if the map cannot load
+           or errors out — either way the card is never blank. */
+        var el = document.getElementById("locationMap");
+        if (!el) return;
+        var handle = null;
+        var dead = false;
+        var revealed = false;
+        var poll = null;
+        var deadline = null;
+
+        function stopTimers() {
+          if (poll) { clearInterval(poll); poll = null; }
+          if (deadline) { clearTimeout(deadline); deadline = null; }
+        }
+        function teardown() {
+          if (dead) return;
+          dead = true;
+          stopTimers();
+          if (handle && handle.destroy) { try { handle.destroy(); } catch (e) {} }
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }
+        function painted() {
+          var canvas = el.querySelector("canvas");
+          return !!(canvas && canvas.clientWidth > 0 && canvas.clientHeight > 0);
+        }
+        function reveal() {
+          if (dead || revealed) return;
+          revealed = true;
+          stopTimers();
+          el.classList.add("is-live");
+          el.removeAttribute("aria-hidden");
+        }
+        try {
+          if (!window.MapHelpers || !window.HatchMaps) { teardown(); return; }
+          var place = {
+            label: "Open Gates Pet Resort",
+            venue: "Open Gates Pet Resort",
+            address: "3465 Co Rd 30",
+            locality: "Saint Florian",
+            region: "AL",
+            lat: 34.87529,
+            lng: -87.61752
+          };
+          handle = MapHelpers.mountMap(el, { places: [place], baseStyle: "light" }, teardown);
+          if (!handle) { teardown(); return; }
+          /* Proof of paint before this layer may cover the static map:
+             the control must have created a real, sized canvas, with a
+             few seconds of grace for slow first tiles. If the canvas
+             never appears, the layer goes away and the static map —
+             which was on screen the whole time — stays. */
+          var tries = 0;
+          poll = setInterval(function () {
+            tries++;
+            if (tries >= 5 && painted()) reveal();
+          }, 500);
+          deadline = setTimeout(function () {
+            if (painted()) reveal(); else teardown();
+          }, 12000);
+        } catch (e) {
+          teardown();
+        }
+      })();
+    </script>
+  </body>
+</html>
