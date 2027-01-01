@@ -306,6 +306,18 @@
       .hero p.lede { font-size: clamp(1.05rem, 2vw, 1.25rem); margin: 18px 0 28px; max-width: 34rem; color: #eef4ea; font-weight: 600; text-shadow: 0 1px 18px rgba(6, 24, 12, .78), 0 1px 4px rgba(6, 24, 12, .8), 0 0 3px rgba(6, 24, 12, .6); }
       .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
       .hero .btn-call-hero { background: #fff; color: var(--green-900); }
+      /* DESKTOP ONLY: center everything in the green band under the
+         painting — the open-now status line, the headline, the
+         information text, and the Request / Call buttons all sit
+         centered in the band. Phones (760px and under) keep their
+         left-aligned layout exactly as it was. */
+      @media (min-width: 761px) {
+        .hero .wrap { justify-content: center; text-align: center; }
+        .hero-pills { justify-content: center; }
+        .hero h1 { margin-left: auto; margin-right: auto; }
+        .hero p.lede { margin-left: auto; margin-right: auto; }
+        .hero .ctas { justify-content: center; }
+      }
       /* The round New Year's fireworks medallion no longer sits in
          the hero — it now lives large beside the "Specials & events"
          heading (see .specials-icon below), so the party-crew
