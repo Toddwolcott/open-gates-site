@@ -325,11 +325,20 @@
       .stat b { display: block; font-family: "Baloo 2", sans-serif; font-size: 1.55rem; color: #ffd98a; line-height: 1.1; }
       .stat span { font-size: .86rem; font-weight: 700; color: #cfe3c8; }
       @media (max-width: 760px) {
-        .hero .wrap { grid-template-columns: 1fr; padding: 44px 20px 52px; }
-        /* On phones the words run full-width under the logo, so the
-           local shade pool re-centres behind them there — still
-           nothing spread over the painting as a whole. */
-        .hero .shade { background: radial-gradient(ellipse 108% 56% at 50% 76%, rgba(9, 30, 16, .58) 0%, rgba(9, 30, 16, .38) 50%, rgba(9, 30, 16, 0) 76%), linear-gradient(to top, rgba(9, 30, 16, .16) 0%, rgba(9, 30, 16, 0) 28%); }
+        /* PHONE ONLY: the hero stacks instead of layering. The
+           party-crew painting sits across the top at its own natural
+           wide shape — a plain in-flow image, so nothing is cropped:
+           all four animals, the party hats, balloons and confetti
+           show. The headline, lede and Call / Request buttons flow
+           below the painting on the hero's deep green background
+           (the section's own background color), so the shade pool is
+           gone entirely at this width. Desktop and larger screens
+           keep the full-bleed painting behind the words, unchanged.
+           The small round fireworks icon stays tucked in the hero's
+           bottom-right corner either way. */
+        .hero .bg { position: relative; inset: auto; height: auto; }
+        .hero .shade { display: none; }
+        .hero .wrap { grid-template-columns: 1fr; padding: 34px 20px 52px; }
         .hero-corner-icon { width: 64px; right: 14px; bottom: 14px; }
         .stats .wrap { grid-template-columns: repeat(2, 1fr); }
       }
@@ -745,9 +754,13 @@
            That photo (assets/daycare.jpg) stays in the assets
            untouched and goes back behind the hero after the season.
            The hero's words and buttons sit over the painting on a
-           deep green shade so they stay fully readable. The round
-           New Year's fireworks icon sits small in the hero's
-           bottom-right corner so the full painting shows. -->
+           deep green shade so they stay fully readable. On phone
+           widths only, the hero stacks instead: the whole painting
+           shows across the top at its natural wide shape, uncropped,
+           and the words and buttons sit below it on the deep green
+           background. The round New Year's fireworks icon sits small
+           in the hero's bottom-right corner so the full painting
+           shows. -->
       <section class="hero">
         <img class="bg" src="assets/newyear-party-crew.webp" alt="" aria-hidden="true" />
         <div class="shade"></div>
