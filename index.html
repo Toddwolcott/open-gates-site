@@ -865,6 +865,87 @@
       body.typing .ai-help-btn { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px); }
       body.typing .share-btn { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px); }
       body.typing .action-bar { transform: translateY(110%); }
+
+      /* ---------- PHONE ONLY: whole-page centered text ---------- */
+      /* Todd asked for the phone view to read even and balanced top
+         to bottom: every heading and the text under it centered
+         symmetrically — service cards, price lists, rates, specials,
+         "good to know" cards, the visit card, the map card — the way
+         the section headings, hero, stats and footer already were.
+         This block sits last in the stylesheet so it wins ties
+         against the component rules above, and it lives entirely
+         inside the phone breakpoint: the desktop layout is exactly
+         as it was. Two things are deliberately NOT centered: the
+         words typed into form fields (inputs, selects, textareas
+         keep their normal left-aligned text so they're easy to type
+         in and read back — only the labels above them center), and
+         the two-column label/value rows don't squeeze sideways —
+         each rate row and hours row stacks, name centered over its
+         price/time centered, so both halves sit on the page's
+         center line. List dots that used to hang at the left edge
+         move inline, right before their words, so a centered line
+         carries its dot with it instead of leaving it behind. */
+      @media (max-width: 760px) {
+        /* Preview cover: the wrong-word message centers under the
+           code box (the box itself keeps left-aligned typing). */
+        .preview-error { text-align: center; }
+
+        /* Service cards: heading, words, list and price all center;
+           the list dots ride inline just before their words. */
+        .svc .body { text-align: center; }
+        .svc ul li { padding-left: 0; }
+        .svc ul li::before { position: static; display: inline-block; margin-right: 8px; vertical-align: 1px; }
+
+        /* Cats strip: heading and words center under the photo. */
+        .cat-strip .body { text-align: center; }
+
+        /* Specials box: heading, words and the list center; the
+           list dots ride inline like the service cards'. */
+        .specials-frame { text-align: center; }
+        .specials-list li { padding-left: 0; }
+        .specials-list li::before { position: static; display: inline-block; margin-right: 8px; vertical-align: 1px; }
+
+        /* Rates cards and every grooming price list: card heading
+           and notes center, and each row stacks — the service name
+           centered, its price centered right under it. */
+        .rates { text-align: center; }
+        .rate-row { flex-direction: column; align-items: center; gap: 2px; }
+        .rate-row .what, .rate-row .amt, .rate-row .amt.note { text-align: center; }
+        .groom-note { text-align: center; }
+
+        /* Booking card: heading, intro line, field labels and the
+           estimate center; what gets typed in the fields stays
+           left-aligned as usual. */
+        .book h3, .book p.sub, .book label, .estimate { text-align: center; }
+
+        /* "Good to know" cards: the icon medallion centers, and so
+           do the heading, words, sub-headings and list lines, with
+           each bullet riding with its line. */
+        .know { text-align: center; }
+        .know .ic { margin-left: auto; margin-right: auto; }
+        .know ul { padding-left: 0; list-style-position: inside; }
+
+        /* Come see us card: the Hours heading centers, each hours
+           row stacks day-over-time centered like the rate rows,
+           and the Facebook note stacks icon-over-words, centered. */
+        .visit-card h3 { text-align: center; }
+        .hours tr { display: block; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+        .hours tr:last-child { border-bottom: 0; }
+        .hours td, .hours td:last-child { display: block; padding: 2px 0; border-bottom: 0; text-align: center; }
+        .fb-note { flex-direction: column; align-items: center; text-align: center; }
+        .fb-note svg { margin-top: 0; }
+
+        /* Map card: heading and address center over the map, the
+           map credit centers, and the Google reviews row centers. */
+        .map-card-head { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .map-attrib { text-align: center; }
+        .google-row { justify-content: center; text-align: center; }
+
+        /* Help box: the quick-question chips center in their row.
+           The question, answers and the type-in box stay as they
+           are — it's a conversation, read top to bottom. */
+        .ai-chips { justify-content: center; }
+      }
     </style>
   </head>
   <body class="gate-locked">
@@ -1462,7 +1543,7 @@
           <p>Boarding • Grooming • Doggie Daycare — 3465 Co Rd 30, Saint Florian, AL 35634</p>
           <p><a href="tel:+12564126364">(256) 412-6364</a> · <a href="https://www.facebook.com/opengatespetresort" target="_blank" rel="noopener">Find us on Facebook</a></p>
           <!-- Build stamp: refresh this date and time on EVERY edit, so a screenshot or an old cached copy can always be told apart from the newest build. -->
-          <p class="build-stamp" id="buildStamp">Page updated Jan 1, 2027 · 5:35 PM</p>
+          <p class="build-stamp" id="buildStamp">Page updated Jan 1, 2027 · 6:00 PM</p>
         </div>
       </div>
     </footer>
